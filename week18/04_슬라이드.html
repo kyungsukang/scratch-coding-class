@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18주차 — 최종 프로젝트 기획 (기획서·범위·텍스트 순서도)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">18주차 · 최종 프로젝트 기획</div>
+    <h1>오늘의 도전:<br>나만의 작품 설계도 그리기</h1>
+    <p class="lead">3주 뒤, 친구가 직접 플레이할 내 작품을 지금 계획해요!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 드디어 오늘부터 3주 동안 최종 프로젝트를 시작해요.
+지금까지 배운 걸 다 모아서, 여러분이 만들고 싶은 게임이나 이야기를 직접 만드는 거예요.
+오늘은 코딩을 바로 하는 게 아니라, 내 작품의 설계도를 먼저 그려볼 거예요.</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🎬 지금까지 만든 작품 돌아보기</li>
+      <li>🏠 기획이 뭘까? (작품의 설계도)</li>
+      <li>✂️ "꼭 만들 기능" vs "시간이 남으면"</li>
+      <li>➡️ 텍스트 순서도 그리기</li>
+      <li>📝 나의 기획서 쓰고, 소회의실에서 소개하기</li>
+      <li>💾 "6-2_이름_최종프로젝트"로 저장하기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 지금까지 만든 작품들을 빠르게 돌아보고, 기획이 뭔지, 범위를 어떻게 정하는지, 순서도를 어떻게 쓰는지 배울 거예요.
+그다음 각자 기획서를 쓰고, 소회의실에서 친구들한테 소개해볼 거예요.
+마지막엔 스프라이트랑 배경을 준비해서 '최종 프로젝트'로 저장하면 끝이에요.</div>
+  </section>
+
+  <!-- 3. 도입: 지금까지 만든 작품 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>우리가 벌써 이만큼 만들었어요!</h2>
+    <div class="grid cols-3" style="max-width:1150px;">
+      <div class="card"><span class="emoji">🌀</span><h4>12주차 · 미로 탈출</h4><p>색깔에 닿으면 처음으로! 감지 블록 심화</p></div>
+      <div class="card"><span class="emoji">🍎</span><h4>13주차 · 사과 받기</h4><p>복제로 하늘에서 사과가 우수수</p></div>
+      <div class="card"><span class="emoji">🌸</span><h4>14주차 · 만다라 그리기</h4><p>펜 + 나만의 블록으로 빙글빙글 그림</p></div>
+      <div class="card"><span class="emoji">❓</span><h4>15주차 · 퀴즈 게임</h4><p>리스트에 문제와 정답을 넣고 묻고 기다리기</p></div>
+      <div class="card"><span class="emoji">📖</span><h4>16주차 · 갈림길 동화</h4><p>선택에 따라 배경과 결말이 바뀌는 이야기</p></div>
+      <div class="card"><span class="emoji">❤️</span><h4>17주차 · 게임 다듬기</h4><p>생명, 레벨, 최고 점수로 진짜 게임처럼</p></div>
+    </div>
+    <div class="note-src" hidden>(12~17주차 예시 작품을 화면 공유로 하나씩 5초 정도씩 빠르게 실행해 보여주기)
+여러분, 우리가 12주차부터 이렇게나 많은 걸 만들었어요. 미로 탈출, 사과 받기, 만다라, 퀴즈, 동화, 그리고 지난주에 업그레이드한 게임까지요.
+이 중에서 어떤 게 제일 재밌었어요? 채팅으로 주차 번호를 하나 적어주세요! (학생 대답 기다리기)
+아이디어가 잘 안 떠오르는 친구는, 오늘 제일 재밌었던 작품을 더 발전시켜도 좋아요.</div>
+  </section>
+
+  <!-- 4. 최종 프로젝트 3주 흐름 -->
+  <section class="slide">
+    <h2>최종 프로젝트 3주 여행</h2>
+    <div class="tag">지금 여기: 18주차!</div>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card" style="border-width:5px;"><span class="emoji">📝</span><h4>18주차 (오늘) · 기획</h4><p>무엇을 만들지 정하고 기획서 쓰기, 스프라이트·배경 준비</p></div>
+      <div class="card"><span class="emoji">🛠️</span><h4>19주차 · 제작</h4><p>기획서의 "꼭 만들 기능"부터 하나씩 만들기</p></div>
+      <div class="card"><span class="emoji">🎉</span><h4>20주차 · 완성</h4><p>버그 고치기, 친구 작품 플레이하고 피드백, 20주 돌아보기</p></div>
+    </div>
+    <div class="note-src" hidden>최종 프로젝트는 3주 동안 이렇게 진행돼요.
+오늘 18주차는 기획, 그러니까 무엇을 만들지 정하고 기획서를 쓰는 날이에요.
+다음 주 19주차는 기획서대로 만드는 날이고, 20주차에는 완성해서 친구들 작품을 서로 플레이해보고 의견을 나눌 거예요.
+발표 대회가 아니니까 부담 갖지 말고, 친구가 재밌게 플레이할 작품을 만든다고 생각해주세요.</div>
+  </section>
+
+  <!-- 5. 질문: 설계도 없이 집을 지으면? -->
+  <section class="slide">
+    <h2 style="font-size:3.2vw;">설계도 없이<br>바로 집을 짓기 시작하면<br>어떻게 될까요?</h2>
+    <div style="font-size:6vw; margin-top:2vh;">🏠❓</div>
+    <div class="note-src" hidden>질문 하나 할게요.
+집을 지을 때 설계도 없이 그냥 벽돌부터 쌓기 시작하면 어떻게 될까요?
+채팅이나 목소리로 말해주세요! (학생 대답 기다리기)
+맞아요, 방이 너무 작아지거나, 문을 빼먹거나, 중간에 다 부수고 다시 지어야 할 수도 있어요.</div>
+  </section>
+
+  <!-- 6. 기획이란? -->
+  <section class="slide">
+    <div class="eyebrow">기획이란?</div>
+    <h1 class="pop-title" style="font-size:5.6vw;">기획 = 작품의 설계도</h1>
+    <div class="compare" style="margin-top:3vh;">
+      <div class="side">
+        <h4>😵 기획 없이 바로 코딩</h4>
+        <p>만들다가 "뭘 만들려고 했더라?"<br>아이디어만 계속 늘어나서 끝이 안 보여요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>🗺️ 기획서 먼저!</h4>
+        <p>"무엇을, 어떻게" 만들지 정리해두면<br>만드는 중에 길을 잃지 않아요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>코딩도 똑같아요. 집을 짓기 전에 설계도를 그리듯이, 코딩을 시작하기 전에 '무엇을, 어떻게' 만들지 정리하는 걸 '기획'이라고 해요.
+기획 없이 바로 코딩하면, 만들다가 뭘 만들려고 했는지 헷갈리고 아이디어만 계속 늘어나요.
+기획서가 있으면 만드는 중에 길을 잃지 않아요. 그래서 오늘은 코딩보다 기획서가 먼저예요!</div>
+  </section>
+
+  <!-- 7. 기획서에 들어갈 것 -->
+  <section class="slide">
+    <h2>기획서에는 이런 걸 적어요</h2>
+    <div class="grid cols-4" style="max-width:1250px;">
+      <div class="card"><span class="emoji">🏷️</span><h4>① 작품 이름</h4><p>내 작품의 제목</p></div>
+      <div class="card"><span class="emoji">💬</span><h4>② 한 줄 소개</h4><p>어떤 작품인지 한 문장으로</p></div>
+      <div class="card"><span class="emoji">🐱</span><h4>③ 캐릭터</h4><p>등장하는 스프라이트와 하는 일</p></div>
+      <div class="card"><span class="emoji">📏</span><h4>④ 규칙</h4><p>조작 방법, 점수 얻는 때, 끝나는 때</p></div>
+      <div class="card"><span class="emoji">📦</span><h4>⑤ 변수·리스트</h4><p>점수, 생명, 문제 리스트 등</p></div>
+      <div class="card"><span class="emoji">⭐</span><h4>⑥ 꼭 만들 기능</h4><p>3개 이하! 이것만 있어도 작품이 동작해요</p></div>
+      <div class="card"><span class="emoji">⏳</span><h4>⑦ 시간이 남으면</h4><p>완성 후에 하나씩 추가할 기능</p></div>
+      <div class="card"><span class="emoji">➡️</span><h4>+ 텍스트 순서도</h4><p>작품이 동작하는 순서를 화살표로</p></div>
+    </div>
+    <div class="note-src" hidden>실습지의 기획서 양식을 같이 볼까요?
+작품 이름, 한 줄 소개, 등장하는 캐릭터와 하는 일, 게임이라면 규칙, 그리고 필요한 변수나 리스트를 적어요.
+그다음이 제일 중요한 '꼭 만들 기능'과 '시간이 남으면 만들 기능'이에요.
+마지막으로 작품이 어떤 순서로 움직이는지 텍스트 순서도도 써볼 거예요. 하나씩 자세히 알려줄게요.</div>
+  </section>
+
+  <!-- 8. 범위 정하기: 꼭 vs 시간이 남으면 -->
+  <section class="slide">
+    <div class="eyebrow">범위 정하기</div>
+    <h2>"꼭" vs "시간이 남으면"</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>⭐ 꼭 만들 기능 (3개 이하)</h4>
+        <p>이것만 있어도 작품이 <b>동작하는</b> 최소한의 기능.<br>19주차에 가장 먼저 만들어요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>⏳ 시간이 남으면 만들 기능</h4>
+        <p>있으면 더 재밌지만 없어도 괜찮은 기능.<br>"꼭" 기능이 다 된 다음에 하나씩 추가해요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>여러분 머릿속에는 아이디어가 엄청 많을 거예요. 그런데 처음부터 모든 아이디어를 다 넣으면 3주 안에 완성하기가 정말 어려워요.
+그래서 기능을 두 칸으로 나눌 거예요.
+'꼭 만들 기능'은 3개 이하로, 이것만 있어도 작품이 돌아가는 최소한의 기능이에요.
+'시간이 남으면 만들 기능'은 있으면 더 재밌지만, 꼭 기능이 다 된 다음에 하나씩 추가하는 거예요.</div>
+  </section>
+
+  <!-- 9. 범위 예시: 피하기 게임 -->
+  <section class="slide">
+    <div class="tag">예시: 피하기 게임</div>
+    <h2>이렇게 나눠봐요</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>⭐ 꼭 만들 기능</h4>
+        <p>① 방향키로 이동<br>② 떨어지는 장애물 (복제)<br>③ 부딪히면 생명 감소</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>⏳ 시간이 남으면</h4>
+        <p>· 레벨업<br>· 배경 음악<br>· 최고 점수</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.35vw;">"꼭" 칸이 4개 이상이거나, 아직 안 배운 기능(온라인 대결, 3D 등)이 있다면?<br>👉 "시간이 남으면" 칸으로 옮겨요!</p>
+    <div class="note-src" hidden>예를 들어 피하기 게임을 만든다면, 방향키로 이동하기, 위에서 떨어지는 장애물, 부딪히면 생명이 줄어드는 것 — 이 세 개만 있으면 게임이 돌아가요. 이게 '꼭 만들 기능'이에요.
+레벨업, 배경 음악, 최고 점수는 있으면 좋지만 없어도 게임은 되죠? 그래서 '시간이 남으면' 칸에 넣어요.
+만약 '꼭' 칸에 4개 이상 적었거나, 온라인 대결이나 3D처럼 아직 안 배운 기능이 들어가 있으면 '시간이 남으면' 칸으로 옮겨주세요.
+기준은 딱 하나예요. "3주 뒤에 친구가 플레이할 수 있는 상태"가 되는지!</div>
+  </section>
+
+  <!-- 10. 텍스트 순서도 -->
+  <section class="slide">
+    <div class="eyebrow">텍스트 순서도</div>
+    <h2>작품의 순서를 화살표(→)로!</h2>
+    <div class="grid cols-4" style="max-width:1200px;">
+      <div class="card"><span class="emoji">🏁</span><h4>시작</h4><p>초록 깃발 → 점수 0, 생명 3</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>동작</h4><p>(반복) 장애물이 떨어짐</p></div>
+      <div class="card"><span class="emoji">❓</span><h4>조건</h4><p>만약 부딪히면 생명 -1</p></div>
+      <div class="card"><span class="emoji">🏆</span><h4>끝</h4><p>생명이 0이면 게임 오버</p></div>
+    </div>
+    <div class="card" style="margin-top:4vh; max-width:1100px; text-align:center;">
+      <p style="font-size:1.4vw; color:var(--ink);">초록 깃발 → 점수 0, 생명 3 → (반복) 장애물 떨어짐 → 만약 부딪히면 생명 -1 → 생명이 0이면 게임 오버</p>
+    </div>
+    <div class="note-src" hidden>이번엔 텍스트 순서도예요. 어려운 게 아니라, 내 작품이 어떤 순서로 움직이는지 화살표로 쭉 적는 거예요.
+시작, 동작, 조건, 끝 — 이 네 단계를 생각하면 쉬워요.
+피하기 게임이라면, 초록 깃발을 누르면 점수 0, 생명 3으로 시작하고, 반복해서 장애물이 떨어지고, 만약 부딪히면 생명이 1 줄고, 생명이 0이 되면 게임 오버예요.
+이렇게 써두면 다음 주에 어떤 블록부터 꺼내야 할지 바로 보여요!</div>
+  </section>
+
+  <!-- 11. 사용할 개념 체크 -->
+  <section class="slide">
+    <div class="tag">다 같이 활동</div>
+    <h2>이 개념, 몇 주차에 배웠더라?</h2>
+    <div class="grid cols-2" id="conceptGrid" style="max-width:1000px; gap:1.6vh 3vw;">
+      <div class="block control first">🔁 반복문 → <span class="wk" data-ans="3주차">?</span></div>
+      <div class="block control first">🔀 조건문 → <span class="wk" data-ans="4·9주차">?</span></div>
+      <div class="block variables first">📦 변수 → <span class="wk" data-ans="5·6주차">?</span></div>
+      <div class="block variables first">📋 리스트 → <span class="wk" data-ans="8·15주차">?</span></div>
+      <div class="block event first">📣 신호 → <span class="wk" data-ans="7·16주차">?</span></div>
+      <div class="block first" style="background:var(--red);">🧩 나만의 블록 → <span class="wk" data-ans="10·14주차">?</span></div>
+      <div class="block sensing first">👀 감지 블록 → <span class="wk" data-ans="4·12주차">?</span></div>
+      <div class="block control first">🍎 복제 → <span class="wk" data-ans="13주차">?</span></div>
+      <div class="block first" style="background:#0FBD8C;">✏️ 펜 → <span class="wk" data-ans="3·14주차">?</span></div>
+      <div class="block looks first">🖼️ 배경 전환 → <span class="wk" data-ans="16주차">?</span></div>
+    </div>
+    <div class="stage-controls" style="margin-top:3vh;">
+      <button class="ctrlbtn primary" id="btnRevealWeeks">👀 정답 보기</button>
+      <button class="ctrlbtn reset" id="btnHideWeeks">🔄 다시 가리기</button>
+    </div>
+    <div class="note-src" hidden>기획서를 쓰려면 내 작품에 어떤 개념이 필요한지 알아야겠죠?
+실습지 '사용할 개념 체크'에 몇 주차에 배웠는지 적는 칸이 있어요.
+반복문은 몇 주차에 배웠을까요? 채팅으로 맞혀보세요! (학생 대답 기다린 뒤 '정답 보기' 버튼 누르기)
+기억이 안 나는 개념은 그 주차 실습지를 다시 펼쳐보면 돼요. 다음 주 제작할 때 정말 큰 도움이 될 거예요.</div>
+  </section>
+
+  <!-- 12. 아이디어 카드 -->
+  <section class="slide">
+    <h2>아이디어가 안 떠오른다면? 카드 고르기!</h2>
+    <div class="grid cols-3" style="max-width:1200px;">
+      <div class="card"><span class="emoji">⭐</span><h4>카드 1. 점수 획득 게임</h4><p>방향키로 움직여 랜덤하게 나타나는 아이템 모으기<br>→ 변수(점수), 반복문, 감지(닿았는가?)</p></div>
+      <div class="card"><span class="emoji">☄️</span><h4>카드 2. 피하기 게임</h4><p>위에서 떨어지는 장애물 피하기, 부딪히면 생명 감소<br>→ 복제, 변수(생명), 게임 오버, 최고 점수</p></div>
+      <div class="card"><span class="emoji">❓</span><h4>카드 3. 퀴즈 게임</h4><p>좋아하는 주제로 문제 10개, 점수와 결과 화면<br>→ 리스트, 묻고 기다리기, 조건문</p></div>
+      <div class="card"><span class="emoji">📖</span><h4>카드 4. 갈림길 동화</h4><p>선택에 따라 결말이 3개 이상으로 나뉘는 이야기<br>→ 배경 전환, 신호 보내고 기다리기, 조건문</p></div>
+      <div class="card"><span class="emoji">🌀</span><h4>카드 5. 미로 탈출 시리즈</h4><p>미로를 탈출하면 다음 단계 미로로 넘어가기<br>→ 색깔 감지, 배경 전환, 변수(단계, 시도 횟수)</p></div>
+    </div>
+    <p class="lead" style="margin-top:2.5vh; font-size:1.35vw;">카드를 골랐다면, <b>나만의 것으로 바꿀 한 가지</b>(캐릭터 · 주제 · 규칙)를 꼭 정해요!</p>
+    <div class="note-src" hidden>벌써 만들고 싶은 게 있는 친구는 그걸로 하면 돼요.
+아직 아이디어가 없는 친구는 이 다섯 장의 아이디어 카드 중에 하나를 골라보세요. 카드 아래에는 어떤 개념을 쓰면 되는지도 적혀 있어요.
+카드를 골랐다면, 그 카드를 '나만의 것'으로 바꿀 한 가지를 정해주세요. 캐릭터를 바꿔도 되고, 주제나 규칙을 바꿔도 돼요.
+친구랑 같은 장르여도 괜찮아요. 대신 캐릭터나 규칙 중 하나는 다르게 해봐요.</div>
+  </section>
+
+  <!-- 13. 기획서 쓰기 (함께 만들어요) -->
+  <section class="slide left-align">
+    <div class="tag" style="align-self:center;">기획서 작성 20분</div>
+    <h2 style="align-self:center;">나의 기획서를 써요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>실습지의 "나의 기획서" 펼치기</li>
+      <li>작품 이름 + 한 줄 소개 쓰기</li>
+      <li>캐릭터와 하는 일, 규칙 쓰기</li>
+      <li>필요한 변수·리스트 적기</li>
+      <li>"꼭 만들 기능" 3개 이하 → 나머지는 "시간이 남으면"</li>
+      <li>사용할 개념에 체크하고 주차 적기</li>
+    </ol>
+    <div class="note-src" hidden>이제 20분 동안 각자 기획서를 써볼 거예요. 실습지의 '나의 기획서'를 펼쳐주세요.
+위에서부터 차례대로, 작품 이름과 한 줄 소개, 캐릭터와 하는 일, 규칙, 필요한 변수와 리스트를 적어요.
+'꼭 만들 기능'은 3개까지만! 나머지 아이디어는 전부 '시간이 남으면' 칸에 넣어주세요.
+아직 코딩은 시작하지 말고 기획서부터 완성해요. 설계도 없이 집 지으면 안 되잖아요?
+(교사 순회: '꼭' 칸이 4개 이상이거나 안 배운 기능이 있으면 "이건 시간이 남으면 칸으로 옮겨볼까?" 제안하기)</div>
+  </section>
+
+  <!-- 14. 범위 셀프 점검 -->
+  <section class="slide">
+    <h2>내 기획, 3주 안에 완성할 수 있을까?</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card"><span class="emoji">3️⃣</span><h4>"꼭" 칸이 3개 이하?</h4><p>4개 이상이면 하나를 "시간이 남으면"으로 옮겨요.</p></div>
+      <div class="card"><span class="emoji">📚</span><h4>배운 걸로 만들 수 있나?</h4><p>온라인 대결, 3D처럼 안 배운 기능은 "시간이 남으면"으로!</p></div>
+      <div class="card"><span class="emoji">🎮</span><h4>3주 뒤 친구가 플레이?</h4><p>"꼭" 기능만으로 친구가 끝까지 해볼 수 있으면 OK!</p></div>
+    </div>
+    <div class="note-src" hidden>기획서를 거의 다 썼으면, 스스로 점검해볼까요?
+첫째, '꼭 만들 기능'이 3개 이하인가요? 둘째, 지금까지 배운 것으로 만들 수 있는 기능인가요?
+셋째, '꼭' 기능만 있어도 3주 뒤에 친구가 플레이할 수 있나요?
+세 개 다 '네'라면 아주 좋은 기획이에요. 하나라도 '아니요'면 지금 고쳐보세요. (학생들 기획서를 보며 범위가 너무 큰 학생 개별 코칭)</div>
+  </section>
+
+  <!-- 15. 소회의실 활동 -->
+  <section class="slide left-align">
+    <div class="tag" style="align-self:center;">소회의실 · 2~3명 · 10분</div>
+    <h2 style="align-self:center;">친구에게 내 기획서를 소개해요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>한 명씩 돌아가며 기획서 읽어주기</li>
+      <li>듣는 친구는 "궁금한 점 1개" 질문하기</li>
+      <li>들은 질문·의견은 실습지 "친구 의견" 칸에 적기</li>
+    </ol>
+    <p class="lead" style="align-self:center; font-size:1.3vw; margin-top:2vh;">질문 예시: "게임은 언제 끝나?" · "제일 어려울 것 같은 기능은 뭐야?" · "주인공은 누구야?"</p>
+    <div class="note-src" hidden>이제 소회의실로 2~3명씩 나눠서 10분 동안 서로 기획서를 소개해볼 거예요.
+한 명씩 돌아가면서 자기 기획서를 읽어주고, 듣는 친구는 궁금한 점을 딱 1개씩 질문해주세요.
+예를 들어 "게임은 언제 끝나?", "제일 어려울 것 같은 기능은 뭐야?" 이런 거요.
+친구가 해준 질문이나 의견은 실습지 맨 아래 '친구 의견' 칸에 적어두세요. 선생님도 소회의실을 돌아다니면서 들어볼게요.
+(소회의실 순회하며 범위가 너무 큰 기획 확인하기)</div>
+  </section>
+
+  <!-- 16. 스프라이트·배경 준비 + 저장 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">작품 재료 준비하고 저장하기</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>스크래치에서 새 프로젝트 만들기</li>
+      <li>기획서의 캐릭터대로 스프라이트 추가하기</li>
+      <li>작품에 어울리는 배경 추가하기</li>
+      <li>"6-2_이름_최종프로젝트"로 저장하기 💾</li>
+    </ol>
+    <div class="card" style="align-self:center; margin-top:3vh; text-align:center; max-width:720px;">
+      <p style="font-size:1.4vw; color:var(--ink);">예: <b>최종 프로젝트_사과피하기</b> — 19·20주차에 이 파일을 이어서 써요!</p>
+    </div>
+    <div class="note-src" hidden>소회의실에서 돌아왔으면, 이제 스크래치를 열어서 작품 재료를 준비할 거예요.
+새 프로젝트를 만들고, 기획서에 적은 캐릭터대로 스프라이트를 추가하고, 어울리는 배경도 골라주세요.
+그리고 이게 정말 중요해요! 반드시 '6-2_이름_최종프로젝트'로 저장해주세요.
+다음 주랑 그다음 주에 이 파일을 이어서 만들 거라서, 이름이 다르면 찾기 어려워요. 평소처럼 저장 메뉴로 저장하면 돼요.</div>
+  </section>
+
+  <!-- 17. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1050px;">
+      <div class="card"><span class="badge must">필수</span><p>기획서를 끝까지 작성하고, 필요한 스프라이트와 배경을 추가해서 "6-2_이름_최종프로젝트"로 저장하기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>텍스트 순서도를 작성하고, 필요한 변수·리스트를 미리 만들어두기</p></div>
+      <div class="card"><span class="badge extra">추가</span><p>"꼭 만들 기능" 중 가장 어려울 것 같은 기능 하나를 미리 시험 삼아 만들어보기</p></div>
+      <div class="card"><span class="badge planb">막혔을 때</span><p>아이디어 카드 하나를 그대로 골라 기획서를 채우고, 캐릭터만 내가 좋아하는 것으로 바꾸기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 남은 시간은 스스로 해보는 시간이에요.
+필수는 기획서를 끝까지 쓰고, 스프라이트와 배경을 추가해서 '6-2_이름_최종프로젝트'로 저장하는 거예요.
+시간이 남으면 도전 과제로 텍스트 순서도를 쓰고, 필요한 변수와 리스트를 미리 만들어두세요.
+
+[도전 과제 하는 법]
+- 변수 만들기: 변수 카테고리 → "변수 만들기" → 이름(예: 점수, 생명) 입력 → 확인
+- 리스트 만들기: 변수 카테고리 → "리스트 만들기" → 이름(예: 문제, 정답) 입력 → 확인
+
+[추가 과제 하는 법]
+- 먼저 지금 상태를 저장한 다음, '꼭 만들 기능' 중 제일 어려울 것 같은 것 하나만 골라 시험 삼아 만들어봐요. (예: 복제로 장애물 떨어뜨리기) 안 돼도 괜찮아요, 다음 주에 같이 해결하면 돼요.
+
+아이디어가 정말 안 떠오르면, 아이디어 카드 하나를 그대로 골라서 기획서를 채우고 캐릭터만 내가 좋아하는 걸로 바꿔도 충분해요!</div>
+  </section>
+
+  <!-- 18. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 기획서 항목(소개, 캐릭터, 규칙, 변수) 채우기</div>
+      <div class="recap-check"><span class="check">✓</span> "꼭 만들 기능"을 3주 안에 완성할 크기로 정하기</div>
+      <div class="recap-check"><span class="check">✓</span> 작품의 흐름을 텍스트 순서도로 표현하기</div>
+      <div class="recap-check"><span class="check">✓</span> 필요한 개념을 배운 주차와 연결하기</div>
+      <div class="recap-check"><span class="check">✓</span> 친구의 기획을 듣고 질문·의견 나누기</div>
+    </div>
+    <div class="note-src" hidden>오늘 한 걸 정리해볼까요?
+기획서에 소개, 캐릭터, 규칙, 변수를 채웠고, '꼭 만들 기능'을 3주 안에 완성할 수 있는 크기로 정했어요.
+작품의 흐름을 순서도로 써봤고, 필요한 개념을 몇 주차에 배웠는지도 연결해봤어요.
+그리고 소회의실에서 친구 기획을 듣고 질문도 해줬죠. 다들 '6-2_이름_최종프로젝트'로 저장했는지 마지막으로 확인해주세요!</div>
+  </section>
+
+  <!-- 19. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">설계도대로<br>내 작품을 만들어요!</h1>
+    <p class="lead">19주차 제작 — "꼭 만들 기능"부터 하나씩</p>
+    <div style="font-size:4vw; margin-top:2vh;">🛠️</div>
+    <div class="note-src" hidden>오늘은 내 작품의 설계도를 완성했어요.
+다음 시간은 하루 종일 제작 시간이에요! 기획서의 '꼭 만들 기능'부터 하나씩 만들어볼 거예요.
+오늘 쓴 기획서를 꼭 챙겨오세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 11번 슬라이드: 개념-주차 정답 보기 / 가리기
+  const weekSpans = document.querySelectorAll('#conceptGrid .wk');
+  document.getElementById('btnRevealWeeks').addEventListener('click', () => {
+    weekSpans.forEach(s => { s.textContent = s.dataset.ans; });
+  });
+  document.getElementById('btnHideWeeks').addEventListener('click', () => {
+    weekSpans.forEach(s => { s.textContent = '?'; });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13주차 — 복제(clone)로 사과 받기 게임 만들기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">13주차 · 복제(clone)</div>
+    <h1>오늘의 도전:<br>하늘에서 쏟아지는 사과를 받아라!</h1>
+    <p class="lead">사과 1개로 사과 100개를 만드는 마법을 배워요</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 진짜 게임다운 게임을 만드는 날이에요.
+하늘에서 사과가 계속 떨어지고, 고양이로 받으면 점수가 올라가는 게임이에요.
+그런데 사과를 엄청 많이 떨어뜨리려면 특별한 마법이 하나 필요해요. 그 마법이 뭔지 오늘 같이 알아봐요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🐑 복제(clone)가 뭔지 알아보기</li>
+      <li>🐟 원본과 복제본 — 붕어빵 틀과 붕어빵</li>
+      <li>🗑️ 다 쓴 복제본은 꼭 지우기</li>
+      <li>🍎 사과 받기 게임 만들기 (점수 변수와 함께!)</li>
+      <li>💾 "6-2_이름_사과받기"로 저장하기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 복제가 뭔지 알아보고, 원본과 복제본이 어떻게 다른지 붕어빵에 비유해서 배워볼 거예요.
+그리고 다 쓴 복제본은 왜 꼭 지워야 하는지 알아본 다음,
+점수 변수까지 써서 사과 받기 게임을 완성하고 저장할 거예요.</div>
+  </section>
+
+  <!-- 3. 도입 질문 -->
+  <section class="slide">
+    <div class="tag">다 같이 생각해요</div>
+    <h2 style="font-size:3vw;">사과 30개가 떨어지는 게임을 만들려면<br>사과 스프라이트를 30개 만들어야 할까요?</h2>
+    <div style="font-size:5vw; margin-top:1vh;">🍎🍎🍎🍎🍎❓</div>
+    <p class="lead" style="font-size:1.5vw;">채팅으로 "네" 또는 "아니요"를 보내주세요!</p>
+    <div class="note-src" hidden>질문 하나로 시작해볼게요.
+하늘에서 사과 30개가 떨어지는 게임을 만들고 싶어요. 그러면 사과 스프라이트를 30개나 만들어야 할까요?
+30개를 하나하나 추가하고, 코드도 30번 똑같이 넣어야 한다면 어떨 것 같아요?
+채팅으로 "네" 또는 "아니요"를 보내주세요. (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 4. 정답: 복제 -->
+  <section class="slide">
+    <div class="eyebrow">정답은 아니요! 비밀은 바로</div>
+    <h1 class="pop-title" style="font-size:6.5vw;">복제 (Clone)</h1>
+    <div class="compare" style="margin-top:3vh;">
+      <div class="side">
+        <h4>😵 직접 30개 만들기</h4>
+        <p>사과 스프라이트 30개를 추가하고<br>코드도 30번 똑같이 넣어야 해요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>😎 1개 + 복제 30번</h4>
+        <p>사과는 딱 1개만 만들고,<br>"복제해!"라고 30번 시키면 끝! 코드도 함께 복사돼요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>정답은 "아니요"예요! 비밀은 바로 '복제'예요.
+복제는 프로그램이 실행되는 동안 스프라이트를 복사해서 똑같은 친구를 계속 만들어내는 기능이에요.
+사과를 30번 직접 만들 필요 없이, 사과 1개만 만들고 "복제해!"라고 30번 시키면 돼요.
+그리고 신기한 건, 모양만 복사되는 게 아니라 코드도 함께 복사된다는 거예요.</div>
+  </section>
+
+  <!-- 5. 원본 vs 복제본 (붕어빵) -->
+  <section class="slide">
+    <h2>원본은 붕어빵 틀, 복제본은 붕어빵!</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>🍳 원본 사과 = 붕어빵 틀</h4>
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block event first" style="font-size:1.2vw;">🏁 초록 깃발을 클릭했을 때</div>
+        </div>
+        <p>숨겨진 채로 1초마다<br>복제본을 찍어내기만 해요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>🐟 복제본 사과 = 붕어빵</h4>
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first" style="font-size:1.2vw;">복제되었을 때</div>
+        </div>
+        <p>태어나면 화면 위쪽 랜덤 위치에<br>나타나서 아래로 떨어져요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>붕어빵 가게를 떠올려볼까요? 붕어빵 틀은 손님에게 팔지 않죠. 틀은 붕어빵을 찍어내기만 해요.
+원본 사과가 바로 이 붕어빵 틀이에요. 숨겨진 채로 1초마다 복제본을 하나씩 찍어내기만 해요.
+복제본 사과는 붕어빵이에요. 태어나면 화면 위쪽 아무 데나 나타나서 아래로 떨어지죠.
+기억할 것 하나! 원본은 '초록 깃발을 클릭했을 때' 아래 코드를, 복제본은 '복제되었을 때' 아래 코드를 실행해요.</div>
+  </section>
+
+  <!-- 6. 복제 공장 데모 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2 style="margin-bottom:1.5vh;">사과 복제 공장</h2>
+    <div class="grid-stage" id="appleStage" style="width:46vw;"></div>
+    <div class="stage-controls">
+      <button class="ctrlbtn primary" id="btnRun">🏁 초록 깃발 (복제 시작)</button>
+      <button class="ctrlbtn" id="btnCatLeft">⬅️ 고양이 왼쪽</button>
+      <button class="ctrlbtn" id="btnCatRight">➡️ 고양이 오른쪽</button>
+      <button class="ctrlbtn" id="btnDelete">🗑️ 복제본 삭제하기: 켜짐</button>
+      <button class="ctrlbtn reset" id="btnAppleReset">🔄 처음으로</button>
+    </div>
+    <p class="lead" style="font-size:1.4vw; margin:0;" id="appleStatus">원본 🍎 (숨김) · 복제본 0개 · 점수 0</p>
+    <div class="note-src" hidden>지금부터 선생님 화면에서 복제가 어떻게 되는지 보여줄게요.
+초록 깃발을 누르면, 숨어 있는 원본 사과가 1초쯤마다 복제본을 하나씩 찍어내요. 아래 숫자를 보면 복제본이 몇 개인지 알 수 있어요.
+고양이를 어느 쪽으로 움직일지 채팅이나 목소리로 알려주세요. 선생님이 버튼으로 움직여볼게요! (학생들 지시대로 고양이 조종)
+이번엔 '복제본 삭제하기'를 꺼볼게요. 바닥에 떨어진 사과가 어떻게 되는지, 복제본 개수가 어떻게 되는지 잘 보세요.
+(삭제를 끈 채 30초쯤 실행 → 사과가 바닥에 쌓이고, 고양이 칸에 멈춘 사과 때문에 점수가 계속 오르는 것까지 보여주기)
+무슨 일이 생겼나요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 7. 복제본은 꼭 지워야 해요 -->
+  <section class="slide">
+    <h2>다 쓴 복제본은 꼭 지워요!</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>😱 지우지 않으면</h4>
+        <p>바닥에 떨어진 사과, 고양이에게 잡힌 사과가 화면에 계속 쌓여요.<br>스크래치는 복제본을 <b>최대 300개</b>까지만 만들 수 있어서, 결국 사과가 더 안 나와요!</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first" style="font-size:1.2vw;">이 복제본 삭제하기</div>
+        </div>
+        <h4>✨ 할 일이 끝나면 삭제</h4>
+        <p>바닥까지 떨어졌거나 고양이에게 잡히면 바로 지워서 깔끔하게 정리해요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>방금 데모에서 봤죠? 복제본을 지우지 않으면 사과가 화면에 계속 쌓였어요.
+스크래치는 복제본을 최대 300개까지만 만들 수 있어요. 그래서 300개가 꽉 차면 새 사과가 더 안 나오고, 게임이 멈춘 것처럼 보여요.
+그래서 바닥까지 떨어진 사과, 고양이에게 잡힌 사과처럼 할 일이 끝난 복제본은 '이 복제본 삭제하기'로 꼭 정리해줘야 해요.
+붕어빵을 다 먹으면 접시를 치우는 것처럼요!</div>
+  </section>
+
+  <!-- 8. 새 블록 3총사 -->
+  <section class="slide">
+    <h2>오늘의 새 블록 3총사</h2>
+    <div class="grid cols-3" style="max-width:1150px;">
+      <div class="card">
+        <div class="block control first" style="font-size:1.2vw; min-width:0; margin-bottom:1.5vh;">나 자신 복제하기</div>
+        <h4>🍳 찍어내기</h4>
+        <p>원본이 사용해요. 실행할 때마다 나랑 똑같은 복제본이 하나 생겨요.</p>
+      </div>
+      <div class="card">
+        <div class="block control first" style="font-size:1.2vw; min-width:0; margin-bottom:1.5vh;">복제되었을 때</div>
+        <h4>🐟 태어났을 때</h4>
+        <p>복제본이 막 태어난 순간 이 아래 코드가 실행돼요.</p>
+      </div>
+      <div class="card">
+        <div class="block control first" style="font-size:1.2vw; min-width:0; margin-bottom:1.5vh;">이 복제본 삭제하기</div>
+        <h4>🗑️ 정리하기</h4>
+        <p>할 일이 끝난 복제본을 화면에서 지워요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘 새로 쓸 블록은 딱 3개예요. 셋 다 주황색 '제어' 카테고리 맨 아래쪽에 있어요.
+'나 자신 복제하기'는 원본이 쓰는 블록이에요. 실행할 때마다 복제본이 하나씩 생겨요.
+'복제되었을 때'는 복제본이 막 태어났을 때 실행되는 시작 블록이고,
+'이 복제본 삭제하기'는 할 일이 끝난 복제본을 지우는 블록이에요. 제어 카테고리에서 같이 찾아볼까요?</div>
+  </section>
+
+  <!-- 9. 오늘 만들 스크립트: 고양이 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트 ① 고양이</h2>
+    <div class="grid cols-3" style="max-width:1200px;">
+      <div class="block-stack">
+        <div class="block event first" style="font-size:1.2vw;">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block motion" style="font-size:1.2vw;">x: 0 y: -140 (으)로 이동하기</div>
+        <div class="block variables" style="font-size:1.2vw;">점수를 0 으로 정하기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first" style="font-size:1.2vw;">➡️ 오른쪽 화살표 키를 눌렀을 때</div>
+        <div class="block motion" style="font-size:1.2vw;">x좌표를 15 만큼 바꾸기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first" style="font-size:1.2vw;">⬅️ 왼쪽 화살표 키를 눌렀을 때</div>
+        <div class="block motion" style="font-size:1.2vw;">x좌표를 -15 만큼 바꾸기</div>
+      </div>
+    </div>
+    <div class="note-src" hidden>먼저 사과를 받을 고양이부터 볼게요.
+초록 깃발을 누르면 고양이가 화면 아래쪽 x: 0, y: -140으로 가고, 점수는 0으로 시작해요.
+점수 변수는 변수 카테고리에서 새로 만들 거예요. 이때 '모든 스프라이트에서 사용'으로 만들어야 사과도 점수를 바꿀 수 있어요.
+그리고 오른쪽, 왼쪽 화살표 키로 고양이를 좌우로 15만큼씩 움직여요. 1주차에 했던 방향키랑 똑같죠?</div>
+  </section>
+
+  <!-- 10. 오늘 만들 스크립트: 사과 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트 ② 사과</h2>
+    <div class="compare" style="max-width:1250px; align-items:flex-start;">
+      <div class="side" style="flex:.8;">
+        <h4>🍳 원본 (붕어빵 틀)</h4>
+        <div class="block-stack">
+          <div class="block event first" style="font-size:1.1vw;">🏁 초록 깃발을 클릭했을 때</div>
+          <div class="block looks" style="font-size:1.1vw;">숨기기</div>
+          <div class="block control" style="font-size:1.1vw;">무한 반복하기</div>
+          <div class="block control" style="font-size:1.1vw; margin-left:2vw;">나 자신 복제하기</div>
+          <div class="block control" style="font-size:1.1vw; margin-left:2vw;">1 초 기다리기</div>
+        </div>
+      </div>
+      <div class="side" style="flex:1.4;">
+        <h4>🐟 복제본 (붕어빵)</h4>
+        <div class="block-stack">
+          <div class="block control first" style="font-size:1.1vw;">복제되었을 때</div>
+          <div class="block motion" style="font-size:1.1vw;">x: (-220 부터 220 사이의 난수) y: 170 (으)로 이동하기</div>
+          <div class="block looks" style="font-size:1.1vw;">보이기</div>
+          <div class="block control" style="font-size:1.1vw;">&lt;(y좌표) &lt; -170&gt; 까지 반복하기</div>
+          <div class="block motion" style="font-size:1.1vw; margin-left:2vw;">y좌표를 -5 만큼 바꾸기</div>
+          <div class="block control" style="font-size:1.1vw; margin-left:2vw;">만약 &lt;고양이 에 닿았는가?&gt; 라면</div>
+          <div class="block variables" style="font-size:1.1vw; margin-left:4vw;">점수를 1 만큼 바꾸기</div>
+          <div class="block control" style="font-size:1.1vw; margin-left:4vw;">이 복제본 삭제하기</div>
+          <div class="block control" style="font-size:1.1vw;">이 복제본 삭제하기</div>
+        </div>
+      </div>
+    </div>
+    <div class="note-src" hidden>이번엔 사과예요. 사과 스프라이트 하나에 스크립트가 2개 들어가요.
+왼쪽 원본은 붕어빵 틀이라서 먼저 숨고, 무한 반복으로 1초마다 나 자신을 복제해요.
+오른쪽 복제본은 태어나면 맨 위 랜덤한 x 위치로 가서 '보이기'로 모습을 드러내요. 원본이 숨어 있으니까 복제본도 숨은 채로 태어나거든요!
+그리고 y좌표가 -170보다 작아질 때까지, 그러니까 바닥에 닿을 때까지 5씩 떨어져요. 떨어지다가 고양이에 닿으면 점수를 1 올리고 바로 사라져요.
+맨 아래 '이 복제본 삭제하기'는 반복이 끝난 뒤, 그러니까 고양이가 못 받고 바닥까지 떨어진 경우에 실행돼요.</div>
+  </section>
+
+  <!-- 11. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>점수 변수 만들기 → 고양이: 시작 위치 + 점수 0</li>
+      <li>고양이: 방향키로 좌우 이동 (15 / -15)</li>
+      <li>Apple 스프라이트 추가 → 원본: 숨기기 + 무한 반복 복제</li>
+      <li>복제본: 위쪽 랜덤 위치로 이동 → 보이기</li>
+      <li>바닥까지 떨어지기 + 고양이에 닿으면 점수 +1 → 삭제</li>
+      <li>반복 아래에 이 복제본 삭제하기</li>
+      <li>실행 확인 → "6-2_이름_사과받기"로 저장</li>
+    </ol>
+    <div class="note-src" hidden>자, 이제 진짜 만들어봐요! 선생님 화면을 보면서 한 단계씩 따라오세요.
+먼저 점수 변수를 만들고, 고양이에게 시작 위치와 방향키 코드를 넣어요.
+그 다음 스프라이트 고르기에서 Apple을 추가하고, 원본 코드와 복제본 코드를 차례로 만들 거예요.
+다 만들면 초록 깃발을 눌러서 사과가 계속 떨어지는지, 받으면 점수가 오르는지 확인해요.
+마지막으로 꼭! 파일 > 저장하기로 "6-2_이름_사과받기"라는 이름으로 저장해주세요. 17주차에 이 게임을 다시 열어서 업그레이드할 거라서, 이름이 정말 중요해요!</div>
+  </section>
+
+  <!-- 12. 이럴 땐 이렇게 -->
+  <section class="slide">
+    <h2>앗, 이상해요! 이럴 땐 이렇게</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">👻</span><h4>사과가 하나도 안 보여요</h4><p>복제본 코드에 <b>보이기</b>가 있나요? 원본이 숨어 있으면 복제본도 숨은 채로 태어나요.</p></div>
+      <div class="card"><span class="emoji">🎈</span><h4>위쪽에 사과 하나가 가만히 떠 있어요</h4><p>원본 코드에 <b>숨기기</b>가 있나요? 원본은 틀이라서 숨겨야 해요.</p></div>
+      <div class="card"><span class="emoji">🔢</span><h4>점수가 한 번에 여러 점 올라요</h4><p>점수를 올린 <b>바로 다음</b>에 이 복제본 삭제하기를 넣었나요?</p></div>
+      <div class="card"><span class="emoji">⏳</span><h4>시간이 지나면 사과가 안 나와요</h4><p>반복 블록 <b>아래</b>에 이 복제본 삭제하기가 있나요? (300개 한도!)</p></div>
+    </div>
+    <div class="note-src" hidden>혹시 잘 안 되는 친구 있나요? 자주 생기는 문제 4가지를 같이 볼게요.
+사과가 하나도 안 보이면, 복제본 코드에 '보이기'가 빠졌을 거예요. 복제본은 원본을 그대로 따라 해서, 숨은 채로 태어나거든요.
+위쪽에 사과 하나가 가만히 떠 있으면, 원본에 '숨기기'가 없는 거예요.
+점수가 한 번에 여러 점 오르면, 점수를 올린 바로 다음에 복제본을 지웠는지 확인해요. 안 지우면 계속 닿아 있는 걸로 감지돼요.
+시간이 지나면 사과가 안 나오면, 반복 블록 아래에 '이 복제본 삭제하기'가 있는지 확인해요.
+(문제가 있는 학생은 화면 공유를 부탁해서 같이 확인하기)</div>
+  </section>
+
+  <!-- 13. 확인 퀴즈 -->
+  <section class="slide">
+    <div class="tag">채팅으로 답해요</div>
+    <h2>확인 퀴즈</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="emoji">1️⃣</span><h4>원본 사과와 복제본 사과는<br>각각 어떤 일을 하나요?</h4></div>
+      <div class="card"><span class="emoji">2️⃣</span><h4>이 복제본 삭제하기를 하지 않으면<br>어떤 문제가 생기나요?</h4></div>
+    </div>
+    <div class="note-src" hidden>실습지에 있는 확인 퀴즈를 같이 풀어볼게요.
+첫 번째, 원본 사과와 복제본 사과는 각각 어떤 일을 하나요? 채팅으로 답해주세요. (학생 대답 기다리기)
+(정답: 원본은 숨어서 복제본을 찍어내고, 복제본은 위에서 나타나 아래로 떨어져요.)
+두 번째, '이 복제본 삭제하기'를 하지 않으면 어떤 문제가 생길까요? (학생 대답 기다리기)
+(정답: 복제본이 화면에 계속 쌓이고, 300개가 차면 사과가 더 안 나와요. 잡은 사과를 안 지우면 점수가 여러 번 올라가요.)</div>
+  </section>
+
+  <!-- 14. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1050px;">
+      <div class="card"><span class="badge must">필수</span><p>사과 받기 게임을 완성하고 "6-2_이름_사과받기"로 저장하기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>사과가 떨어지는 속도를 랜덤으로 바꾸기 (y좌표를 (-3 부터 -8 사이의 난수)만큼 바꾸기)</p></div>
+      <div class="card"><span class="badge extra">추가</span><p>폭탄 스프라이트를 하나 더 만들어 같은 방식으로 복제하고, 받으면 점수가 1 줄어들게 하기</p></div>
+      <div class="card"><span class="badge planb">막혔을 때</span><p>복제는 잠시 빼고 사과 1개만 떨어지게 먼저 만든 뒤, 원본 코드에 나 자신 복제하기를 추가하기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요. 필수는 게임을 완성하고 "6-2_이름_사과받기"로 저장하는 거예요.
+
+[도전 과제 하는 법]
+- 복제본 코드의 반복 안에 있는 'y좌표를 -5만큼 바꾸기'에서, -5 자리에 연산 카테고리의 '(1)부터 (10) 사이의 난수'를 끼워 넣고 숫자를 -3과 -8로 바꿔요.
+- 그러면 사과마다 떨어지는 속도가 조금씩 달라져요.
+
+[추가 과제 하는 법]
+- 스프라이트 고르기에서 폭탄처럼 보이는 스프라이트를 하나 추가해요. (사과 코드를 폭탄 스프라이트로 끌어다 놓으면 코드가 복사돼요!)
+- 원본 코드와 복제본 코드를 사과와 똑같이 만들고, 고양이에 닿았을 때 '점수를 1만큼 바꾸기' 대신 '점수를 -1만큼 바꾸기'로 바꿔요.
+- 폭탄이 너무 자주 나오면 원본의 기다리기 시간을 2초나 3초로 늘려보세요.
+
+[막혔을 때]
+- 복제는 잠시 빼고, 사과 1개가 초록 깃발을 누르면 위에서 아래로 떨어지게만 먼저 만들어봐요.
+- 그게 되면 그 코드를 '복제되었을 때' 아래로 옮기고, 원본 코드에 '나 자신 복제하기'를 추가하면 돼요.</div>
+  </section>
+
+  <!-- 15. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%; max-width:900px;">
+      <div class="recap-check"><span class="check">✓</span> 복제 = 실행 중에 스프라이트를 복사해 여러 개로 늘리기</div>
+      <div class="recap-check"><span class="check">✓</span> 원본(붕어빵 틀) vs 복제본(붕어빵)의 역할 차이</div>
+      <div class="recap-check"><span class="check">✓</span> 나 자신 복제하기 + 복제되었을 때 함께 쓰기</div>
+      <div class="recap-check"><span class="check">✓</span> 할 일이 끝난 복제본은 이 복제본 삭제하기로 정리</div>
+      <div class="recap-check"><span class="check">✓</span> 복제 + 점수 변수로 사과 받기 게임 완성</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼까요?
+복제는 실행 중에 스프라이트를 복사해서 여러 개로 늘리는 거였어요.
+원본은 붕어빵 틀처럼 숨어서 찍어내기만 하고, 복제본은 붕어빵처럼 실제로 화면에서 움직였죠.
+'나 자신 복제하기'와 '복제되었을 때'를 짝꿍처럼 함께 쓰고, 할 일이 끝난 복제본은 꼭 지웠어요.
+그리고 점수 변수까지 합쳐서 사과 받기 게임을 완성했어요. "6-2_이름_사과받기"로 저장했는지 한 번 더 확인해주세요!</div>
+  </section>
+
+  <!-- 16. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">빙글빙글 화려한<br>만다라를 그려봐요!</h1>
+    <p class="lead">3주차 펜 + 10주차 나만의 블록 다시 꺼내기</p>
+    <div style="font-size:4vw; margin-top:2vh;">🌸</div>
+    <div class="note-src" hidden>오늘은 복제로 사과를 잔뜩 만들어봤어요.
+다음 시간에는 3주차에 썼던 펜과 10주차에 만든 나만의 블록을 다시 꺼내서, 빙글빙글 돌아가는 화려한 만다라 그림을 그려볼 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 6번 슬라이드: 사과 복제 공장 데모 (공통 .grid-stage / .stage-flag 스타일 재사용)
+  (function(){
+    const COLS = 8, ROWS = 4;
+    const stageEl = document.getElementById('appleStage');
+    const slideEl = stageEl.closest('.slide');
+    const statusEl = document.getElementById('appleStatus');
+    const runBtn = document.getElementById('btnRun');
+    const delBtn = document.getElementById('btnDelete');
+    stageEl.style.setProperty('--stage-cols', COLS);
+    stageEl.style.setProperty('--stage-rows', ROWS);
+
+    const catEl = document.createElement('div');
+    catEl.className = 'stage-flag';
+    catEl.textContent = '🐱';
+    stageEl.appendChild(catEl);
+
+    let apples = [], catX = 3, score = 0, ticks = 0, timer = null, deleteOn = true;
+
+    function place(el, x, y){ el.style.setProperty('--gx', x); el.style.setProperty('--gy', y); }
+    function updateStatus(){
+      statusEl.textContent = '원본 🍎 (숨김) · 복제본 ' + apples.length + '개 · 점수 ' + score;
+    }
+    function removeApple(a){
+      a.el.style.transition = 'opacity .3s ease';
+      a.el.style.opacity = '0';
+      setTimeout(() => a.el.remove(), 320);
+    }
+    function cloneApple(){
+      const el = document.createElement('div');
+      el.className = 'stage-flag';
+      el.textContent = '🍎';
+      const a = { el, gx: Math.floor(Math.random() * COLS), gy: 0 };
+      place(el, a.gx, a.gy);
+      stageEl.appendChild(el);
+      apples.push(a);
+    }
+    function tick(){
+      if(!slideEl.classList.contains('active')){ stop(); return; }
+      ticks++;
+      const keep = [];
+      apples.forEach(a => {
+        if(a.gy < ROWS - 1){ a.gy++; place(a.el, a.gx, a.gy); keep.push(a); }
+        else if(deleteOn){ removeApple(a); }   // 바닥까지 떨어짐 → 삭제
+        else{ keep.push(a); }                  // 삭제 안 하면 바닥에 계속 남음
+      });
+      apples = keep.filter(a => {
+        if(a.gy === ROWS - 1 && a.gx === catX){
+          score++;                              // 고양이에 닿음 → 점수 +1
+          if(deleteOn){ removeApple(a); return false; }
+        }
+        return true;
+      });
+      if(ticks % 2 === 1) cloneApple();         // 원본: 나 자신 복제하기 → 기다리기
+      updateStatus();
+    }
+    function start(){ if(timer) return; timer = setInterval(tick, 500); runBtn.textContent = '⏹ 멈추기'; }
+    function stop(){ clearInterval(timer); timer = null; runBtn.textContent = '🏁 초록 깃발 (복제 시작)'; }
+    function moveCat(d){ catX = Math.max(0, Math.min(COLS - 1, catX + d)); place(catEl, catX, ROWS - 1); }
+    function reset(){
+      stop();
+      apples.forEach(a => a.el.remove());
+      apples = []; score = 0; ticks = 0; catX = 3;
+      deleteOn = true; delBtn.textContent = '🗑️ 복제본 삭제하기: 켜짐';
+      place(catEl, catX, ROWS - 1);
+      updateStatus();
+    }
+
+    runBtn.addEventListener('click', () => timer ? stop() : start());
+    document.getElementById('btnCatLeft').addEventListener('click', () => moveCat(-1));
+    document.getElementById('btnCatRight').addEventListener('click', () => moveCat(1));
+    delBtn.addEventListener('click', () => {
+      deleteOn = !deleteOn;
+      delBtn.textContent = '🗑️ 복제본 삭제하기: ' + (deleteOn ? '켜짐' : '꺼짐');
+    });
+    document.getElementById('btnAppleReset').addEventListener('click', reset);
+    reset();
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5주차 — 변수: 값을 기억하는 상자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">5주차</div>
+    <h1>오늘의 도전:<br>내 게임의 점수판 만들기</h1>
+    <p class="lead">스페이스를 누를 때마다 점수가 쑥쑥 올라가요!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 5주차예요.
+오늘의 도전은 내 게임에 점수판을 만드는 거예요.
+스페이스를 누를 때마다 점수가 올라가는 프로그램을 같이 만들어봐요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>❓ 게임은 점수를 어떻게 기억할까?</li>
+      <li>📦 변수 = 값을 기억하는 상자</li>
+      <li>🛠️ 변수 만들기 &amp; 0으로 초기화하기</li>
+      <li>⚖️ 정하기 vs 바꾸기</li>
+      <li>🏆 점수 카운터 만들기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 게임이 점수를 어떻게 기억하는지 생각해보고, 변수가 뭔지 배워요.
+그다음 변수를 만들고, 값을 바꾸는 두 가지 방법의 차이를 알아본 뒤,
+마지막에 점수 카운터를 직접 만들어볼 거예요.</div>
+  </section>
+
+  <!-- 3. 도입 훅 -->
+  <section class="slide">
+    <div class="tag">다 같이 활동</div>
+    <h2 style="font-size:3.2vw;">게임에서 점수는<br>어떻게 기억되는 걸까요?</h2>
+    <p class="lead" style="font-size:1.6vw;">코인을 먹을 때마다 점수가 올라가고,<br>게임을 다시 시작하면 0점부터 시작하죠?<br>컴퓨터는 그 숫자를 어디에 담아둘까요? 채팅으로 적어보세요!</p>
+    <div style="font-size:6vw; margin-top:1vh;">🪙❓</div>
+    <div class="note-src" hidden>여러분, 게임할 때 코인을 먹으면 점수가 올라가죠?
+그리고 게임을 다시 시작하면 점수가 0점부터 다시 시작해요.
+컴퓨터는 그 점수 숫자를 어디에 기억해두는 걸까요? 채팅으로 자유롭게 적어볼래요? (학생 대답 기다리기)
+"상자에 넣어둔다", "메모해둔다" 같은 답이 나오면 칭찬해주세요!</div>
+  </section>
+
+  <!-- 4. 변수란? (데모) -->
+  <section class="slide">
+    <div class="eyebrow">정답</div>
+    <h1 class="pop-title" style="font-size:5.5vw;">변수 (Variable)</h1>
+    <p class="lead" style="font-size:1.5vw; margin-bottom:2vh;">이름표를 붙인 <b>상자</b>! 안에 숫자나 글자를 넣었다 뺐다 할 수 있어요.</p>
+    <div class="card" style="text-align:center; min-width:18vw; transform:none; margin-bottom:2vh;">
+      <span class="emoji">📦</span>
+      <h4 style="font-size:1.8vw;">점수</h4>
+      <div id="box1Val" style="font-family:var(--font-comic); font-size:4vw; color:var(--accent-dark);">0</div>
+    </div>
+    <div class="stage-controls">
+      <button class="ctrlbtn primary" id="box1Plus">➕ 1 넣기</button>
+      <button class="ctrlbtn" id="box1Minus">➖ 1 빼기</button>
+      <button class="ctrlbtn reset" id="box1Reset">🔄 0으로</button>
+    </div>
+    <div class="note-src" hidden>정답은 바로 '변수'예요!
+변수는 값을 담아두는 상자라고 생각하면 돼요. 상자에는 이름표가 붙어 있고, 여기서는 '점수'라는 이름이에요.
+이 상자 안에 숫자를 넣었다 뺐다 할 수 있어요. 버튼을 눌러볼게요. (버튼 몇 번 눌러 보여주기)
+숫자가 바뀌어도 상자와 이름표는 그대로예요!</div>
+  </section>
+
+  <!-- 5. 변수 만들기 -->
+  <section class="slide">
+    <h2>변수 만드는 법</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card"><span class="emoji">🧡</span><h4>1. 변수 카테고리</h4><p>블록 팔레트에서 주황색 <b>변수</b>를 클릭해요.</p></div>
+      <div class="card"><span class="emoji">➕</span><h4>2. 변수 만들기</h4><p><b>변수 만들기</b> 버튼을 누르고 이름 "점수"를 입력한 뒤 확인!</p></div>
+      <div class="card"><span class="emoji">✅</span><h4>3. 체크박스 확인</h4><p>변수 이름 옆 체크박스가 켜져 있으면 무대에 점수가 보여요.</p></div>
+    </div>
+    <div class="note-src" hidden>변수는 이렇게 만들어요.
+먼저 변수 카테고리를 누르고, '변수 만들기' 버튼을 눌러서 이름을 '점수'라고 입력하고 확인을 눌러요.
+그러면 무대에 점수 상자가 자동으로 나타나요. 안 보이면 변수 이름 옆 체크박스가 켜져 있는지 확인하세요!
+이름은 '점수', '생명'처럼 뜻이 분명하게 지어야 나중에 안 헷갈려요.</div>
+  </section>
+
+  <!-- 6. 정하기 vs 바꾸기 -->
+  <section class="slide">
+    <h2>정하기 vs 바꾸기</h2>
+    <div class="compare">
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;"><div class="block variables first">점수를 0 로 정하기</div></div>
+        <h4>✏️ 덮어쓰기</h4>
+        <p>예전 값은 지우고 새 값으로 바꿔요.<br>시작할 때 <b>초기화</b>에 써요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;"><div class="block variables first">점수를 1 만큼 바꾸기</div></div>
+        <h4>➕ 더하기 / 빼기</h4>
+        <p>지금 값에 더하거나 빼요.<br>점수를 올리거나 깎을 때 써요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>이번 주에서 제일 중요한 비교예요!
+'점수를 0로 정하기'는 상자 안의 값을 완전히 새 값으로 덮어써요. 그래서 시작할 때 초기화하는 데 써요.
+'점수를 1만큼 바꾸기'는 지금 들어 있는 값에 1을 더해요. 마이너스 1을 넣으면 빼는 거고요.
+질문! 점수를 올리고 싶을 때는 어느 블록을 써야 할까요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 7. 왜 초기화? (데모) -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>왜 시작할 때 0으로 정해야 할까?</h2>
+    <div style="display:flex; align-items:center; gap:3vw; margin-bottom:2vh;">
+      <div class="card" style="text-align:center; min-width:14vw; transform:none;">
+        <h4>📦 점수</h4>
+        <div id="box2Val" style="font-family:var(--font-comic); font-size:4vw; color:var(--accent-dark);">0</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block variables" id="box2Init">점수를 0 로 정하기</div>
+      </div>
+    </div>
+    <div class="stage-controls">
+      <button class="ctrlbtn primary" id="box2Space">⎵ 스페이스 누르기 (+1)</button>
+      <button class="ctrlbtn" id="box2Flag">🏁 초록 깃발 클릭</button>
+      <button class="ctrlbtn reset" id="box2Toggle">초기화 블록: 있음</button>
+    </div>
+    <div class="note-src" hidden>이제 왜 초기화가 필요한지 직접 볼게요.
+먼저 스페이스를 몇 번 눌러서 점수를 올릴게요. 그다음 초록 깃발을 눌러볼게요. 초기화 블록이 있으니까 0으로 돌아가죠?
+이번엔 이 버튼으로 초기화 블록을 빼볼게요. (토글 누르기) 다시 스페이스를 누르고 초록 깃발을 눌러보면... 점수가 그대로 남아 있어요!
+게임을 다시 시작했는데 점수가 남아 있으면 이상하겠죠? 그래서 시작할 때 항상 0으로 정해줘야 해요.</div>
+  </section>
+
+  <!-- 8. 오늘 만들 스크립트 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트</h2>
+    <div class="grid cols-2" style="max-width:900px;">
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block variables">점수를 0 로 정하기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first">⎵ 스페이스 키를 눌렀을 때</div>
+        <div class="block variables">점수를 1 만큼 바꾸기</div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">왼쪽은 <b>초기화</b>, 오른쪽은 <b>점수 올리기</b>!</p>
+    <div class="note-src" hidden>오늘 만들 스크립트는 딱 두 개예요.
+왼쪽은 초록 깃발을 누르면 점수를 0으로 정하는 초기화 스크립트,
+오른쪽은 스페이스를 누를 때마다 점수를 1만큼 바꾸는 스크립트예요.
+정하기와 바꾸기, 어디에 쓰였는지 잘 봐두세요.</div>
+  </section>
+
+  <!-- 9. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>변수 만들기 → 이름 "점수"</li>
+      <li>초록 깃발 → 점수를 0로 정하기</li>
+      <li>스페이스 키를 눌렀을 때 → 점수를 1만큼 바꾸기</li>
+      <li>스페이스를 여러 번 눌러 점수 올라가는지 확인</li>
+      <li>초록 깃발을 다시 눌러 0으로 돌아가는지 확인</li>
+    </ol>
+    <div class="note-src" hidden>자, 같이 만들어봐요! 천천히 따라오세요.
+1번, 변수 카테고리에서 변수 만들기를 눌러 이름을 '점수'로 만들어요.
+2번, 초록 깃발 블록에 '점수를 0로 정하기'를 붙이고, 3번, 스페이스 키 블록에 '점수를 1만큼 바꾸기'를 붙여요.
+4번, 스페이스를 여러 번 눌러서 점수가 올라가는지, 5번, 초록 깃발을 눌러서 0으로 돌아가는지 확인해요.
+(학생 화면 공유나 채팅으로 완성했는지 확인. 저장은 지난주처럼 잊지 말라고 한마디!)</div>
+  </section>
+
+  <!-- 10. 막혔을 때 -->
+  <section class="slide">
+    <h2>막혔을 때 체크해요!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">🔁</span><h4>점수가 이전 값에서 시작해요</h4><p>초록 깃발 스크립트에 "0로 정하기"가 있는지 확인!</p></div>
+      <div class="card"><span class="emoji">🚫</span><h4>점수가 안 올라가요</h4><p>"정하기"가 아니라 "<b>바꾸기</b>"를 썼는지 확인!</p></div>
+      <div class="card"><span class="emoji">🙈</span><h4>무대에 점수가 안 보여요</h4><p>변수 이름 옆 체크박스가 켜져 있는지 확인!</p></div>
+      <div class="card"><span class="emoji">🏷️</span><h4>변수 이름이 헷갈려요</h4><p>"점수", "생명"처럼 뜻이 분명한 이름을 지어요.</p></div>
+    </div>
+    <div class="note-src" hidden>실습하다가 막히면 여기를 확인해보세요.
+점수가 이전 값에서 시작하면 초기화 블록이 있는지 보고, 점수가 안 올라가면 정하기를 쓴 건 아닌지 보세요.
+무대에 점수가 안 보이면 체크박스가 켜져 있는지 확인하고, 변수 이름은 뜻이 분명하게 지어요.
+그래도 안 되면 채팅으로 알려주세요!</div>
+  </section>
+
+  <!-- 11. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge challenge">도전 1</span><p>"a 키를 눌렀을 때" 점수가 1 줄어들게(감점) 만들어보세요.</p></div>
+      <div class="card"><span class="badge challenge">도전 2</span><p>"생명"이라는 새 변수를 만들어 3에서 시작하고, 특정 키를 누르면 줄어들게 만들어보세요.</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요. 도전 과제가 두 개 있어요.
+첫 번째, a 키를 눌렀을 때 점수가 1 줄어들게 만들어보세요. 힌트는 '점수를 -1만큼 바꾸기'예요.
+두 번째, '생명'이라는 새 변수를 만들어서 3에서 시작하게 하고, 특정 키를 누르면 줄어들게 해보세요.
+(힌트: 생명도 초록 깃발에서 '생명을 3로 정하기'로 초기화해야 해요!)
+먼저 오늘의 점수 카운터를 완성하는 게 우선이에요. 다 됐으면 도전해보세요!</div>
+  </section>
+
+  <!-- 12. 확인 퀴즈 -->
+  <section class="slide">
+    <div class="tag">확인 퀴즈</div>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">1️⃣</span><h4>"~로 정하기"와 "~만큼 바꾸기"의 차이는?</h4><p>채팅으로 답해보세요!</p></div>
+      <div class="card"><span class="emoji">2️⃣</span><h4>시작할 때 점수를 0으로 정하지 않으면 어떤 문제가 생길까요?</h4><p>채팅으로 답해보세요!</p></div>
+    </div>
+    <div class="note-src" hidden>마지막으로 퀴즈 두 개 낼게요.
+첫 번째, '~로 정하기'와 '~만큼 바꾸기'는 뭐가 다를까요? (학생 대답 기다리기)
+정답: 정하기는 값을 새 값으로 덮어쓰고, 바꾸기는 지금 값에 더하거나 빼요.
+두 번째, 시작할 때 점수를 0으로 정하지 않으면 어떤 문제가 생길까요? (학생 대답 기다리기)
+정답: 게임을 다시 시작해도 이전 점수가 남아 있어요.</div>
+  </section>
+
+  <!-- 13. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 변수 = 값을 기억하는 상자</div>
+      <div class="recap-check"><span class="check">✓</span> 변수를 직접 만들 수 있다</div>
+      <div class="recap-check"><span class="check">✓</span> "~로 정하기" vs "~만큼 바꾸기" 차이</div>
+      <div class="recap-check"><span class="check">✓</span> 시작할 때 초기화해야 하는 이유</div>
+      <div class="recap-check"><span class="check">✓</span> 점수 카운터를 스스로 완성하기</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼게요.
+변수는 값을 기억하는 상자였고, 직접 '점수' 변수를 만들어봤어요.
+정하기는 덮어쓰기, 바꾸기는 더하기·빼기라는 차이도 배웠고,
+게임을 시작할 때 0으로 초기화해야 하는 이유도 알게 됐어요.
+마지막으로 점수 카운터를 완성했죠! 하나씩 체크하면서 "나는 할 수 있다" 싶으면 채팅에 ✓ 남겨주세요.</div>
+  </section>
+
+  <!-- 14. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">숫자 알아맞히기<br>게임을 만들어요!</h1>
+    <p class="lead">무작위 숫자 + 연산자</p>
+    <div style="font-size:4vw; margin-top:2vh;">🎲</div>
+    <div class="note-src" hidden>오늘은 점수를 기억하는 변수를 만들었어요.
+다음 시간에는 무작위 숫자와 연산자를 배워서, 숫자를 맞추는 게임을 만들어볼 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 4번 슬라이드: 변수 상자 데모
+  (function(){
+    let v = 0;
+    const el = document.getElementById('box1Val');
+    const show = () => { el.textContent = v; };
+    document.getElementById('box1Plus').addEventListener('click', () => { v++; show(); });
+    document.getElementById('box1Minus').addEventListener('click', () => { v--; show(); });
+    document.getElementById('box1Reset').addEventListener('click', () => { v = 0; show(); });
+  })();
+
+  // 7번 슬라이드: 초기화 필요성 데모
+  (function(){
+    let v = 0, hasInit = true;
+    const el = document.getElementById('box2Val');
+    const initBlock = document.getElementById('box2Init');
+    const toggle = document.getElementById('box2Toggle');
+    const show = () => { el.textContent = v; };
+    document.getElementById('box2Space').addEventListener('click', () => { v++; show(); });
+    document.getElementById('box2Flag').addEventListener('click', () => { if(hasInit){ v = 0; show(); } });
+    toggle.addEventListener('click', () => {
+      hasInit = !hasInit;
+      initBlock.style.display = hasInit ? '' : 'none';
+      toggle.textContent = '초기화 블록: ' + (hasInit ? '있음' : '없음');
+    });
+  })();
+</script>
+
+</body>
+</html>

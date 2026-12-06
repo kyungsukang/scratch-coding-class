@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6주차 — 랜덤 숫자 맞추기 게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">6주차</div>
+    <h1>오늘의 도전:<br>컴퓨터가 숨긴 숫자를 맞혀라!</h1>
+    <p class="lead">내가 만든 게임으로 친구·가족에게 도전장을 내밀어요!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 6주차예요.
+오늘은 컴퓨터가 몰래 숫자를 하나 정해두고, 그걸 맞히는 게임을 직접 만들 거예요.
+다 만들면 가족이나 친구한테 "이거 맞혀봐!" 하고 도전장을 내밀 수 있어요.</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🎲 무작위 숫자 뽑기 (난수)</li>
+      <li>⚖️ 두 값 비교하기 (=, &lt;, &gt;)</li>
+      <li>💬 묻고 기다리기와 대답</li>
+      <li>🎮 숫자 맞추기 게임 완성하기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 컴퓨터가 무작위로 숫자를 뽑는 방법, 그다음 두 값을 비교하는 방법,
+그리고 사용자에게 질문하고 답을 받는 방법을 배워요.
+마지막에는 이 세 가지를 합쳐서 숫자 맞추기 게임을 완성해요.</div>
+  </section>
+
+  <!-- 3. 도입 훅: 즉석 퀴즈 (약 5분) -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>1~10 사이 숫자를 맞혀보세요!</h2>
+    <div class="card" id="guessBox" style="max-width:640px; width:100%; text-align:center; transform:none; margin-bottom:2.4vh;">
+      <span class="emoji" id="guessEmoji">🤔</span>
+      <h4 id="guessMsg" style="font-size:2vw;">컴퓨터가 숫자를 하나 정했어요!</h4>
+    </div>
+    <div class="stage-controls" id="guessBtns"></div>
+    <div class="stage-controls">
+      <button class="ctrlbtn reset" id="guessNew">🔄 새 숫자 뽑기</button>
+    </div>
+    <div class="note-src" hidden>(약 5분) 자, 퀴즈부터 시작할게요! 선생님이 컴퓨터한테 1부터 10 사이 숫자를 하나 몰래 정하게 했어요.
+무슨 숫자일 것 같아요? 채팅으로 숫자를 외쳐주세요. 선생님이 그 숫자 버튼을 눌러볼게요. (학생들이 외치는 대로 버튼 클릭)
+맞혔으면 '새 숫자 뽑기'를 눌러서 한 번 더 해봐요. 숫자가 매번 바뀌죠?
+오늘 이 게임을 여러분이 직접 만들 거예요!</div>
+  </section>
+
+  <!-- 4. 전환 질문 -->
+  <section class="slide">
+    <h2 style="font-size:3vw;">컴퓨터는 어떻게<br>매번 다른 숫자를<br>마음대로 정할 수 있을까요?</h2>
+    <div style="font-size:6vw; margin-top:2vh;">🎲</div>
+    <div class="note-src" hidden>방금 게임에서 숫자가 매번 바뀌었죠?
+컴퓨터는 어떻게 매번 다른 숫자를 마음대로 정할 수 있을까요? (학생 대답 기다리기)
+정답은 다음 슬라이드에 있어요!</div>
+  </section>
+
+  <!-- 5. 난수 블록 (개념 1) -->
+  <section class="slide">
+    <div class="eyebrow">개념 1 · 연산자</div>
+    <h2>무작위 수 = 난수 🎲</h2>
+    <div class="block-stack" style="margin-bottom:3vh;">
+      <div class="block" style="background:var(--green); border-radius:30px; padding-left:1.6vw; font-size:1.9vw;">(1)부터 (10) 사이의 난수</div>
+    </div>
+    <p class="lead" style="font-size:1.6vw;">실행할 때마다 <b>그 범위 안에서 숫자를 아무거나</b> 하나 뽑아줘요.<br>블록은 <b>연산자</b> 카테고리(초록색)에 있어요.</p>
+    <div class="note-src" hidden>(개념 설명 시작, 5~20분 구간) 컴퓨터가 숫자를 마음대로 뽑는 비밀은 바로 '난수' 블록이에요.
+연산자 카테고리, 초록색 블록 중에 '1부터 10 사이의 난수'라는 블록이 있어요.
+이 블록은 실행할 때마다 1부터 10 사이에서 숫자를 아무거나 하나 뽑아줘요.
+그래서 방금 게임 숫자가 매번 달랐던 거예요. 숫자 범위는 바꿀 수도 있어요.</div>
+  </section>
+
+  <!-- 6. 비교 연산자 (개념 2) -->
+  <section class="slide">
+    <div class="eyebrow">개념 2 · 연산자</div>
+    <h2>두 값 비교하기 ⚖️</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card" style="text-align:center;">
+        <div class="block" style="background:var(--green); border-radius:30px; display:inline-block; min-width:0;">( ) = ( )</div>
+        <h4 style="margin-top:1.6vh;">같은가?</h4>
+        <p>5 = 5 → 참<br>5 = 7 → 거짓</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="block" style="background:var(--green); border-radius:30px; display:inline-block; min-width:0;">( ) &lt; ( )</div>
+        <h4 style="margin-top:1.6vh;">왼쪽이 더 작은가?</h4>
+        <p>3 &lt; 8 → 참<br>9 &lt; 2 → 거짓</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="block" style="background:var(--green); border-radius:30px; display:inline-block; min-width:0;">( ) &gt; ( )</div>
+        <h4 style="margin-top:1.6vh;">왼쪽이 더 큰가?</h4>
+        <p>8 &gt; 3 → 참<br>2 &gt; 9 → 거짓</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">결과는 항상 <b>참 또는 거짓</b>! 그래서 <b>만약 ~라면</b> 블록의 조건 자리에 쏙 들어가요.</p>
+    <div class="note-src" hidden>두 번째는 비교 연산자예요. 같은가, 왼쪽이 더 작은가, 왼쪽이 더 큰가를 물어보는 블록들이에요.
+이 블록들은 답이 항상 '참' 아니면 '거짓'이에요. 예를 들어 5 = 5는 참, 5 = 7은 거짓이죠.
+그래서 육각형 모양이고, '만약 ~라면' 블록의 조건 자리에 딱 들어가요.
+질문 하나! 9 &lt; 2는 참일까요, 거짓일까요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 7. 묻고 기다리기 & 대답 (개념 3) -->
+  <section class="slide">
+    <div class="eyebrow">개념 3 · 감지</div>
+    <h2>묻고 기다리기 &amp; 대답 💬</h2>
+    <div class="compare">
+      <div class="side">
+        <div class="block sensing first" style="margin-bottom:1.5vh;">(숫자를 맞춰보세요!)라고 묻고 기다리기</div>
+        <h4>❓ 질문하기</h4>
+        <p>화면 아래에 입력창이 나타나요.</p>
+      </div>
+      <div class="vs">→</div>
+      <div class="side">
+        <div class="block sensing first" style="margin-bottom:1.5vh; border-radius:30px; min-width:0; display:inline-block;">대답</div>
+        <h4>📦 대답 저장</h4>
+        <p>입력한 값이 자동으로 <b>대답</b>에 저장돼요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>세 번째는 '묻고 기다리기'예요. 감지 카테고리에 있어요.
+이 블록을 실행하면 화면 아래에 입력창이 나타나고, 여기에 입력한 값은 자동으로 '대답'이라는 곳에 저장돼요.
+그러니까 '대답'을 꺼내 쓰면 사용자가 입력한 값을 알 수 있는 거예요.</div>
+  </section>
+
+  <!-- 8. 대답 주의점 -->
+  <section class="slide">
+    <div class="tag">⚠️ 조심!</div>
+    <h2>대답은 가장 최근 질문의 답만 기억해요</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>✅ 질문 바로 다음에 쓰기</h4>
+        <p>질문 → 대답 사용<br>원하는 값이 정확히 들어 있어요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>❌ 다른 질문 뒤에 쓰기</h4>
+        <p>질문 1 → 질문 2 → 대답 사용<br>질문 1의 답은 이미 덮어써졌어요!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>여기서 중요한 주의점 하나! '대답'은 가장 최근에 한 질문의 답만 저장해요.
+질문을 두 번 하면 첫 번째 답은 두 번째 답으로 덮어써져서 사라져요.
+그래서 대답을 쓰고 싶으면 질문 바로 다음에 써야 해요.
+(학생들에게 "대답은 가장 최근 질문의 답!"을 한 번 따라 말하게 하기)</div>
+  </section>
+
+  <!-- 9. 오늘 만들 스크립트 미리보기 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트</h2>
+    <div class="block-stack">
+      <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+      <div class="block variables">정답을 (1부터 10 사이의 난수)로 정하기</div>
+      <div class="block sensing">(숫자를 맞춰보세요!)라고 묻고 기다리기</div>
+      <div class="block control">만약 &lt;(대답) = (정답)&gt; 라면</div>
+      <div class="block looks" style="margin-left:2vw;">(정답이에요!) 말하기</div>
+      <div class="block control">아니면</div>
+      <div class="block looks" style="margin-left:2vw;">(틀렸어요) 말하기</div>
+    </div>
+    <div class="note-src" hidden>(함께 실습 시작, 20~45분 구간) 오늘 만들 스크립트는 이렇게 생겼어요.
+깃발을 누르면 정답 변수에 난수를 저장하고, 질문을 하고, 대답이 정답과 같은지 확인해서 말하는 거예요.
+변수, 연산자, 조건문이 전부 합쳐진 첫 번째 게임이죠! 이제 하나씩 같이 만들어볼게요.</div>
+  </section>
+
+  <!-- 10. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>변수 만들기 → "정답"</li>
+      <li>초록 깃발 → 정답을 (1부터 10 사이의 난수)로 정하기</li>
+      <li>(숫자를 맞춰보세요!)라고 묻고 기다리기 연결</li>
+      <li>만약 ~라면 / 아니면 연결 → 조건에 (대답) = (정답)</li>
+      <li>참: "정답이에요!" 말하기 / 거짓: "틀렸어요" 말하기</li>
+      <li>여러 번 실행해서 테스트하기</li>
+    </ol>
+    <div class="note-src" hidden>자, 이제 같이 만들어봐요! 한 단계씩 천천히 갈게요. 끝나면 채팅에 '완료' 써주세요.
+1번, 변수 만들기로 '정답'이라는 변수를 만들어요.
+2번, 초록 깃발 블록 아래에 '정답을 정하기'를 붙이고, 빈칸에 연산자의 난수 블록을 끼워요.
+3번, 같은 스크립트에 감지의 '묻고 기다리기'를 이어 붙여요.
+4번, 제어의 '만약 아니면' 블록을 붙이고, 조건 자리에 연산자의 '같다' 블록을 끼운 뒤 왼쪽엔 '대답', 오른쪽엔 '정답' 변수를 넣어요.
+5번, 맞으면 "정답이에요!", 틀리면 "틀렸어요"라고 말하게 해요.
+6번, 여러 번 실행해서 맞힌 경우와 틀린 경우를 모두 확인해봐요.
+(중간중간 학생 화면을 보며 막힌 학생 확인하기. 완성 후 저장은 이제 알죠? 이름 규칙대로 꼭 저장해요!)</div>
+  </section>
+
+  <!-- 11. 문자 합치기 (함께 실습 5단계 확장) -->
+  <section class="slide">
+    <div class="eyebrow">한 걸음 더</div>
+    <h2>틀렸을 때 정답도 알려주려면?</h2>
+    <div class="block-stack" style="margin-bottom:3vh;">
+      <div class="block looks first" style="font-size:1.7vw;">( 틀렸어요. 정답은 ) 말하기 → 정답을 붙이려면?</div>
+    </div>
+    <div class="block-stack">
+      <div class="block looks first" style="font-size:1.6vw;">((틀렸어요. 정답은 ) 과(와) ((정답) 과(와) (이었어요))) 말하기</div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">연산자의 <b>"( ) 과(와) ( )"</b> 블록이 글자와 변수를 <b>이어 붙여줘요</b>.</p>
+    <div class="note-src" hidden>틀렸을 때 그냥 '틀렸어요'만 말하면 아쉽죠? 정답이 뭐였는지도 알려주고 싶어요.
+그럴 땐 연산자에 있는 '과(와)' 블록을 써요. 이 블록은 글자와 변수를 이어 붙여줘요.
+"틀렸어요. 정답은 " 다음에 정답 변수, 그다음 "이었어요"를 붙이면 "틀렸어요. 정답은 7이었어요"가 돼요.
+이건 함께 실습 5번에서 살짝 소개하는 블록이고, 스스로 해보기 도전 과제에도 나와요.</div>
+  </section>
+
+  <!-- 12. 자주 발생하는 오류 -->
+  <section class="slide">
+    <h2>안 될 때 이렇게 확인해요! 🔍</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><h4>😵 항상 틀렸다고 나와요</h4><p>정답 변수를 다시 확인해요. 대답과 정답이 제대로 끼워졌는지 봐요. (스크래치가 숫자로 자동 변환해줘서 보통은 괜찮아요)</p></div>
+      <div class="card"><h4>🔁 매번 같은 정답이 나와요</h4><p>난수 뽑는 블록이 초록 깃발 바로 아래(게임 시작할 때)에 있는지 확인해요.</p></div>
+      <div class="card"><h4>🙈 질문이 안 떠요</h4><p>'묻고 기다리기'가 다른 스크립트에 떨어져 있지 않은지, 같은 흐름에 연결됐는지 확인해요.</p></div>
+      <div class="card"><h4>🤪 대답 값이 이상해요</h4><p>다른 질문 뒤에 대답을 썼는지 확인해요. 대답은 가장 최근 질문의 답이에요!</p></div>
+    </div>
+    <div class="note-src" hidden>게임이 이상하게 동작하면 이 네 가지를 확인해보세요.
+항상 틀렸다고 나오면 정답 변수와 대답이 제대로 끼워졌는지 봐요.
+매번 같은 정답이 나오면 난수 블록이 초록 깃발 바로 아래에 있는지 확인해요.
+질문이 안 뜨면 묻고 기다리기 블록이 같은 스크립트에 이어져 있는지 보고,
+대답 값이 이상하면 다른 질문 뒤에 대답을 쓴 건 아닌지 확인해요.
+(막힌 학생은 채팅이나 화면 공유로 도와주기)</div>
+  </section>
+
+  <!-- 13. 확인 퀴즈 -->
+  <section class="slide">
+    <div class="tag">확인 퀴즈</div>
+    <h2>잠깐, 복습 퀴즈!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">❓</span><h4>퀴즈 1</h4><p style="font-size:1.5vw;">"대답"에는 어떤 값이 저장될까요?</p></div>
+      <div class="card"><span class="emoji">🎲</span><h4>퀴즈 2</h4><p style="font-size:1.5vw;">(1부터 10 사이의 난수) 블록을 실행할 때마다 값이 똑같을까요, 다를까요?</p></div>
+    </div>
+    <div class="note-src" hidden>실습지에 있는 확인 퀴즈를 같이 풀어볼게요.
+1번, '대답'에는 어떤 값이 저장될까요? (학생 대답 기다리기)
+정답은 '가장 최근 질문에 사용자가 입력한 값'이에요.
+2번, 난수 블록은 실행할 때마다 값이 똑같을까요, 다를까요? (학생 대답 기다리기)
+정답은 '다를 수 있다'예요. 실행할 때마다 무작위로 뽑으니까요.</div>
+  </section>
+
+  <!-- 14. 스스로 해보기 (45~55분) -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge must">필수</span><p>숫자 맞추기 게임을 완성해서, 맞힌 경우와 틀린 경우를 모두 테스트하기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>틀렸을 때 "틀렸어요. 정답은 [정답]이었어요"처럼 정답도 함께 알려주기</p></div>
+      <div class="card"><span class="badge extra">확장</span><p>시도 횟수를 세는 변수를 추가해서, 몇 번 만에 맞췄는지 보여주기</p></div>
+      <div class="card"><span class="badge planb">플랜B</span><p>시간이 부족하면 기본 게임(필수)까지만 완성해도 OK (저장은 필수!)</p></div>
+    </div>
+    <div class="note-src" hidden>(약 10분) 이제 스스로 해볼 시간이에요.
+필수는 숫자 맞추기 게임을 완성하고, 맞힌 경우와 틀린 경우를 둘 다 테스트해보는 거예요.
+도전 과제는 틀렸을 때 "틀렸어요. 정답은 7이었어요"처럼 정답도 함께 알려주는 거예요.
+
+[도전 과제 하는 법]
+- 연산자의 "( ) 과(와) ( )" 블록을 '말하기' 블록 안에 끼워요.
+- 앞에는 "틀렸어요. 정답은 ", 뒤에는 정답 변수를 넣어요. 더 붙이고 싶으면 "과(와)" 블록을 한 번 더 넣어요.
+
+[확장 과제 하는 법]
+- 변수 만들기로 "시도횟수" 변수를 만들어요.
+- 초록 깃발 바로 아래에서 "시도횟수를 0으로 정하기"를 해요.
+- 묻고 기다리기 다음에 "시도횟수를 1만큼 바꾸기"를 넣어요.
+- 정답일 때 "과(와)" 블록으로 시도횟수를 붙여서 몇 번 만에 맞혔는지 말하게 해요.
+  (어려우면 안 해도 괜찮아요!)
+
+시간이 부족하면 기본 게임만 완성해도 괜찮아요. 저장만 꼭 해주세요!</div>
+  </section>
+
+  <!-- 15. 정리 (55~60분) -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 난수 블록으로 무작위 숫자 뽑기</div>
+      <div class="recap-check"><span class="check">✓</span> 비교 연산자(=, &lt;, &gt;)를 조건에 쓰기</div>
+      <div class="recap-check"><span class="check">✓</span> 묻고 기다리기와 대답의 관계 설명하기</div>
+      <div class="recap-check"><span class="check">✓</span> 변수 + 연산자 + 조건문으로 게임 만들기</div>
+      <div class="recap-check"><span class="check">✓</span> 숫자 맞추기 게임 스스로 완성하기</div>
+    </div>
+    <div class="note-src" hidden>(약 5분) 오늘 배운 걸 정리해볼까요?
+난수 블록으로 무작위 숫자를 뽑았고, 비교 연산자를 조건에 써봤어요.
+묻고 기다리기와 대답이 어떤 관계인지도 배웠고, 변수와 연산자와 조건문을 합쳐서 게임까지 만들었어요.
+채팅에 "대답은 ○○○이다"를 한 문장으로 써볼까요? (학생 대답 기다리기)
+자기평가도 해봐요. 게임을 스스로 완성했나요? 대답 변수가 어떻게 동작하는지 설명할 수 있나요?
+저장도 잊지 마세요!</div>
+  </section>
+
+  <!-- 16. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">캐릭터들이 신호를 주고받아<br>차례로 움직여요!</h1>
+    <p class="lead">신호(메시지) 보내기 + 받기</p>
+    <div style="font-size:4vw; margin-top:2vh;">📣</div>
+    <div class="note-src" hidden>오늘은 무작위 숫자와 비교 연산자로 게임을 만들었어요.
+다음 시간에는 '신호', 다른 말로 '메시지'를 배워서, 여러 캐릭터가 순서대로 움직이게 만들어볼 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 3번 슬라이드: 1~10 숫자 맞추기 즉석 퀴즈 (교사가 학생들이 외친 숫자를 눌러줌)
+  (function(){
+    const btns = document.getElementById('guessBtns');
+    const msg = document.getElementById('guessMsg');
+    const emoji = document.getElementById('guessEmoji');
+    let secret, done;
+    function newRound(){
+      secret = Math.floor(Math.random()*10) + 1;
+      done = false;
+      emoji.textContent = '🤔';
+      msg.textContent = '컴퓨터가 숫자를 하나 정했어요!';
+    }
+    for(let n=1; n<=10; n++){
+      const b = document.createElement('button');
+      b.className = 'ctrlbtn' + (n%2 ? ' primary' : '');
+      b.textContent = n;
+      b.addEventListener('click', () => {
+        if(done) return;
+        if(n === secret){
+          done = true; emoji.textContent = '🎉';
+          msg.textContent = '정답이에요! 숫자는 ' + secret + '였어요';
+        } else {
+          emoji.textContent = '❌';
+          msg.textContent = n + '은(는) 아니에요. 다시 골라봐요!';
+        }
+      });
+      btns.appendChild(b);
+    }
+    document.getElementById('guessNew').addEventListener('click', newRound);
+    newRound();
+  })();
+</script>
+
+</body>
+</html>

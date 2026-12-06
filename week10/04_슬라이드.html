@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10주차 — 나만의 블록(함수)과 매개변수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">10주차</div>
+    <h1>오늘의 도전:<br>숫자 하나로 모든 도형 그리기</h1>
+    <p class="lead">나만의 블록을 만들어서 코딩 마법사가 되어봐요!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 10주차예요.
+오늘의 도전은 숫자 하나만 바꾸면 어떤 도형이든 척척 그려주는 나만의 블록을 만드는 거예요.
+다 만들면 여러분도 코딩 마법사가 될 수 있어요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>😩 같은 코드를 또 만드는 불편함 느끼기</li>
+      <li>🧩 나만의 블록(함수) 만들기</li>
+      <li>🔢 매개변수(입력값) 넣기</li>
+      <li>🔷 정다각형 그리기 블록 완성하기</li>
+      <li>🧹 옛날 코드를 깔끔하게 정리하기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 같은 코드를 자꾸 만들면 얼마나 불편한지 느껴볼 거예요.
+그다음 나만의 블록과 매개변수를 배우고, 정다각형을 그리는 블록을 같이 만들 거예요.
+마지막엔 예전에 만든 코드를 깔끔하게 정리하는 것까지 해볼게요.</div>
+  </section>
+
+  <!-- 3. 도입 훅 -->
+  <section class="slide">
+    <div class="tag">생각해보기</div>
+    <h2>정사각형, 삼각형, 오각형을<br>각각 다 만들면?</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block control">4번 반복하기</div>
+        <div class="block motion">10걸음 움직이기</div>
+        <div class="block motion">90도 돌기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block control">3번 반복하기</div>
+        <div class="block motion">10걸음 움직이기</div>
+        <div class="block motion">120도 돌기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block control">5번 반복하기</div>
+        <div class="block motion">10걸음 움직이기</div>
+        <div class="block motion">72도 돌기</div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.4vw;">육각형, 팔각형, 십각형까지 하려면...? 😱</p>
+    <div class="note-src" hidden>여러분, 3주차 때 정사각형이랑 정삼각형을 그렸던 거 기억나요?
+그때마다 반복 블록을 새로 만들었죠. 그런데 오각형, 육각형, 팔각형까지 전부 이렇게 따로따로 만들어야 한다면 어떨 것 같아요?
+불편하겠죠? 채팅으로 느낌을 말해볼까요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 4. 나만의 블록이 필요한 이유 -->
+  <section class="slide">
+    <div class="eyebrow">해결 방법</div>
+    <h2>나만의 블록 = 코드 덩어리에 이름 붙이기</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>😩 블록 만들기 전</h4>
+        <p>같은 코드를 도형마다<br>복사하고 또 만들어요.</p>
+      </div>
+      <div class="vs">→</div>
+      <div class="side">
+        <h4>😄 블록 만든 후</h4>
+        <p>블록 하나만 불러 쓰면<br>끝! 필요할 때마다 뚝딱!</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">코딩에서는 이런 걸 <b>함수</b>라고 불러요.</p>
+    <div class="note-src" hidden>그래서 스크래치에는 '나만의 블록'이라는 기능이 있어요.
+자주 쓰는 코드 덩어리를 블록 하나로 묶어서 이름을 붙여두는 거예요.
+그러면 필요할 때마다 그 블록만 불러 쓰면 돼요. 코딩에서는 이걸 '함수'라고 부르기도 해요.</div>
+  </section>
+
+  <!-- 5. 정의 vs 호출 -->
+  <section class="slide">
+    <h2>블록 만들기 vs 블록 호출하기</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>📖 블록 만들기 (정의)</h4>
+        <p><b>레시피 적기</b><br>"이렇게 하면 돼요" 방법을 적어둬요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>🍳 블록 호출하기</h4>
+        <p><b>요리 시키기</b><br>적어둔 레시피대로 실행해요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>여기서 제일 헷갈리는 게 있어요. 두 군데가 따로 있다는 거예요.
+블록 만들기는 레시피를 적어두는 거예요. 아직 요리는 안 한 거예요.
+블록 호출하기는 그 레시피대로 요리를 시키는 거예요. 이때 실제로 실행돼요.
+레시피만 적고 호출을 안 하면 아무 일도 안 일어나요!</div>
+  </section>
+
+  <!-- 6. 매개변수 -->
+  <section class="slide">
+    <div class="eyebrow">한 걸음 더</div>
+    <h2>매개변수 = 바꿀 수 있는 빈칸</h2>
+    <div class="grid cols-3" style="max-width:1100px; align-items:end;">
+      <div class="block-stack">
+        <div class="block sound first" style="background:#FF6680; color:#fff;">정다각형 그리기 (3)</div>
+        <p style="margin-top:1vh;">정삼각형 🔺</p>
+      </div>
+      <div class="block-stack">
+        <div class="block sound first" style="background:#FF6680; color:#fff;">정다각형 그리기 (4)</div>
+        <p style="margin-top:1vh;">정사각형 🟦</p>
+      </div>
+      <div class="block-stack">
+        <div class="block sound first" style="background:#FF6680; color:#fff;">정다각형 그리기 (5)</div>
+        <p style="margin-top:1vh;">정오각형 ⬟</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:2.5vh; font-size:1.4vw;">숫자가 <b>바뀔 수 있는 자리</b>에는 매개변수를 써요!</p>
+    <div class="note-src" hidden>이제 오늘의 핵심이에요. 매개변수예요.
+블록 이름 옆에 이런 빈칸이 있죠? 여기에 3을 넣으면 정삼각형, 4를 넣으면 정사각형, 5를 넣으면 정오각형이 돼요.
+그래서 규칙이 하나 있어요. 숫자가 바뀔 수 있는 자리에는 숫자를 직접 쓰지 말고 매개변수를 쓴다!
+자, 그럼 6을 넣으면 뭐가 될까요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 7. 데모 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>변의 개수만 바꿔볼까요?</h2>
+    <div style="display:flex; justify-content:center;">
+      <svg id="polySvg" viewBox="0 0 300 200" style="width:34vw; max-width:520px; background:#fff; border:0.3vw solid #333; border-radius:1vw;">
+        <polyline id="polyLine" points="" fill="none" stroke="#4C97FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      </svg>
+    </div>
+    <div class="stage-controls">
+      <button class="ctrlbtn" data-n="3">3</button>
+      <button class="ctrlbtn" data-n="4">4</button>
+      <button class="ctrlbtn" data-n="5">5</button>
+      <button class="ctrlbtn" data-n="6">6</button>
+      <button class="ctrlbtn" data-n="8">8</button>
+      <button class="ctrlbtn" data-n="10">10</button>
+      <button class="ctrlbtn reset" id="polyReset">🔄 지우기</button>
+    </div>
+    <p class="lead" id="polyInfo" style="font-size:1.3vw; margin-top:1vh;">숫자를 눌러 정다각형 그리기 (변의 개수)를 실행해요</p>
+    <div class="note-src" hidden>이게 오늘 만들 블록이 하는 일이에요. 아래 숫자 버튼을 누르면 변의 개수가 바뀌어요.
+학생들이 외치는 숫자대로 눌러볼게요. (채팅으로 숫자 받아서 버튼 누르기)
+돌아야 하는 각도는 360을 변의 개수로 나눈 값이에요. 그래서 숫자만 바꿔도 각도가 자동으로 맞춰지는 거예요.
+숫자를 아주 크게 하면 어떻게 될까요? 원에 가까워져요! (학생 반응 기다리기)</div>
+  </section>
+
+  <!-- 8. 오늘 만들 스크립트 미리보기 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트</h2>
+    <div class="grid cols-2" style="max-width:1100px; align-items:start;">
+      <div>
+        <h4 style="margin-bottom:1vh;">① 블록 정의 (레시피)</h4>
+        <div class="block-stack">
+          <div class="block first" style="background:#FF6680; color:#fff;">정의 정다각형 그리기 (변의 개수)</div>
+          <div class="block" style="background:var(--green); color:#173e17;">펜 내리기</div>
+          <div class="block control">(변의 개수)번 반복하기</div>
+          <div class="block motion">10걸음 움직이기</div>
+          <div class="block motion">(360 ÷ 변의 개수)도 돌기</div>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1vh;">② 블록 호출 (요리 시키기)</h4>
+        <div class="block-stack">
+          <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+          <div class="block" style="background:var(--green); color:#173e17;">모두 지우기</div>
+          <div class="block" style="background:#FF6680; color:#fff;">정다각형 그리기 (4)</div>
+        </div>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘 만들 스크립트는 두 덩어리예요.
+왼쪽은 레시피, 그러니까 블록 정의예요. 펜 내리기, 변의 개수만큼 반복하기, 10걸음 움직이기, 그리고 360 나누기 변의 개수만큼 돌기가 들어가요.
+오른쪽은 요리 시키기, 즉 초록 깃발을 눌렀을 때 정다각형 그리기 4를 호출하는 거예요.
+(색은 스크래치 실제 색과 조금 다를 수 있어요)</div>
+  </section>
+
+  <!-- 9. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>내 블록 → 블록 만들기 → 이름 "정다각형 그리기"</li>
+      <li>"숫자 또는 텍스트 입력값 추가" → 이름 "변의 개수"</li>
+      <li>정의 블록 아래에 펜 내리기 + 반복하기 조립</li>
+      <li>반복 안에 10걸음 움직이기 + (360 ÷ 변의 개수)도 돌기</li>
+      <li>초록 깃발 → 모두 지우기 → 정다각형 그리기 (4) 호출</li>
+      <li>숫자를 6, 8, 10으로 바꿔서 실행하기</li>
+    </ol>
+    <div class="note-src" hidden>자, 같이 만들어봐요! 천천히 따라오세요.
+1) 내 블록 카테고리에서 블록 만들기를 눌러 이름을 '정다각형 그리기'로 적어요.
+2) '숫자 또는 텍스트 입력값 추가'를 눌러서 이름을 '변의 개수'로 만들고 완료를 눌러요.
+3) 새로 생긴 정의 블록 아래에 펜 내리기와 반복하기를 붙이고, 반복 횟수 칸에 변의 개수를 끌어다 넣어요.
+4) 반복 안에 10걸음 움직이기와 돌기를 넣어요. 돌기 칸에는 연산자의 나누기 블록을 끼우고, 360 나누기 변의 개수를 만들어요.
+5) 원래 스크립트로 돌아와서 초록 깃발, 모두 지우기, 정다각형 그리기 4를 연결해요.
+6) 실행해보고, 숫자를 6, 8, 10으로 바꿔봐요.
+(학생 화면 돌아다니며 확인. 그림이 안 그려지면 펜 내리기가 빠졌는지, 각도가 고정값이 아닌지 체크)
+저장은 이제 익숙하죠? 끝나면 잊지 말고 저장해주세요!</div>
+  </section>
+
+  <!-- 10. 자주 하는 실수 -->
+  <section class="slide">
+    <h2>이런 실수 조심!</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="emoji">🔢</span><h4>숫자를 직접 씀</h4><p>반복 횟수와 각도에 4나 90을 쓰지 말고 "변의 개수"를 끼워요.</p></div>
+      <div class="card"><span class="emoji">📐</span><h4>각도가 이상해요</h4><p>돌기 칸은 고정값이 아니라 360 ÷ 변의 개수예요.</p></div>
+      <div class="card"><span class="emoji">🖊️</span><h4>그림이 안 그려져요</h4><p>펜 내리기 블록이 빠졌는지 확인해요.</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>아무 일도 없어요</h4><p>정의만 하고 호출을 안 한 건 아닌지 확인해요.</p></div>
+    </div>
+    <div class="note-src" hidden>만들다 보면 이런 문제가 생길 수 있어요.
+숫자를 직접 쓰면 다른 도형은 못 그려요. 반복 횟수와 각도 자리에는 꼭 변의 개수를 끼워야 해요.
+그림이 안 그려지면 펜 내리기를 확인하고, 아무 일도 안 일어나면 호출 블록을 붙였는지 확인해요.
+안 되는 사람은 채팅으로 알려주세요!</div>
+  </section>
+
+  <!-- 11. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge must">필수</span><p>정다각형 그리기 블록을 완성하고, 숫자를 6, 8, 10으로 바꿔서 실행하기</p></div>
+      <div class="card"><span class="badge challenge">도전 1</span><p>"변의 개수"뿐 아니라 "선 길이"도 매개변수로 추가해서 크기가 다른 도형 그리기</p></div>
+      <div class="card"><span class="badge challenge">도전 2</span><p>도형을 그릴 때마다 랜덤한 색으로 그려지도록 펜 색깔 블록 추가하기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요.
+먼저 정다각형 그리기 블록을 끝까지 완성하고 6, 8, 10도 실행해보세요.
+시간이 남으면 도전 과제예요. 첫째, 변의 개수 말고 '선 길이'도 매개변수로 추가해서 크기가 다른 도형을 그려보세요.
+둘째, 그릴 때마다 랜덤한 색이 나오도록 펜 색깔 블록을 넣어보세요.
+
+[도전 1 힌트] 블록 우클릭 → 편집에서 입력값 추가 → 이름 "선 길이". 그다음 10걸음 움직이기의 10 자리에 선 길이를 끼워요.
+[도전 2 힌트] 펜 확장기능의 '펜 색깔을 (50)으로 정하기'의 숫자 칸에 연산자의 '1부터 100까지 난수'를 끼워요.</div>
+  </section>
+
+  <!-- 12. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 나만의 블록이 왜 필요한지 설명하기</div>
+      <div class="recap-check"><span class="check">✓</span> 나만의 블록 만들기 (레시피)와 호출하기 (요리 시키기)</div>
+      <div class="recap-check"><span class="check">✓</span> 매개변수(입력값)를 추가해서 사용하기</div>
+      <div class="recap-check"><span class="check">✓</span> 반복되는 코드를 나만의 블록으로 정리하기</div>
+      <div class="recap-check"><span class="check">✓</span> 숫자만 바꿔서 다양한 정다각형 그리기</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼게요.
+질문 두 개! 블록 만들기와 블록 호출하기는 뭐가 다를까요? 그리고 매개변수를 쓰면 뭐가 좋을까요? (학생 대답 기다리기)
+블록 만들기는 레시피 적기, 호출하기는 요리 시키기예요. 매개변수를 쓰면 숫자만 바꿔서 여러 도형을 그릴 수 있어요.
+나만의 블록으로 반복되는 코드를 깔끔하게 정리할 수 있다는 것도 기억해주세요.</div>
+  </section>
+
+  <!-- 13. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">버그 사냥꾼이<br>되어봐요!</h1>
+    <p class="lead">총복습 + 일부러 오류가 있는 코드를 찾아 고치는 디버깅</p>
+    <div style="font-size:4vw; margin-top:2vh;">🐞</div>
+    <div class="note-src" hidden>오늘은 반복되는 코드를 깔끔하게 나만의 블록으로 정리했어요.
+다음 시간에는 지금까지 배운 걸 총복습하면서, 일부러 오류가 있는 코드를 찾아 고쳐보는 디버깅 연습을 할 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 7번 슬라이드: 정다각형 그리기 데모 (변의 개수만 바꾸기)
+  (function(){
+    const line = document.getElementById('polyLine');
+    const info = document.getElementById('polyInfo');
+    let timer = null;
+    function draw(n){
+      clearTimeout(timer);
+      const len = n <= 4 ? 70 : Math.max(20, 210 / (n <= 6 ? 3 : n / 1.6));
+      const turn = 360 / n;
+      let x = 0, y = 0, a = 0;
+      const pts = [[0, 0]];
+      for(let i = 0; i < n; i++){
+        x += len * Math.cos(a * Math.PI / 180);
+        y += len * Math.sin(a * Math.PI / 180);
+        pts.push([x, y]);
+        a += turn;
+      }
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const ox = 150 - (Math.min(...xs) + Math.max(...xs)) / 2;
+      const oy = 100 - (Math.min(...ys) + Math.max(...ys)) / 2;
+      info.textContent = '정다각형 그리기 (' + n + ') → ' + n + '번 반복, 매번 ' + (Math.round(turn * 10) / 10) + '도 돌기';
+      let i = 1;
+      (function step(){
+        line.setAttribute('points', pts.slice(0, i + 1).map(p => (p[0] + ox).toFixed(1) + ',' + (p[1] + oy).toFixed(1)).join(' '));
+        if(i < pts.length - 1){ i++; timer = setTimeout(step, 250); }
+      })();
+    }
+    document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => draw(Number(b.dataset.n))));
+    document.getElementById('polyReset').addEventListener('click', () => {
+      clearTimeout(timer);
+      line.setAttribute('points', '');
+      info.textContent = '숫자를 눌러 정다각형 그리기 (변의 개수)를 실행해요';
+    });
+  })();
+</script>
+
+</body>
+</html>

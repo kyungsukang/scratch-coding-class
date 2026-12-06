@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9주차 — 중첩 조건문, 가위바위보 게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">9주차</div>
+    <h1>오늘의 도전:<br>컴퓨터를 이겨라!<br>가위바위보 대결</h1>
+    <p class="lead">우리가 만든 게임으로 컴퓨터와 진짜 승부를 겨뤄요!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 9주차예요.
+오늘의 도전은 컴퓨터와 가위바위보 대결을 하는 게임을 직접 만드는 거예요.
+지금까지 배운 변수, 난수, 조건문을 총출동시킬 거예요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>✌️ 가위바위보 승패 규칙 복습하기</li>
+      <li>🎁 조건문 안의 조건문, 중첩 알아보기</li>
+      <li>🗂️ 경우의 수를 빠짐없이 정리하기</li>
+      <li>🔗 "그리고", "또는" 블록 알아보기</li>
+      <li>🎮 가위바위보 게임 만들기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 가위바위보 규칙을 복습하고, 조건문 안에 조건문을 넣는 '중첩'을 배워요.
+그다음 경우의 수를 빠짐없이 정리하는 법, 그리고 '그리고', '또는' 블록도 처음 만나볼 거예요.
+마지막엔 그걸 다 합쳐서 가위바위보 게임을 만들어요.</div>
+  </section>
+
+  <!-- 3. 도입 훅 -->
+  <section class="slide">
+    <div class="tag">다 같이 활동</div>
+    <h2>선생님과 한 판 붙어요!</h2>
+    <div class="grid cols-3" style="max-width:900px;">
+      <div class="card"><span class="emoji">✌️</span><h4>가위</h4></div>
+      <div class="card"><span class="emoji">✊</span><h4>바위</h4></div>
+      <div class="card"><span class="emoji">🖐️</span><h4>보</h4></div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">"가위, 바위, 보!" 하면 채팅창에 내가 낸 것을 입력해요.</p>
+    <div class="note-src" hidden>먼저 몸풀기로 선생님이랑 가위바위보 한 판 해볼게요!
+"가위, 바위, 보!" 하면 채팅창에 여러분이 낸 걸 입력해주세요. 선생님도 동시에 카메라에 내밀게요.
+(2~3판 진행하며 누가 이겼는지 학생들에게 말해보게 하기)
+그런데 누가 이겼는지는 어떻게 알았죠? 규칙이 있었죠? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 4. 승패 규칙 -->
+  <section class="slide">
+    <h2>가위바위보 승패 규칙</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card"><span class="emoji">✌️ ➡️ 🖐️</span><h4>가위 vs 보</h4><p>가위가 이겨요!</p></div>
+      <div class="card"><span class="emoji">✊ ➡️ ✌️</span><h4>바위 vs 가위</h4><p>바위가 이겨요!</p></div>
+      <div class="card"><span class="emoji">🖐️ ➡️ ✊</span><h4>보 vs 바위</h4><p>보가 이겨요!</p></div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">같은 것을 내면? <b>비김!</b></p>
+    <div class="note-src" hidden>규칙을 정리해볼게요.
+가위는 보를 이기고, 바위는 가위를 이기고, 보는 바위를 이겨요. 같은 걸 내면 비기고요.
+이 규칙을 컴퓨터가 알아듣게 만드는 게 오늘의 미션이에요.</div>
+  </section>
+
+  <!-- 5. 중첩 조건문이란 -->
+  <section class="slide">
+    <h2>중첩 조건문이란?</h2>
+    <p class="lead" style="margin-bottom:2vh;"><b>만약 ~라면</b> 블록 안에 또 <b>만약 ~라면</b> 블록을 넣는 것!</p>
+    <div class="compare">
+      <div class="side">
+        <h4>🏫 생활 속 예</h4>
+        <p>만약 오늘 학교에 간다면<br>&nbsp;&nbsp;→ (그 안에서) 만약 비가 온다면<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☂️ 우산을 챙긴다</p>
+      </div>
+      <div class="vs">=</div>
+      <div class="side">
+        <div class="block-stack">
+          <div class="block control first">만약 &lt;학교에 간다&gt; 라면</div>
+          <div class="block control" style="margin-left:2vw;">만약 &lt;비가 온다&gt; 라면</div>
+          <div class="block looks" style="margin-left:4vw;">우산 챙기기</div>
+        </div>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘의 핵심 개념은 '중첩 조건문'이에요.
+만약 ~라면 블록 안에 또 만약 ~라면 블록을 넣는 걸 말해요.
+예를 들어 "만약 오늘 학교에 간다면, 그 안에서 만약 비가 온다면 우산을 챙긴다" 이런 식이에요.
+학교에 안 가는 날은 비가 와도 우산을 챙길 필요가 없죠? 바깥 조건이 먼저, 안쪽 조건은 그다음이에요.</div>
+  </section>
+
+  <!-- 6. 경우의 수 -->
+  <section class="slide">
+    <h2>경우의 수 9가지, 표로 정리!</h2>
+    <p class="lead" style="font-size:1.2vw; margin-bottom:1.5vh;">(내 선택, 컴퓨터 선택) 조합은 3 × 3 = 9가지예요. 나(1=가위, 2=바위, 3=보) 기준!</p>
+    <div class="grid cols-3" style="max-width:1200px;">
+      <div class="card"><h4>가위 vs 가위</h4><p>🤝 비김</p></div>
+      <div class="card"><h4>가위 vs 바위</h4><p>😢 짐</p></div>
+      <div class="card"><h4>가위 vs 보</h4><p>🎉 이김</p></div>
+      <div class="card"><h4>바위 vs 가위</h4><p>🎉 이김</p></div>
+      <div class="card"><h4>바위 vs 바위</h4><p>🤝 비김</p></div>
+      <div class="card"><h4>바위 vs 보</h4><p>😢 짐</p></div>
+      <div class="card"><h4>보 vs 가위</h4><p>😢 짐</p></div>
+      <div class="card"><h4>보 vs 바위</h4><p>🎉 이김</p></div>
+      <div class="card"><h4>보 vs 보</h4><p>🤝 비김</p></div>
+    </div>
+    <div class="note-src" hidden>내 선택 3가지, 컴퓨터 선택 3가지니까 모두 9가지 경우가 나와요.
+이렇게 표로 미리 정리해두면 빠뜨리는 경우 없이 코딩할 수 있어요. 이 화면을 잠깐 캡처해두거나 노트에 옮겨 적어도 좋아요.
+비기는 경우는 3가지, 이기는 경우는 3가지, 지는 경우는 3가지예요. 확인해볼까요? (학생과 같이 세어보기)</div>
+  </section>
+
+  <!-- 7. 단순화 -->
+  <section class="slide">
+    <h2>9가지를 3덩어리로!</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card"><span class="emoji">🤝</span><h4>1. 같으면</h4><p>내선택 = 컴퓨터선택<br>→ 비겼습니다</p></div>
+      <div class="card"><span class="emoji">🎉</span><h4>2. 이기는 3가지</h4><p>가위-보, 바위-가위, 보-바위<br>→ 이겼습니다</p></div>
+      <div class="card"><span class="emoji">😢</span><h4>3. 그 외 전부</h4><p>→ 졌습니다</p></div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">먼저 <b>비김</b>부터 해결! 나머지는 안에서 다시 나눠요.</p>
+    <div class="note-src" hidden>9가지를 전부 따로 쓰면 너무 길어요. 그래서 3덩어리로 줄여볼 거예요.
+첫째, 같으면 비김. 둘째, 이기는 3가지 조합이면 이김. 셋째, 그 외에는 전부 짐이에요.
+핵심은 비김을 먼저 처리하고, 나머지를 그 안에서 다시 나누는 거예요. 그게 바로 중첩이에요!</div>
+  </section>
+
+  <!-- 8. 그리고 vs 또는 -->
+  <section class="slide">
+    <div class="eyebrow">오늘의 새 블록 (연산)</div>
+    <h2>그리고 vs 또는</h2>
+    <div class="compare">
+      <div class="side">
+        <div class="block sensing first" style="margin-bottom:1.5vh;">&lt; A 그리고 B &gt;</div>
+        <h4>🤝 둘 다 참이어야 참</h4>
+        <p>"숙제 다 했고 그리고 청소도 했으면 게임해도 돼!"</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <div class="block sensing first" style="margin-bottom:1.5vh;">&lt; A 또는 B &gt;</div>
+        <h4>☝️ 하나만 참이어도 참</h4>
+        <p>"치킨 또는 피자 중 하나만 있어도 좋아!"</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘 새로 배우는 블록 두 개예요. '그리고'와 '또는'!
+'그리고'는 둘 다 참이어야 참이에요. 숙제도 하고 그리고 청소도 해야 게임할 수 있는 것처럼요.
+'또는'은 하나만 참이어도 참이에요. 치킨 또는 피자 중에 하나만 있어도 좋은 것처럼요.
+이 블록은 연산 카테고리에 있어요. 잘 구분이 되나요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 9. 미리보기: 전체 스크립트 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트</h2>
+    <div class="grid cols-2" style="max-width:1200px;">
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block variables">컴퓨터선택을 (1부터 3 사이의 난수)로 정하기</div>
+        <div class="block sensing">(가위(1), 바위(2), 보(3) 중 골라 숫자를 입력하세요)라고 묻고 기다리기</div>
+        <div class="block variables">내선택을 (대답)으로 정하기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block control first">만약 &lt;내선택 = 컴퓨터선택&gt; 라면</div>
+        <div class="block looks" style="margin-left:2vw;">"비겼습니다" 말하기</div>
+        <div class="block control">아니면</div>
+        <div class="block control" style="margin-left:2vw;">만약 &lt;(1그리고 3) 또는 (2그리고 1) 또는 (3그리고 2)&gt; 라면</div>
+        <div class="block looks" style="margin-left:4vw;">"이겼습니다" 말하기</div>
+        <div class="block control" style="margin-left:2vw;">아니면</div>
+        <div class="block looks" style="margin-left:4vw;">"졌습니다" 말하기</div>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘 만들 전체 모습이에요. 왼쪽은 준비 단계, 오른쪽은 승패 판정이에요.
+왼쪽에서는 컴퓨터가 난수로 1~3 중 하나를 뽑고, 나는 숫자를 입력해서 내선택에 저장해요.
+오른쪽에서는 바깥 if가 비김을 확인하고, 아니면 안쪽 if가 이겼는지 확인해요. 둘 다 아니면 진 거죠.
+이 그림 기억해두고 하나씩 만들어볼게요!</div>
+  </section>
+
+  <!-- 10. 이기는 조건 자세히 -->
+  <section class="slide">
+    <h2>이기는 조건 뜯어보기</h2>
+    <div class="grid cols-3" style="max-width:1200px;">
+      <div class="card"><span class="emoji">✌️ vs 🖐️</span><p>내선택 = 1 <b>그리고</b> 컴퓨터선택 = 3</p></div>
+      <div class="card"><span class="emoji">✊ vs ✌️</span><p>내선택 = 2 <b>그리고</b> 컴퓨터선택 = 1</p></div>
+      <div class="card"><span class="emoji">🖐️ vs ✊</span><p>내선택 = 3 <b>그리고</b> 컴퓨터선택 = 2</p></div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">세 줄 중 <b>하나라도</b> 맞으면 이김! → 세 줄 사이를 <b>또는</b>으로 연결해요.</p>
+    <div class="note-src" hidden>이기는 경우는 3가지였죠. 각각은 '내선택이 몇이고 그리고 컴퓨터선택이 몇'으로 써요. 둘 다 맞아야 하니까 '그리고'예요.
+그런데 이 3가지 중에 하나만 맞아도 이긴 거죠? 그래서 세 줄 사이는 '또는'으로 연결해요.
+그리고는 짝 안에, 또는은 짝과 짝 사이에! 이렇게 기억하면 돼요.</div>
+  </section>
+
+  <!-- 11. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>변수 "내선택", "컴퓨터선택" 만들기</li>
+      <li>깃발 → 컴퓨터선택을 1~3 난수로 정하기 (1=가위, 2=바위, 3=보)</li>
+      <li>묻고 기다리기 → 내선택을 대답으로 정하기</li>
+      <li>바깥 if/else: 내선택 = 컴퓨터선택 → "비겼습니다"</li>
+      <li>else 안에 또 if/else: 이기는 3가지 → "이겼습니다" / 아니면 "졌습니다"</li>
+      <li>여러 번 실행하며 모든 경우 테스트하기</li>
+    </ol>
+    <div class="note-src" hidden>자, 같이 만들어봐요! 한 단계씩 끝나면 채팅에 '완료'라고 써주세요.
+1단계, 변수 두 개를 만들어요. 이름은 '내선택', '컴퓨터선택'이에요.
+2단계, 초록 깃발 아래에 컴퓨터선택을 1부터 3 사이의 난수로 정하는 블록을 연결해요. 1이 가위, 2가 바위, 3이 보예요.
+3단계, 숫자를 입력하라고 묻고, 내선택을 대답으로 정해요.
+4단계, 만약~아니면 블록을 놓고, 내선택 = 컴퓨터선택이면 '비겼습니다'.
+5단계, 아니면 칸 안에 또 만약~아니면 블록을 넣고, 이기는 3가지 조건은 '그리고', '또는'으로 만들어요. 이기면 '이겼습니다', 아니면 '졌습니다'.
+마지막으로 여러 번 실행해서 테스트해요. (단계마다 학생 화면 확인, 4~5단계는 천천히)
+(저장은 이미 배운 대로 수업 끝에 잊지 말고 꼭 하기: 6-2_이름_9주차)</div>
+  </section>
+
+  <!-- 12. 자주 나는 오류 -->
+  <section class="slide">
+    <h2>안 될 때 이렇게 확인해요</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">🔍</span><h4>어떤 경우에만 이상해요</h4><p>9가지 표를 하나씩 짚으며 확인해요.</p></div>
+      <div class="card"><span class="emoji">🔗</span><h4>그리고/또는이 헷갈려요</h4><p>그리고 = 둘 다! 또는 = 하나만!</p></div>
+      <div class="card"><span class="emoji">🎁</span><h4>if가 너무 복잡해요</h4><p>비김부터 먼저 만들고, 나머지는 그 안에서 나눠요.</p></div>
+      <div class="card"><span class="emoji">🎲</span><h4>컴퓨터선택이 안 바뀌어요</h4><p>초록 깃발을 누를 때마다 새로 뽑는지 확인해요.</p></div>
+    </div>
+    <div class="note-src" hidden>혹시 잘 안 되는 친구는 이 네 가지를 확인해보세요.
+결과가 어떤 경우에만 이상하면, 9가지 표를 하나씩 짚으면서 빠뜨린 경우가 없는지 봐요.
+그리고랑 또는이 헷갈리면 '그리고는 둘 다, 또는은 하나만'을 떠올려요.
+if가 너무 복잡하면 비김부터 먼저 만들고 나머지를 그 안에서 나눠요.
+컴퓨터선택이 안 바뀌면 초록 깃발을 누를 때마다 난수를 새로 뽑는지 확인해요.</div>
+  </section>
+
+  <!-- 13. 확인 퀴즈 -->
+  <section class="slide">
+    <div class="tag">확인 퀴즈</div>
+    <h2>잠깐 퀴즈!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">1️⃣</span><p>"그리고"와 "또는"의 차이를 한 문장씩 말해보세요.</p></div>
+      <div class="card"><span class="emoji">2️⃣</span><p>가위(1)로 이길 수 있는 컴퓨터의 선택은 무엇일까요?</p></div>
+    </div>
+    <div class="note-src" hidden>퀴즈 두 개 낼게요. 실습지에도 있어요.
+첫 번째, '그리고'와 '또는'의 차이를 한 문장씩 말해볼 사람? (학생 대답 기다리기)
+두 번째, 내가 가위(1)를 냈을 때 이기려면 컴퓨터는 뭘 내야 할까요? (학생 대답 기다리기)
+(정답: 그리고는 둘 다 참일 때만 참, 또는은 하나만 참이어도 참 / 보(3))</div>
+  </section>
+
+  <!-- 14. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge must">필수</span><p>가위바위보 게임을 완성하고 5번 이상 실행해서 이김/짐/비김을 모두 확인하기</p></div>
+      <div class="card"><span class="badge challenge">도전 1</span><p>"승리 횟수" 변수를 만들어 이길 때마다 1씩 증가시키기</p></div>
+      <div class="card"><span class="badge challenge">도전 2</span><p>컴퓨터의 선택을 숫자 대신 "가위", "바위", "보" 글자로 보여주기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요.
+필수는 게임을 완성하고 최소 5번 실행해서 이김, 짐, 비김을 다 겪어보는 거예요.
+도전 1번, '승리 횟수' 변수를 만들어서 이길 때마다 1씩 늘려보세요.
+도전 2번, 컴퓨터의 선택을 숫자 대신 '가위', '바위', '보' 글자로 보여주도록 고쳐보세요.
+
+[도전 하는 법 힌트]
+- 승리 횟수: 변수 카테고리에서 '승리 횟수' 변수를 만들고, 깃발을 클릭했을 때 0으로 정한 다음, '이겼습니다' 하는 자리에 '승리 횟수를 1만큼 바꾸기'를 넣어요.
+- 글자로 보여주기: '만약 컴퓨터선택 = 1이라면 "가위" 말하기'처럼 1, 2, 3 각각에 대해 조건문을 만들어요.
+(어려우면 필수만 완성해도 괜찮아요!)</div>
+  </section>
+
+  <!-- 15. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 중첩 조건문: if 안에 또 if를 넣을 수 있다</div>
+      <div class="recap-check"><span class="check">✓</span> "그리고"(둘 다)와 "또는"(하나만)의 차이</div>
+      <div class="recap-check"><span class="check">✓</span> 여러 경우의 수를 빠짐없이 나누어 처리하기</div>
+      <div class="recap-check"><span class="check">✓</span> 변수 + 난수 + 조건문 합치기</div>
+      <div class="recap-check"><span class="check">✓</span> 가위바위보 게임 스스로 완성하기</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼게요.
+if 안에 또 if를 넣는 중첩 조건문, 그리고와 또는의 차이, 경우의 수를 빠짐없이 나누는 법을 배웠어요.
+그리고 변수와 난수와 조건문을 합쳐서 가위바위보 게임까지 완성했어요. 정말 잘했어요!
+(저장 확인: 파일 이름 6-2_이름_9주차)</div>
+  </section>
+
+  <!-- 16. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">나만의 블록을<br>직접 만들어요!</h1>
+    <p class="lead">반복되는 코드를 깔끔하게 정리하는 법</p>
+    <div style="font-size:4vw; margin-top:2vh;">🧩</div>
+    <div class="note-src" hidden>오늘은 여러 조건을 겹쳐서 사용하는 법을 배웠어요.
+다음 시간에는 '나만의 블록'을 만들어서, 반복되는 코드를 깔끔하게 정리하는 법을 배울 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+</script>
+
+</body>
+</html>

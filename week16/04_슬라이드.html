@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16주차 — 선택에 따라 바뀌는 동화 (배경 전환, 신호 보내고 기다리기, 갈림길)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">16주차 · 인터랙티브 스토리</div>
+    <h1>오늘의 도전:<br>내가 고르면 이야기가 바뀐다!</h1>
+    <p class="lead">1번을 고를까, 2번을 고를까? 선택에 따라 결말이 달라지는 나만의 동화 만들기</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 아주 특별한 걸 만들어볼 거예요.
+그냥 보기만 하는 동화가 아니라, 보는 사람이 직접 고르면 이야기가 바뀌는 동화예요.
+1번을 고르면 이런 이야기, 2번을 고르면 저런 이야기! 이런 걸 '인터랙티브 스토리'라고 불러요.
+오늘 끝날 때쯤엔 여러분도 이런 동화를 하나씩 갖게 될 거예요.</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🗳️ 갈림길 동화 다 같이 골라보기</li>
+      <li>🏞️ 배경으로 이야기 장면 바꾸기</li>
+      <li>🎬 장면이 바뀌면 새 캐릭터 등장시키기</li>
+      <li>📣 신호 보내고 기다리기로 대화 순서 맞추기</li>
+      <li>🔀 대답에 따라 이야기를 두 갈래로 나누기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 먼저 알려줄게요.
+처음엔 선생님이 만든 갈림길 동화를 다 같이 골라보면서 구경할 거예요.
+그다음 배경으로 장면을 바꾸는 법, 장면이 바뀌면 새 캐릭터가 나오게 하는 법을 배우고,
+7주차에 배웠던 신호를 다시 꺼내서 대화 순서를 딱 맞춰볼 거예요.
+마지막으로 대답에 따라 이야기가 두 갈래로 나뉘는 동화를 완성할 거예요.</div>
+  </section>
+
+  <!-- 3. 도입 훅: 채팅 투표 -->
+  <section class="slide">
+    <div class="tag">화면 공유 · 채팅 투표</div>
+    <h2>고양이의 모험 — 어디로 갈까?</h2>
+    <div class="card" id="storyCard" style="max-width:720px; width:100%; text-align:center; margin-bottom:2.4vh;">
+      <span class="emoji" id="storyEmoji" style="font-size:4vw;">🌳🐱</span>
+      <h4 id="storyTitle">장면: 숲</h4>
+      <p id="storyText" style="font-size:1.4vw;">"안녕! 나는 모험을 떠나는 고양이야."<br>어디로 갈까? <b>1: 바닷속</b> &nbsp; <b>2: 성</b></p>
+    </div>
+    <div class="stage-controls">
+      <button class="ctrlbtn primary" id="storySea">1번 🌊 바닷속</button>
+      <button class="ctrlbtn" id="storyCastle">2번 🏰 성</button>
+      <button class="ctrlbtn reset" id="storyReset">🔄 처음으로</button>
+    </div>
+    <div class="note-src" hidden>자, 선생님이 동화를 하나 만들어 왔어요. 제목은 '고양이의 모험'이에요.
+(스크래치 예제를 화면 공유로 실행하거나, 이 슬라이드의 버튼으로 진행)
+고양이가 숲에서 물어보네요. "어디로 갈까? 1번 바닷속, 2번 성!"
+여러분, 채팅으로 1번이나 2번을 쳐주세요! 많이 나온 쪽으로 가볼게요. (투표 결과 기다리기)
+(결과대로 진행한 뒤 '처음으로'를 눌러 다른 쪽도 보여주기) 똑같은 동화인데 고른 것에 따라 이야기가 달라졌죠? 오늘 이걸 직접 만들어볼 거예요.</div>
+  </section>
+
+  <!-- 4. 배경 = 이야기의 장면 -->
+  <section class="slide">
+    <h2>배경 = 이야기의 장면</h2>
+    <div class="grid cols-3" style="max-width:1000px; margin-bottom:3vh;">
+      <div class="card" style="text-align:center;"><span class="emoji">🌳</span><h4>숲</h4><p>이야기가 시작되는 곳</p></div>
+      <div class="card" style="text-align:center;"><span class="emoji">🌊</span><h4>바닷속</h4><p>1번을 고르면 가는 곳</p></div>
+      <div class="card" style="text-align:center;"><span class="emoji">🏰</span><h4>성</h4><p>2번을 고르면 가는 곳</p></div>
+    </div>
+    <div class="block-stack">
+      <div class="block looks first">배경을 (바닷속)(으)로 바꾸기</div>
+    </div>
+    <div class="note-src" hidden>동화책은 장면이 넘어가면서 이야기가 진행되잖아요? 스크래치에서는 '배경'이 바로 그 장면이에요.
+무대를 클릭하고 위쪽 '배경' 탭에서 배경을 여러 개 추가할 수 있어요.
+그리고 이름을 '숲', '바닷속', '성'처럼 알아보기 쉽게 바꿔두면 좋아요. 이름이 '배경1, 배경2'면 나중에 헷갈리거든요.
+그다음엔 형태 카테고리의 '배경을 바닷속으로 바꾸기' 블록 하나면 장면이 휙 바뀌어요.</div>
+  </section>
+
+  <!-- 5. 배경이 바뀌었을 때 -->
+  <section class="slide">
+    <div class="tag">새 이벤트 블록</div>
+    <h2>장면이 바뀌면, 시작!</h2>
+    <div class="block-stack" style="margin-bottom:3vh;">
+      <div class="block event first">🎬 배경이 (바닷속)(으)로 바뀌었을 때</div>
+      <div class="block looks">(만나서 반가워! 같이 헤엄치자!)을(를) (2)초 동안 말하기</div>
+    </div>
+    <div class="card" style="max-width:820px;">
+      <h4>⚠️ 주의! 초록 깃발을 누르면 먼저 "숲"으로!</h4>
+      <p>이미 바닷속인 상태에서 또 바닷속으로 바꾸면, 장면이 "바뀐" 게 아니라서 이 블록이 실행되지 않아요.</p>
+    </div>
+    <div class="note-src" hidden>이벤트 카테고리에 이런 노란 모자 블록이 있어요. '배경이 바닷속으로 바뀌었을 때'.
+장면이 바닷속으로 바뀌는 순간, 이 아래 블록들이 시작돼요. 그래서 "바닷속이 되면 물고기 등장!" 같은 걸 쉽게 만들 수 있어요.
+그런데 하나 조심할 게 있어요. 이미 바닷속인데 또 바닷속으로 바꾸면 어떻게 될까요? 바뀐 게 아니니까 실행이 안 돼요!
+그래서 초록 깃발을 눌렀을 때 꼭 처음 장면인 '숲'으로 먼저 바꿔줘야 해요. 실습지 퀴즈 2번 답이 바로 이거예요.</div>
+  </section>
+
+  <!-- 6. 복습 질문 -->
+  <section class="slide">
+    <div class="eyebrow">7주차 기억나요?</div>
+    <h2 style="font-size:3vw;">고양이와 물고기가 대화할 때,<br>두 대사가 겹치지 않게 하려면<br>어떻게 해야 할까요?</h2>
+    <div style="font-size:6vw; margin-top:2vh;">❓</div>
+    <div class="note-src" hidden>7주차에 신호 배웠던 거 기억나요?
+고양이랑 물고기가 대화를 하는데, 둘이 동시에 말해버리면 대사가 겹쳐서 무슨 말인지 알 수가 없어요.
+어떻게 하면 물고기가 말을 다 끝낸 다음에 고양이가 대답하게 만들 수 있을까요?
+채팅으로 생각나는 걸 써주세요! (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 7. 신호 보내기 vs 신호 보내고 기다리기 -->
+  <section class="slide">
+    <h2>신호 보내기 vs 신호 보내고 기다리기</h2>
+    <div class="compare">
+      <div class="side">
+        <div class="block event first" style="margin-bottom:1.5vh;">📣 (물고기 인사) 신호 보내기</div>
+        <h4>🏃 던지고 바로 다음으로</h4>
+        <p>신호를 보내자마자 다음 블록을 실행해요.<br>→ 두 캐릭터가 <b>동시에</b> 말해서 대사가 겹칠 수 있어요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <div class="block event first" style="margin-bottom:1.5vh;">⏳ (물고기 인사) 신호 보내고 기다리기</div>
+        <h4>✋ 끝날 때까지 기다리기</h4>
+        <p>신호를 받은 쪽이 할 일을 <b>다 끝낼 때까지</b> 기다렸다가 다음 블록을 실행해요.<br>→ 대화 순서가 딱 맞아요!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>정답은 '신호 보내고 기다리기'예요!
+'신호 보내기'는 신호를 던지자마자 바로 다음 블록으로 넘어가요. 그래서 물고기가 말하는 동안 고양이도 같이 말해버려요.
+'신호 보내고 기다리기'는 신호를 받은 물고기가 할 일을 다 끝낼 때까지 기다렸다가 다음 블록을 실행해요.
+그래서 대화 순서가 딱 맞게 되는 거예요. 둘 다 이벤트 카테고리에 있어요.</div>
+  </section>
+
+  <!-- 8. 말풍선 비교 데모 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>눈으로 비교해봐요!</h2>
+    <div class="grid cols-2" style="max-width:900px; margin-bottom:2.4vh;">
+      <div class="card" style="text-align:center;">
+        <span class="emoji">🐟</span>
+        <h4>물고기</h4>
+        <p id="bubbleFish" style="font-size:1.4vw; min-height:8vh; color:var(--ink);">…</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="emoji">🐱</span>
+        <h4>고양이</h4>
+        <p id="bubbleCat" style="font-size:1.4vw; min-height:8vh; color:var(--ink);">…</p>
+      </div>
+    </div>
+    <div class="stage-controls">
+      <button class="ctrlbtn" id="talkNoWait">📣 신호 보내기로 실행</button>
+      <button class="ctrlbtn primary" id="talkWait">⏳ 신호 보내고 기다리기로 실행</button>
+      <button class="ctrlbtn reset" id="talkReset">🔄 처음으로</button>
+    </div>
+    <div class="note-src" hidden>정말 그런지 눈으로 확인해볼게요.
+먼저 '신호 보내기'로 실행해볼게요. (주황 버튼 클릭) 어때요? 물고기랑 고양이가 동시에 말하죠? 대사가 겹쳐요.
+이번엔 '신호 보내고 기다리기'로 실행해볼게요. (파란 버튼 클릭) 이번엔 물고기가 말을 다 끝낸 다음에 고양이가 대답해요.
+여러분은 어느 쪽이 자연스러운 대화 같아요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 9. 선택 갈림길 -->
+  <section class="slide">
+    <h2>이야기가 갈라지는 곳: 갈림길</h2>
+    <div class="block-stack" style="margin-bottom:2.4vh;">
+      <div class="block sensing first">(어디로 갈까? 1: 바닷속 2: 성)라고 묻고 기다리기</div>
+      <div class="block control">만약 &lt;(대답) = (1)&gt; 라면</div>
+      <div class="block looks" style="margin-left:2vw;">배경을 (바닷속)(으)로 바꾸기</div>
+      <div class="block control">아니면</div>
+      <div class="block looks" style="margin-left:2vw;">배경을 (성)(으)로 바꾸기</div>
+      <div class="block control" style="min-width:10vw; padding:.4vh 1vw;">&nbsp;</div>
+    </div>
+    <p class="lead" style="font-size:1.4vw;">1을 입력하면 🌊 바닷속, 그 밖의 대답이면 🏰 성!</p>
+    <div class="note-src" hidden>이제 이야기를 두 갈래로 나눠볼게요. 여기서 쓰는 블록들은 다 전에 배운 거예요.
+감지 카테고리의 '묻고 기다리기'로 "어디로 갈까? 1: 바닷속 2: 성" 하고 물어봐요.
+그리고 '만약 대답 = 1 라면' 배경을 바닷속으로, '아니면' 배경을 성으로 바꿔요.
+배경이 바뀌면? 아까 배운 '배경이 바뀌었을 때' 블록이 이어서 그 장면의 이야기를 시작해줘요. 이렇게 블록들이 서로 이어달리기를 하는 거예요.</div>
+  </section>
+
+  <!-- 10. 오늘 만들 스크립트: 고양이 -->
+  <section class="slide">
+    <div class="eyebrow">오늘 만들 스크립트 ①</div>
+    <h2>🐱 고양이 (주인공)</h2>
+    <div class="grid cols-2" style="max-width:1300px; align-items:start;">
+      <div class="block-stack">
+        <div class="block event first" style="font-size:1.2vw;">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block looks" style="font-size:1.2vw;">배경을 (숲)(으)로 바꾸기</div>
+        <div class="block motion" style="font-size:1.2vw;">x: (-150) y: (-80)(으)로 이동하기</div>
+        <div class="block looks" style="font-size:1.2vw;">(안녕! 나는 모험을 떠나는 고양이야.)을(를) (2)초 동안 말하기</div>
+        <div class="block sensing" style="font-size:1.2vw;">(어디로 갈까? 1: 바닷속 2: 성)라고 묻고 기다리기</div>
+        <div class="block control" style="font-size:1.2vw;">만약 &lt;(대답) = (1)&gt; 라면</div>
+        <div class="block looks" style="font-size:1.2vw; margin-left:2vw;">배경을 (바닷속)(으)로 바꾸기</div>
+        <div class="block control" style="font-size:1.2vw;">아니면</div>
+        <div class="block looks" style="font-size:1.2vw; margin-left:2vw;">배경을 (성)(으)로 바꾸기</div>
+        <div class="block control" style="min-width:10vw; padding:.3vh 1vw;">&nbsp;</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first" style="font-size:1.2vw;">🎬 배경이 (바닷속)(으)로 바뀌었을 때</div>
+        <div class="block event" style="font-size:1.2vw;">(물고기 인사) 신호 보내고 기다리기</div>
+        <div class="block looks" style="font-size:1.2vw;">(만나서 반가워! 같이 헤엄치자!)을(를) (2)초 동안 말하기</div>
+        <div class="block looks" style="font-size:1.2vw;">(- 끝 -)을(를) 말하기</div>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘 고양이가 가질 스크립트는 두 개예요.
+왼쪽은 초록 깃발을 눌렀을 때 숲에서 시작해서, 인사하고, 어디로 갈지 물어보고, 대답에 따라 배경을 바꾸는 스크립트예요.
+오른쪽은 배경이 바닷속으로 바뀌었을 때 물고기에게 신호를 보내고 기다렸다가, 물고기 말이 끝나면 대답하는 스크립트예요.
+블록 색깔을 보면 어느 카테고리에서 꺼내야 하는지 알 수 있어요.</div>
+  </section>
+
+  <!-- 11. 오늘 만들 스크립트: 물고기 -->
+  <section class="slide">
+    <div class="eyebrow">오늘 만들 스크립트 ②</div>
+    <h2>🐟 물고기 (바닷속 친구)</h2>
+    <div class="grid cols-2" style="max-width:1200px; align-items:start;">
+      <div class="block-stack">
+        <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+        <div class="block looks">숨기기</div>
+      </div>
+      <div class="block-stack">
+        <div class="block event first">📩 (물고기 인사) 신호를 받았을 때</div>
+        <div class="block looks">보이기</div>
+        <div class="block looks" style="font-size:1.25vw;">(어서 와, 고양이야! 여기는 바닷속이야.)을(를) (2)초 동안 말하기</div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">등장하기 전에는 <b>숨어 있다가</b>, 신호를 받으면 짠! 하고 나타나요.</p>
+    <div class="note-src" hidden>물고기는 스프라이트 고르기에서 'Fish'를 골라서 추가해요.
+물고기는 처음부터 보이면 안 되겠죠? 아직 숲인데 물고기가 둥둥 떠 있으면 이상하잖아요.
+그래서 초록 깃발을 누르면 먼저 숨기기! 그리고 '물고기 인사' 신호를 받으면 보이기 하고 인사말을 해요.
+이렇게 등장 전 캐릭터를 숨겨두는 것처럼, 시작할 때의 모습을 정해주는 게 정말 중요해요.</div>
+  </section>
+
+  <!-- 12. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>무대 → 배경 탭 → 배경 3개 추가, 이름을 숲 / 바닷속 / 성으로</li>
+      <li>고양이: 숲에서 시작 → 인사 → 묻고 기다리기 → 갈림길</li>
+      <li>물고기(Fish) 추가: 처음엔 숨기기, 신호 받으면 등장해서 인사</li>
+      <li>고양이: 배경이 바닷속으로 바뀌면 신호 보내고 기다리기 → 대답</li>
+      <li>1번 골라 실행 → 신호 보내기로 바꿔 비교 → 다시 되돌리기</li>
+    </ol>
+    <div class="note-src" hidden>자, 이제 같이 만들어봐요! 실습지 단계랑 순서가 똑같아요.
+먼저 무대를 클릭하고 배경 탭에서 배경 3개를 추가하고, 이름을 숲, 바닷속, 성으로 바꿔주세요.
+그다음 고양이 스크립트, 물고기 추가, 고양이의 바닷속 대화 스크립트 순서로 만들 거예요. 물고기 인사 신호는 '새로운 메시지'를 눌러서 만들면 돼요.
+다 되면 1번을 골라서 물고기가 먼저 말하고, 다 끝난 다음 고양이가 대답하는지 확인해요.
+마지막으로 '신호 보내고 기다리기'를 '신호 보내기'로 바꿔서 대사가 겹치는 걸 본 다음, 꼭 다시 되돌려주세요!
+(물고기가 고양이와 겹쳐 있으면 무대에서 오른쪽으로 끌어다 놓기)</div>
+  </section>
+
+  <!-- 13. 이럴 땐 이렇게 -->
+  <section class="slide">
+    <h2>이상하다? 이렇게 고쳐요!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">👻</span><h4>처음부터 물고기가 보여요</h4><p>물고기의 초록 깃발 아래에 <b>숨기기</b>를 넣어요.</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>두 번째 실행부터 장면 이벤트가 안 돼요</h4><p>초록 깃발에서 <b>배경을 숲으로</b> 먼저 바꿔요.</p></div>
+      <div class="card"><span class="emoji">💬</span><h4>대사가 겹쳐요</h4><p><b>신호 보내고 기다리기</b>로 바꿔요.</p></div>
+      <div class="card"><span class="emoji">🤔</span><h4>1을 입력했는데 성으로 가요</h4><p>조건에 넣은 값이 <b>1</b>인지, 공백이 없는지 확인해요.</p></div>
+    </div>
+    <div class="note-src" hidden>혹시 잘 안 되는 친구들은 이 네 가지를 확인해보세요.
+처음부터 물고기가 보이면, 물고기 초록 깃발 아래에 숨기기가 있는지 보세요.
+두 번째 실행부터 바닷속 이야기가 안 나오면, 초록 깃발에서 숲으로 먼저 바꾸는 블록이 있는지 보세요.
+대사가 겹치면 신호 보내기가 아니라 신호 보내고 기다리기를 썼는지 보세요.
+1을 넣었는데 성으로 가면, 조건 칸에 '바닷속' 같은 다른 글자를 넣었거나 띄어쓰기가 들어가지 않았는지 확인해보세요.
+(막힌 학생은 채팅에 손들기 이모지를 보내게 하고, 화면 공유로 함께 확인)</div>
+  </section>
+
+  <!-- 14. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="badge must">필수</span><p>2번(성)을 골랐을 때의 이야기 완성하기: 성에서 등장하는 새 캐릭터를 추가하고, 같은 방식으로 대화 만들기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>바닷속이나 성 장면에서 한 번 더 갈림길(선택지)을 만들어 결말을 2개로 나누기</p></div>
+      <div class="card"><span class="badge extra">추가</span><p>장면마다 어울리는 배경 음악 넣기 (배경이 ~(으)로 바뀌었을 때 → 모든 소리 끄기 → 소리 재생)</p></div>
+      <div class="card"><span class="badge planb">막혔을 때</span><p>선택지 없이 숲 → 바닷속으로 바로 넘어가는 한 갈래 이야기부터 완성하기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요! 성 이야기는 여러분이 직접 완성하는 거예요.
+
+[필수: 성 이야기 만드는 법]
+- 스프라이트 고르기에서 성에 어울리는 캐릭터(공주, 기사, 용 등)를 추가해요.
+- 새 캐릭터: 초록 깃발 → 숨기기 / '성 인사' 같은 새 신호를 받았을 때 → 보이기 → 말하기
+- 고양이: '배경이 성으로 바뀌었을 때' → '성 인사 신호 보내고 기다리기' → 고양이 대답 말하기
+  바닷속이랑 완전히 똑같은 방식이에요!
+
+[도전: 갈림길 한 번 더]
+- 예를 들어 고양이의 바닷속 스크립트 끝에 '묻고 기다리기'를 하나 더 넣고, '만약 대답 = 1 라면 / 아니면'으로 결말 두 개를 말하게 해요.
+
+[추가: 배경 음악]
+- 무대를 클릭 → 소리 탭에서 음악을 추가해요.
+- 무대 스크립트에 '배경이 바닷속으로 바뀌었을 때' → '모든 소리 끄기' → '소리 재생하기'를 넣어요. 장면마다 하나씩 만들면 돼요.
+
+[막혔을 때]
+- 묻고 기다리기랑 만약 블록 없이, 그냥 '배경을 바닷속으로 바꾸기'만 넣어서 한 갈래 이야기부터 완성해도 괜찮아요.
+
+다 하면 꼭 저장해주세요! 파일 이름은 '6-2_이름_16주차'예요.</div>
+  </section>
+
+  <!-- 15. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%; max-width:1000px;">
+      <div class="recap-check"><span class="check">✓</span> 배경을 여러 개 만들고 장면 전환하기</div>
+      <div class="recap-check"><span class="check">✓</span> 배경이 ~(으)로 바뀌었을 때로 장면별 동작 만들기</div>
+      <div class="recap-check"><span class="check">✓</span> 신호 보내기 vs 신호 보내고 기다리기 차이</div>
+      <div class="recap-check"><span class="check">✓</span> 대답과 조건문으로 이야기 두 갈래 나누기</div>
+      <div class="recap-check"><span class="check">✓</span> 등장 전 캐릭터 숨기기 등 시작 상태 정하기</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼까요?
+배경을 여러 개 만들어서 장면을 바꿨고, '배경이 바뀌었을 때' 블록으로 장면마다 다른 일이 일어나게 했어요.
+신호 보내기와 신호 보내고 기다리기의 차이, 기억나요? 누가 채팅으로 한 줄로 설명해볼래요? (학생 대답 기다리기)
+대답과 조건문으로 이야기를 두 갈래로 나눴고, 등장 전 캐릭터는 숨겨두는 것처럼 시작 상태를 정하는 것도 배웠어요.</div>
+  </section>
+
+  <!-- 16. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">사과 받기 게임을<br>진짜 게임으로 업그레이드!</h1>
+    <p class="lead">13주차 게임에 생명, 레벨, 최고 점수 더하기</p>
+    <div style="font-size:4vw; margin-top:2vh;">🍎❤️🏆</div>
+    <div class="note-src" hidden>오늘은 내가 고른 선택에 따라 이야기가 바뀌는 동화를 만들었어요.
+다음 시간에는 13주차에 만든 '사과 받기 게임'을 다시 열어서 생명, 레벨, 최고 점수를 추가해 진짜 게임처럼 업그레이드할 거예요.
+저장해둔 사과 받기 게임 파일을 꼭 찾아두세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 3번 슬라이드: 갈림길 동화 미리보기 (채팅 투표 결과대로 버튼 클릭)
+  const storyScenes = {
+    forest: { emoji: '🌳🐱', title: '장면: 숲',
+      text: '"안녕! 나는 모험을 떠나는 고양이야."<br>어디로 갈까? <b>1: 바닷속</b> &nbsp; <b>2: 성</b>' },
+    sea: { emoji: '🌊🐟🐱', title: '장면: 바닷속',
+      text: '🐟 "어서 와, 고양이야! 여기는 바닷속이야."<br>🐱 "만나서 반가워! 같이 헤엄치자!"<br>- 끝 -' },
+    castle: { emoji: '🏰❓🐱', title: '장면: 성',
+      text: '성에는 누가 살고 있을까요?<br><b>이 이야기는 오늘 여러분이 직접 완성해요!</b>' }
+  };
+  function showScene(key){
+    const s = storyScenes[key];
+    document.getElementById('storyEmoji').textContent = s.emoji;
+    document.getElementById('storyTitle').textContent = s.title;
+    document.getElementById('storyText').innerHTML = s.text;
+  }
+  document.getElementById('storySea').addEventListener('click', () => showScene('sea'));
+  document.getElementById('storyCastle').addEventListener('click', () => showScene('castle'));
+  document.getElementById('storyReset').addEventListener('click', () => showScene('forest'));
+
+  // 8번 슬라이드: 신호 보내기 vs 신호 보내고 기다리기 말풍선 타이밍 비교
+  const bubbleFish = document.getElementById('bubbleFish');
+  const bubbleCat = document.getElementById('bubbleCat');
+  const FISH_LINE = '"어서 와, 고양이야! 여기는 바닷속이야."';
+  const CAT_LINE = '"만나서 반가워! 같이 헤엄치자!"';
+  let talkTimers = [];
+  function clearTalk(){
+    talkTimers.forEach(clearTimeout);
+    talkTimers = [];
+    bubbleFish.textContent = '…';
+    bubbleCat.textContent = '…';
+  }
+  function at(ms, fn){ talkTimers.push(setTimeout(fn, ms)); }
+  document.getElementById('talkNoWait').addEventListener('click', () => {
+    clearTalk();
+    // 신호를 던지고 바로 다음 블록 → 두 대사가 동시에
+    bubbleFish.textContent = FISH_LINE;
+    bubbleCat.textContent = CAT_LINE;
+    at(2000, () => { bubbleFish.textContent = '…'; bubbleCat.textContent = '"- 끝 -"'; });
+  });
+  document.getElementById('talkWait').addEventListener('click', () => {
+    clearTalk();
+    // 물고기가 다 말할 때까지 기다렸다가 고양이 차례
+    bubbleFish.textContent = FISH_LINE;
+    bubbleCat.textContent = '(기다리는 중… ⏳)';
+    at(2000, () => { bubbleFish.textContent = '…'; bubbleCat.textContent = CAT_LINE; });
+    at(4000, () => { bubbleCat.textContent = '"- 끝 -"'; });
+  });
+  document.getElementById('talkReset').addEventListener('click', clearTalk);
+</script>
+
+</body>
+</html>

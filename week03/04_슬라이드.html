@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3주차 — 반복문으로 도형 그리기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">3주차 · 반복문 + 펜</div>
+    <h1>오늘의 도전:<br>블록 하나로 도형 그리기!</h1>
+    <p class="lead">사각형, 삼각형, 그리고 나만의 다각형까지 그려봐요</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 3주차 시작할게요.
+오늘은 스크래치에서 펜으로 도형을 그려볼 거예요.
+그런데 블록을 잔뜩 붙이지 않고, 딱 하나의 마법 블록으로 그릴 거예요. 기대되죠?</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🔁 반복문이 왜 필요할까?</li>
+      <li>⚖️ repeat vs forever</li>
+      <li>🖊️ 펜 확장 기능 추가하기</li>
+      <li>🟦 정사각형, 정삼각형 그리기</li>
+      <li>🔢 360 ÷ N 규칙으로 다각형 그리기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 반복문이 왜 필요한지 알아보고, repeat와 forever의 차이를 배워요.
+그다음 펜 확장 기능을 추가해서 사각형, 삼각형을 그리고,
+마지막엔 360 나누기 N이라는 규칙으로 여러 가지 다각형을 그려볼 거예요.</div>
+  </section>
+
+  <!-- 3. 도입 훅: 지난주 복습 + 이걸 100번? -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>로봇을 끝까지 보내라! (9칸)</h2>
+    <p class="lead" style="font-size:1.3vw; margin-bottom:2vh;">먼저 "앞으로 한 칸" 버튼을 하나하나 눌러볼게요. 몇 번 눌러야 할까요?</p>
+    <div class="grid-stage" id="loopStage"></div>
+    <div class="stage-controls">
+      <button class="ctrlbtn primary" id="loopForward">⬆️ 앞으로 한 칸</button>
+      <button class="ctrlbtn" id="loopRepeat">🔁 repeat(9)로 한 번에!</button>
+      <button class="ctrlbtn reset" id="loopReset">🔄 처음으로</button>
+    </div>
+    <div class="note-src" hidden>지난주에 방향키 스크립트 만들었던 거 기억나요? 블록을 하나하나 이어 붙였죠.
+자, 이 로봇을 끝까지 보내려면 몇 번 눌러야 할까요? (학생 대답 기다리기)
+맞아요, 9번이에요. (버튼을 몇 번 직접 눌러 보이기) 어때요, 귀찮죠?
+그런데 이게 9칸이 아니라 100칸이라면? 블록을 100개 붙여야 해요!
+그래서 필요한 게 바로 이거예요. (처음으로를 누르고 'repeat 9로 한 번에' 버튼 누르기) 한 번에 끝났죠?</div>
+  </section>
+
+  <!-- 4. 반복문이란? -->
+  <section class="slide">
+    <div class="eyebrow">오늘의 핵심</div>
+    <h1 class="pop-title" style="font-size:6vw;">반복문 (Loop)</h1>
+    <div class="compare" style="margin-top:3vh;">
+      <div class="side">
+        <h4>😩 반복문 없이</h4>
+        <p>같은 블록을 10개, 100개<br>계속 복사해서 붙여요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>😎 반복문 사용</h4>
+        <p>블록 하나를 반복 블록에 넣고<br>숫자만 바꾸면 끝!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>이렇게 같은 동작을 여러 번 하게 만드는 걸 '반복문'이라고 해요.
+반복문이 없으면 같은 블록을 10개, 100개 복사해서 붙여야 하지만,
+반복문을 쓰면 블록 하나를 넣고 숫자만 바꾸면 돼요. 정말 편하죠?</div>
+  </section>
+
+  <!-- 5. repeat vs forever -->
+  <section class="slide">
+    <h2>repeat vs forever</h2>
+    <div class="compare">
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first">10 번 반복하기</div>
+          <div class="block motion">10 만큼 움직이기</div>
+        </div>
+        <h4>🔢 repeat (반복하기)</h4>
+        <p>정해진 횟수만큼만 반복하고 멈춰요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first">계속 반복하기</div>
+          <div class="block motion">10 만큼 움직이기</div>
+        </div>
+        <h4>♾️ forever (계속 반복하기)</h4>
+        <p>멈추라고 할 때까지, 프로그램이 꺼질 때까지 끝없이 반복해요.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.5vw;">정해진 횟수 = <b>repeat</b> · 끝없이 = <b>forever</b></p>
+    <div class="note-src" hidden>반복 블록은 제어 카테고리에 있고, 두 종류가 있어요.
+'repeat, 반복하기'는 10번, 4번처럼 정해진 횟수만큼만 반복하고 멈춰요.
+'forever, 계속 반복하기'는 멈추라고 할 때까지 끝없이 반복해요.
+정해진 횟수는 repeat, 끝없이는 forever! 같이 말해볼까요? (학생들과 따라 말하기)
+오늘 도형 그릴 때는 횟수가 정해져 있으니까 repeat를 쓸 거예요.</div>
+  </section>
+
+  <!-- 6. 펜 확장 기능 추가 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>펜 확장 기능 추가하기</h2>
+    <ol class="step-list">
+      <li>화면 왼쪽 아래 파란 <b>+ (확장 기능 추가)</b> 버튼 클릭</li>
+      <li>목록에서 <b>"펜"</b> 선택</li>
+      <li>블록 팔레트에 펜 블록이 생겼는지 확인</li>
+    </ol>
+    <div class="note-src" hidden>도형을 그리려면 '펜'이 필요해요. 스크래치 기본 화면에는 펜이 없어서 직접 추가해야 해요.
+화면 왼쪽 아래 파란색 더하기 버튼을 누르고, 목록에서 '펜'을 골라주세요. (화면 공유로 직접 시연)
+왼쪽 블록 팔레트에 펜 카테고리가 생기면 성공이에요. 채팅으로 '완료'라고 알려주세요!</div>
+  </section>
+
+  <!-- 7. 펜 블록 3가지 -->
+  <section class="slide">
+    <h2>꼭 알아야 할 펜 블록 3가지</h2>
+    <div class="grid cols-3" style="max-width:1100px;">
+      <div class="card"><span class="emoji">✏️</span><h4>펜 내리기</h4><p>그리기 시작! 이제부터 움직이면 선이 그려져요.</p></div>
+      <div class="card"><span class="emoji">🙌</span><h4>펜 올리기</h4><p>그리기 멈춤! 움직여도 선이 안 그려져요.</p></div>
+      <div class="card"><span class="emoji">🧽</span><h4>모두 지우기</h4><p>무대 위의 그림을 싹 지워요.</p></div>
+    </div>
+    <div class="note-src" hidden>펜 블록 중에서 오늘 꼭 알아야 할 건 세 개예요.
+'펜 내리기'는 그리기 시작, 그러니까 펜을 종이에 대는 거예요. 이제부터 움직이면 선이 그려져요.
+'펜 올리기'는 펜을 종이에서 떼는 거라 움직여도 선이 안 그려지고요,
+'모두 지우기'는 무대에 있는 그림을 싹 지워줘요.</div>
+  </section>
+
+  <!-- 8. 도형 그리기 원리 -->
+  <section class="slide">
+    <h2>정사각형은 어떻게 그릴까?</h2>
+    <div class="compare" style="align-items:center;">
+      <div class="side">
+        <h4>🟦 정사각형 = 이걸 4번!</h4>
+        <p style="font-size:1.6vw;">① 앞으로 이동<br>② 90도 회전</p>
+      </div>
+      <div class="vs">→</div>
+      <div class="side">
+        <div class="block-stack">
+          <div class="block control first">4 번 반복하기</div>
+          <div class="block motion">100 만큼 움직이기</div>
+          <div class="block motion">↻ 90 도 돌기</div>
+        </div>
+      </div>
+    </div>
+    <div class="note-src" hidden>정사각형을 그리려면 어떻게 해야 할까요?
+앞으로 조금 가고, 90도 돌고, 또 앞으로 가고, 90도 돌고... 이걸 4번 하면 정사각형이 돼요.
+그러니까 '앞으로 이동 + 90도 회전'을 4번 반복하면 되는 거죠! 이걸 반복 블록에 넣으면 오른쪽 모양이 돼요.
+(학생들에게 '왜 4번일까요?' 물어보고 대답 듣기)</div>
+  </section>
+
+  <!-- 9. 오늘 만들 스크립트 미리보기 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트</h2>
+    <div class="block-stack">
+      <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+      <div class="block sensing" style="background:#0FBD8C; color:#fff;">모두 지우기</div>
+      <div class="block sensing" style="background:#0FBD8C; color:#fff;">펜 내리기</div>
+      <div class="block control">4 번 반복하기</div>
+      <div class="block motion">100 만큼 움직이기</div>
+      <div class="block motion">↻ 90 도 돌기</div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">초록색은 펜 블록, 주황색은 제어 블록, 파란색은 동작 블록이에요.</p>
+    <div class="note-src" hidden>오늘 만들 스크립트는 이렇게 생겼어요.
+초록 깃발을 누르면 먼저 모두 지우기, 펜 내리기를 하고,
+4번 반복하기 안에 '움직이기'와 '90도 돌기'를 순서대로 넣을 거예요.
+(색깔 안내) 펜 블록은 초록색, 반복 블록은 주황색, 움직이기는 파란색이에요.</div>
+  </section>
+
+  <!-- 10. 함께 만들어요 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>확장 기능에서 "펜" 추가하기</li>
+      <li>초록 깃발 → 모두 지우기 → 펜 내리기</li>
+      <li>repeat(4) 연결, 안에 "움직이기 + 90도 돌기" 넣기</li>
+      <li>초록 깃발 눌러 정사각형 확인하기</li>
+      <li>repeat 3, 120도로 바꿔 삼각형 그리기</li>
+    </ol>
+    <div class="note-src" hidden>자, 이제 같이 만들어봐요! 선생님이 하는 걸 보고 따라해주세요.
+먼저 펜을 추가하고, 초록 깃발 아래에 모두 지우기와 펜 내리기를 이어요.
+그다음 제어에서 4번 반복하기를 가져와서, 안에 움직이기와 90도 돌기를 순서대로 넣어요.
+움직이기 숫자는 100 정도로 바꾸면 도형이 크게 보여요.
+깃발을 눌러서 정사각형이 그려졌는지 채팅으로 알려주세요! (학생 확인 후 5번으로)
+5번: 반복 횟수를 3, 각도를 120으로 바꿔서 삼각형도 그려봐요.</div>
+  </section>
+
+  <!-- 11. 규칙 찾기 질문 -->
+  <section class="slide">
+    <h2 style="font-size:3vw;">삼각형은 120도,<br>사각형은 90도...<br>규칙이 보이나요?</h2>
+    <div style="font-size:6vw; margin-top:2vh;">🤔</div>
+    <div class="note-src" hidden>삼각형은 3번에 120도, 사각형은 4번에 90도였죠?
+여기에 규칙이 숨어 있어요. 반복 횟수와 각도를 곱해보면 뭐가 나올까요?
+한번 계산해서 채팅으로 알려주세요. (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 12. 360 ÷ N -->
+  <section class="slide">
+    <div class="eyebrow">규칙 발견!</div>
+    <h1 class="pop-title" style="font-size:5.5vw;">360 ÷ N = 회전 각도</h1>
+    <p class="lead" style="margin-top:2vh;">정N각형은 <b>(360 ÷ N)도</b>씩 돌면서 <b>N번</b> 반복해요</p>
+    <div class="grid cols-4" style="max-width:1100px; margin-top:2vh;">
+      <div class="card"><span class="emoji">🔺</span><h4>정삼각형</h4><p>3번 · 360÷3 = <b>120도</b></p></div>
+      <div class="card"><span class="emoji">🟦</span><h4>정사각형</h4><p>4번 · 360÷4 = <b>90도</b></p></div>
+      <div class="card"><span class="emoji">⬟</span><h4>정오각형</h4><p>5번 · 360÷5 = <b>72도</b></p></div>
+      <div class="card"><span class="emoji">⬢</span><h4>정육각형</h4><p>6번 · 360÷6 = <b>60도</b></p></div>
+    </div>
+    <div class="note-src" hidden>맞아요! 반복 횟수 곱하기 각도는 항상 360이에요. 한 바퀴를 도는 거니까요.
+그래서 정N각형은 360 나누기 N도씩 돌면서 N번 반복하면 돼요.
+정오각형은 5번에 72도, 정육각형은 6번에 60도예요. (같이 계산해보기)
+실습지 4단계 표를 채워보세요. 그리고 오각형, 육각형도 직접 그려볼까요?</div>
+  </section>
+
+  <!-- 13. 자주 하는 실수 -->
+  <section class="slide">
+    <h2>안 될 때는 이렇게!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">🙈</span><h4>도형이 안 그려져요</h4><p>펜 내리기 블록을 빼먹지 않았는지 확인해요.</p></div>
+      <div class="card"><span class="emoji">🧩</span><h4>도형이 안 닫혀요</h4><p>회전 각도를 다시 계산해요. 360 ÷ 반복 횟수!</p></div>
+      <div class="card"><span class="emoji">🌀</span><h4>그림이 겹쳐 보여요</h4><p>실행 전에 모두 지우기를 넣어요.</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>repeat? forever?</h4><p>정해진 횟수 = repeat, 끝없이 = forever</p></div>
+    </div>
+    <div class="note-src" hidden>실습하다가 막힐 때를 위해 자주 하는 실수를 알려줄게요.
+도형이 안 그려지면 펜 내리기를 빼먹었는지 확인하세요.
+도형이 안 닫히면 각도 계산이 틀린 거니까 360 나누기 반복 횟수를 다시 계산해보세요.
+그림이 겹쳐 보이면 모두 지우기를 안 넣은 거예요. 실행 전에 항상 넣는 습관을 들여요!</div>
+  </section>
+
+  <!-- 14. 확인 퀴즈 -->
+  <section class="slide">
+    <div class="tag">확인 퀴즈</div>
+    <h2>퀴즈 타임!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">1️⃣</span><h4>repeat와 forever의 차이는?</h4><p>채팅으로 답해보세요!</p></div>
+      <div class="card"><span class="emoji">2️⃣</span><h4>정팔각형(8각형)은 몇 도씩 돌아야 할까요?</h4><p>힌트: 360 ÷ 8</p></div>
+    </div>
+    <div class="note-src" hidden>퀴즈 두 개 낼게요. 실습지 확인 퀴즈랑 똑같아요.
+1번, repeat와 forever는 뭐가 다를까요? (학생 대답 기다리기)
+정답은 repeat는 정해진 횟수만큼, forever는 끝없이 반복한다는 거예요.
+2번, 정팔각형을 그리려면 몇 도씩 돌아야 할까요? 360 나누기 8이에요. (학생 대답 기다리기)
+정답은 45도! 반복 횟수는 8번이고요.</div>
+  </section>
+
+  <!-- 15. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge challenge">도전</span><p>표를 참고해서 정오각형과 정육각형을 실제로 그려보기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>펜 색깔 정하기 블록을 추가해서 도형마다 다른 색으로 그려보기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요.
+첫 번째는 표를 보고 정오각형과 정육각형을 실제로 그려보는 거예요.
+두 번째는 '펜 색깔 정하기' 블록을 추가해서 도형마다 다른 색으로 그려보는 거예요. 펜 카테고리에 있어요.
+그림이 겹치면 모두 지우기를 확인하고, 다 그렸으면 채팅으로 알려주세요!
+(파일 저장은 지난주처럼 '6-2_이름_3주차'로 잊지 말고 하도록 한 번 더 안내)</div>
+  </section>
+
+  <!-- 16. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 반복문이 왜 필요한지 설명하기</div>
+      <div class="recap-check"><span class="check">✓</span> repeat와 forever의 차이 알기</div>
+      <div class="recap-check"><span class="check">✓</span> 펜 확장 기능 추가하고 펜 내리기 쓰기</div>
+      <div class="recap-check"><span class="check">✓</span> repeat 안에 여러 블록 넣어 정사각형 그리기</div>
+      <div class="recap-check"><span class="check">✓</span> 360 ÷ N 규칙으로 다른 도형 그리기</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼게요.
+반복문은 같은 블록을 여러 번 안 쓰게 해주는 편리한 블록이고, repeat는 정해진 횟수, forever는 끝없이 반복이었죠.
+펜을 추가하고 펜 내리기로 정사각형을 그렸고,
+360 나누기 N 규칙으로 다른 도형도 그릴 수 있게 됐어요.
+스스로 체크해보세요. 다 할 수 있겠어요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 17. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">"만약 ~라면"<br>상황에 따라 다르게 행동해요!</h1>
+    <p class="lead">조건문으로 똑똑한 캐릭터 만들기</p>
+    <div style="font-size:4vw; margin-top:2vh;">🤔</div>
+    <div class="note-src" hidden>오늘은 정해진 횟수만큼 반복하는 법을 배웠죠?
+다음 시간에는 '만약 ~라면'이라는 조건문을 배워서, 특정 상황에서만 다르게 행동하는 캐릭터를 만들어볼 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 3번 슬라이드: 반복문 필요성 데모 (한 칸씩 vs repeat 한 번에)
+  const loopStage = SlideDeck.createGridStage(document.getElementById('loopStage'), {
+    cols: 10, rows: 1, startX: 0, startY: 0, startDir: 1,
+    tokenEmoji: '🤖', flag: { x: 9, y: 0, emoji: '🏁' }
+  });
+  let loopTimer = null;
+  function stopLoop(){ if(loopTimer){ clearInterval(loopTimer); loopTimer = null; } }
+  document.getElementById('loopForward').addEventListener('click', () => { stopLoop(); loopStage.forward(); });
+  document.getElementById('loopReset').addEventListener('click', () => { stopLoop(); loopStage.reset(); });
+  document.getElementById('loopRepeat').addEventListener('click', () => {
+    stopLoop();
+    loopStage.reset();
+    let n = 0;
+    loopTimer = setInterval(() => {
+      loopStage.forward();
+      if(++n >= 9) stopLoop();
+    }, 350);
+  });
+</script>
+
+</body>
+</html>

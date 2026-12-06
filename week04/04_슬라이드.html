@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4주차 — 조건문: 벽에 닿으면 튕기기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">4주차 · 조건문</div>
+    <h1>오늘의 도전:<br>벽에 부딪혀도 안 멈추는<br>고양이 만들기!</h1>
+    <p class="lead">스스로 판단해서 방향을 바꾸는 똑똑한 캐릭터!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 4주차예요.
+오늘의 도전은 벽에 닿으면 스스로 방향을 바꾸는 캐릭터를 만드는 거예요.
+캐릭터가 알아서 '판단'하게 만드는 방법, 같이 배워봐요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🚧 벽에 닿아도 계속 나가는 문제 보기</li>
+      <li>☔ "만약 ~라면" 조건문이 뭘까?</li>
+      <li>⚖️ if vs if-else 차이 알기</li>
+      <li>👀 감지 블록으로 "닿았는가?" 확인하기</li>
+      <li>🏓 벽에 닿으면 튕기기 만들기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서예요.
+먼저 캐릭터가 벽에 닿아도 계속 나가버리는 문제를 볼 거예요.
+그다음 '만약 ~라면'이라는 조건문, if와 if-else의 차이, 감지 블록을 배우고,
+마지막으로 벽에 닿으면 튕기는 프로그램을 직접 만들어요.</div>
+  </section>
+
+  <!-- 3. 도입 훅: 벽 데모 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>고양이가 계속 걸어가요!</h2>
+    <p class="lead" style="font-size:1.3vw; margin-bottom:2vh;">"앞으로 한 칸"을 계속 눌러볼게요. 벽에 닿으면 어떻게 될까요?</p>
+    <div class="grid-stage" id="wallStage"></div>
+    <div class="stage-controls">
+      <button class="ctrlbtn primary" id="wallForward">⬆️ 앞으로 한 칸</button>
+      <button class="ctrlbtn" id="wallFlip">🔃 180도 돌기</button>
+      <button class="ctrlbtn reset" id="wallReset">🔄 처음으로</button>
+    </div>
+    <div class="note-src" hidden>여기 고양이가 오른쪽으로 걸어가고 있어요. 제가 '앞으로 한 칸'을 계속 눌러볼게요.
+(끝까지 여러 번 클릭) 어? 벽에 닿았는데도 계속 앞으로 가려고만 하죠? 고양이는 벽이 있는지 몰라요.
+그럼 벽에 닿았을 때 어떻게 하면 좋을까요? (학생 대답 기다리기)
+맞아요, 방향을 돌려야죠! 이 '180도 돌기' 버튼을 눌러볼게요. (누르고 다시 앞으로 진행)
+그런데 '벽에 닿았을 때만' 돌게 하려면, 컴퓨터가 상황을 보고 판단해야 해요. 그게 오늘 배울 조건문이에요.</div>
+  </section>
+
+  <!-- 4. 문제 정리 -->
+  <section class="slide">
+    <h2>컴퓨터는 상황을 몰라요</h2>
+    <p class="lead">그냥 <b>"10걸음 움직이기"</b>만 계속하면<br>벽에 닿아도 그냥 계속 나가려고만 해요.<br><br>그래서 <b>"만약 벽에 닿았다면 → 돌아라!"</b><br>라고 <b>조건</b>을 알려줘야 해요.</p>
+    <div class="note-src" hidden>컴퓨터는 시키는 것만 해요. 상황을 스스로 알아채지 못해요.
+그래서 '만약 벽에 닿았다면, 방향을 돌려라'처럼 조건을 알려줘야 해요.
+이렇게 조건에 따라 행동을 다르게 하는 걸 '조건문'이라고 불러요.</div>
+  </section>
+
+  <!-- 5. 조건문이란 -->
+  <section class="slide">
+    <div class="eyebrow">조건문이란?</div>
+    <h1 class="pop-title" style="font-size:5.5vw;">만약 ~라면</h1>
+    <div class="compare" style="margin-top:3vh;">
+      <div class="side">
+        <h4>☔ 비가 온다 (참 True)</h4>
+        <p>조건이 맞으면<br><b>우산을 써요!</b></p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>☀️ 비가 안 온다 (거짓 False)</h4>
+        <p>조건이 안 맞으면<br><b>아무것도 안 해요.</b></p>
+      </div>
+    </div>
+    <div class="note-src" hidden>조건문은 '만약 ~라면, …을 한다'라는 뜻이에요.
+예를 들어 '만약 비가 오면 우산을 쓴다'라고 할게요. 비가 오면 조건이 참이니까 우산을 써요.
+비가 안 오면 조건이 거짓이니까 우산을 쓰지 않아요. 안에 있는 행동은 조건이 참일 때만 실행돼요!
+여러분은 '만약 ~라면' 하고 떠오르는 일상 속 예가 있나요? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 6. if vs if-else -->
+  <section class="slide">
+    <h2>if vs if-else</h2>
+    <div class="compare">
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first">만약 &lt;조건&gt; (이)라면</div>
+          <div class="block motion">☔ 우산 쓰기</div>
+        </div>
+        <h4>if (만약 ~라면)</h4>
+        <p>참일 때만 실행해요.<br>거짓이면 <b>아무것도 안 해요</b>.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first">만약 &lt;조건&gt; (이)라면</div>
+          <div class="block motion">☔ 우산 쓰기</div>
+          <div class="block control">아니면</div>
+          <div class="block motion">😎 선글라스 쓰기</div>
+        </div>
+        <h4>if-else (만약 ~라면 / 아니면)</h4>
+        <p>참이면 위쪽, 거짓이면 아래쪽.<br><b>항상 둘 중 하나는 실행</b>돼요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>이제 아주 중요한 비교예요. if와 if-else!
+그냥 if는 조건이 참일 때만 실행하고, 거짓이면 아무것도 안 해요.
+if-else는 '만약 ~라면 / 아니면'이라서, 참이면 위쪽, 거짓이면 아래쪽을 실행해요. 항상 둘 중 하나는 실행되는 거죠.
+외우는 법! '둘 중 하나만 실행 = 아니면(else)이 있다', '안 맞으면 아무것도 안 함 = 아니면이 없다'예요.</div>
+  </section>
+
+  <!-- 7. 감지 블록 -->
+  <section class="slide">
+    <h2>조건 자리에는 참/거짓 블록!</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="emoji">🔷</span><h4>육각형 홈</h4><p>'만약' 블록의 조건 자리는 육각형이에요. 참/거짓을 알려주는 육각형 블록만 들어가요.</p></div>
+      <div class="card"><span class="emoji">👀</span><h4>감지 카테고리</h4><p>하늘색 '감지' 블록들이 "닿았는가?"를 확인해서 참/거짓을 알려줘요.</p></div>
+    </div>
+    <div class="block-stack" style="margin-top:3vh; align-self:center;">
+      <div class="block sensing first">벽에 닿았는가?</div>
+      <div class="block sensing">마우스 포인터에 닿았는가?</div>
+    </div>
+    <div class="note-src" hidden>'만약' 블록 안 조건 자리를 보면 육각형 모양의 홈이 있어요.
+여기에는 참인지 거짓인지를 알려주는 육각형 블록만 끼울 수 있어요. 네모난 블록은 안 들어가요!
+감지 카테고리의 '벽에 닿았는가?'나 '마우스 포인터에 닿았는가?'가 바로 그런 블록이에요.
+(참고: 스크래치 화면에서는 '마우스 포인터에 닿았는가?' 블록의 드롭다운을 눌러 '가장자리'를 고르면 벽 감지가 돼요. 학생들이 헷갈려하면 이렇게 안내해주세요.)</div>
+  </section>
+
+  <!-- 8. 오늘 만들 스크립트 미리보기 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트</h2>
+    <div class="block-stack" style="align-self:center;">
+      <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+      <div class="block motion">x: 0 y: 0 (으)로 이동하기</div>
+      <div class="block control">계속 반복하기</div>
+      <div class="block motion" style="margin-left:2vw;">10걸음 움직이기</div>
+      <div class="block control" style="margin-left:2vw;">만약 &lt;벽에 닿았는가?&gt; (이)라면</div>
+      <div class="block motion" style="margin-left:4vw;">180도 돌기</div>
+    </div>
+    <div class="note-src" hidden>오늘 만들 스크립트예요.
+초록 깃발을 누르면 가운데로 이동하고, 계속 반복하면서 10걸음 움직여요.
+그리고 반복 안에서 '만약 벽에 닿았다면 180도 돌기'를 넣어요.
+포인트는 '만약' 블록이 계속 반복하기 안에 들어간다는 거예요. 그래야 계속 확인하니까요!</div>
+  </section>
+
+  <!-- 9. 함께 만들기 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>초록 깃발 클릭했을 때 → x:0 y:0으로 이동하기</li>
+      <li>계속 반복하기 연결하기</li>
+      <li>그 안에 10걸음 움직이기 넣기</li>
+      <li>이동 블록 아래에 만약 ~라면 추가 + 벽에 닿았는가? 끼우기</li>
+      <li>만약 안에 180도 돌기 넣기</li>
+      <li>초록 깃발 눌러서 확인하기</li>
+    </ol>
+    <div class="note-src" hidden>자, 같이 만들어봐요! 선생님이 한 단계씩 화면을 보여줄 테니 따라오세요.
+1번, 초록 깃발을 클릭했을 때 아래에 x:0 y:0으로 이동하기를 붙여요. 2번, 제어에서 계속 반복하기를 연결해요.
+3번, 그 안에 동작의 10걸음 움직이기를 넣어요. (여기서 한 번 실행해보기 — 화면 밖으로 사라져요!)
+4번, 이동 블록 아래, 반복 안쪽에 만약 ~라면을 넣고 감지의 벽에 닿았는가?를 육각형 자리에 끼워요.
+5번, 만약 안에 180도 돌기를 넣어요. 6번, 초록 깃발을 눌러서 벽에 닿을 때마다 방향을 바꾸는지 확인해요.
+(막힌 학생은 채팅으로 질문받기. 힌트: 회전 방식을 '왼쪽/오른쪽'으로 바꾸면 고양이가 거꾸로 뒤집히지 않아요.)</div>
+  </section>
+
+  <!-- 10. 자주 하는 실수 -->
+  <section class="slide">
+    <h2>안 될 때 이렇게 해봐요</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">🔷</span><h4>조건 자리에 안 끼워져요</h4><p>육각형 블록(참/거짓)만 들어가요. 감지 카테고리에서 찾아보세요.</p></div>
+      <div class="card"><span class="emoji">♾️</span><h4>벽에 닿아도 반응이 없어요</h4><p>계속 반복하기로 감싸야 계속 확인해요.</p></div>
+      <div class="card"><span class="emoji">📳</span><h4>벽에서 부르르 떨어요</h4><p>돌고 나서 바로 또 벽에 닿아서 그래요. 정상일 때가 많아요!</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>if랑 if-else 헷갈려요</h4><p>둘 중 하나만 실행 = 아니면 있음. 안 맞으면 아무것도 안 함 = 아니면 없음.</p></div>
+    </div>
+    <div class="note-src" hidden>혹시 안 되는 친구들을 위해 자주 하는 실수를 모아봤어요.
+조건 자리에 안 끼워지면 육각형 블록인지 확인하세요. 벽에 닿아도 반응이 없으면 계속 반복하기 안에 넣었는지 보세요.
+벽에서 부르르 떨리는 건 돌자마자 또 벽에 닿아서 생기는 거라 정상일 때가 많아요.
+(막힌 학생은 채팅으로 물어보게 하고, 화면 공유를 요청해 함께 확인)</div>
+  </section>
+
+  <!-- 11. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge must">필수</span><p>벽에 닿으면 방향을 바꾸는 프로그램 완성하기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>조건을 '마우스 포인터에 닿았는가?'로 바꿔서, 마우스에 닿으면 "안녕!"이라고 말하게 만들기</p></div>
+      <div class="card"><span class="badge extra">확장</span><p>'만약 ~라면 / 아니면' 블록으로 벽에 닿았을 때와 아닐 때 서로 다른 소리 나게 만들기</p></div>
+      <div class="card"><span class="badge planb">플랜B</span><p>시간이 부족하면 필수 과제까지만 해도 OK!</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요.
+필수는 벽에 닿으면 방향을 바꾸는 프로그램을 끝까지 완성하는 거예요.
+도전 과제는 조건을 '마우스 포인터에 닿았는가?'로 바꿔서 마우스에 닿으면 "안녕!"이라고 말하게 하는 거예요. 제어에서 만약 블록, 형태에서 말하기 블록을 써요.
+확장 과제는 '만약 ~라면 / 아니면' 블록을 써서, 벽에 닿았을 때와 아닐 때 서로 다른 소리가 나게 하는 거예요. 소리 카테고리의 블록을 위쪽과 아래쪽에 각각 넣어요.
+시간이 부족하면 필수까지만 해도 괜찮아요! (완성하면 채팅으로 알려달라고 하기)</div>
+  </section>
+
+  <!-- 12. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> "만약 ~라면"의 의미를 설명할 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> 감지 블록(육각형)을 조건 자리에 끼울 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> if와 if-else의 차이를 알아요</div>
+      <div class="recap-check"><span class="check">✓</span> 계속 반복하기 + 만약으로 계속 조건을 확인할 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> 벽에 닿으면 방향을 바꾸는 프로그램을 완성했어요</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼게요.
+'만약 ~라면'은 조건이 참일 때만 실행하는 거였고, 조건 자리에는 육각형 감지 블록이 들어갔어요.
+if는 아니면이 없고, if-else는 항상 둘 중 하나를 실행한다는 차이가 있었죠.
+그리고 계속 반복하기와 만약을 함께 써서 벽에 닿으면 튕기는 프로그램을 만들었어요.
+마지막 질문! if와 if-else의 차이를 한 문장으로 말해볼 수 있나요? (학생 대답 기다리기)
+(저장 잊지 않았는지 한 번 더 확인해주세요.)</div>
+  </section>
+
+  <!-- 13. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">점수를 기억하는<br>게임을 만들어요!</h1>
+    <p class="lead">변수로 점수를 저장하고 화면에 보여주기</p>
+    <div style="font-size:4vw; margin-top:2vh;">🏆</div>
+    <div class="note-src" hidden>오늘은 조건에 따라 다르게 행동하는 법을 배웠어요.
+다음 시간에는 '변수'를 배워서, 점수를 기억하고 화면에 보여주는 프로그램을 만들어볼 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 3번 슬라이드: 벽 앞에서 계속 걷는 고양이 데모
+  const wallStage = SlideDeck.createGridStage(document.getElementById('wallStage'), {
+    cols: 7, rows: 1, startX: 0, startY: 0, startDir: 1,
+    tokenEmoji: '🐱'
+  });
+  document.getElementById('wallForward').addEventListener('click', () => wallStage.forward());
+  document.getElementById('wallFlip').addEventListener('click', () => wallStage.turn(2, '🔃 180도 돌기'));
+  document.getElementById('wallReset').addEventListener('click', () => wallStage.reset());
+</script>
+
+</body>
+</html>

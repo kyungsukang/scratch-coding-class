@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12주차 — 감지 블록 심화: 미로 탈출 게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">12주차 · 감지 블록 심화</div>
+    <h1>오늘의 도전:<br>미로를 탈출하는 고양이 만들기</h1>
+    <p class="lead">벽에 닿으면 처음부터! 초록색 출구까지 갈 수 있을까요?</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 진짜 게임다운 게임을 만드는 날이에요.
+바로 미로 탈출 게임이에요!
+고양이가 검은 벽에 닿으면 처음으로 돌아가고, 초록색 출구에 닿으면 탈출 성공이에요.
+오늘 수업이 끝나면 여러분이 직접 그린 미로를 친구들한테 자랑할 수 있을 거예요.</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>👀 감지 블록 = 캐릭터의 눈과 귀</li>
+      <li>🎨 색깔에 닿았는지 알아채기</li>
+      <li>💧 스포이드로 색 정확하게 고르기</li>
+      <li>🔁 무한 반복으로 계속 확인하기</li>
+      <li>🧩 내 손으로 미로 탈출 게임 완성하기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 먼저 알려줄게요.
+먼저 감지 블록이 뭔지 알아보고, 캐릭터가 색깔에 닿았는지 알아채는 방법을 배울 거예요.
+그 다음 스포이드라는 도구로 색을 정확하게 고르는 법,
+그리고 무한 반복으로 계속 확인하는 법까지 배운 다음, 미로 탈출 게임을 완성할 거예요.</div>
+  </section>
+
+  <!-- 3. 도입: 완성작 시연 -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>선생님 미로를 탈출해볼까요?</h2>
+    <p class="lead">선생님이 완성된 미로 게임을 화면 공유로 보여줄게요.<br>"위로! 오른쪽으로!" 채팅으로 길을 알려주세요!</p>
+    <div style="font-size:6vw; margin-top:2vh;">🐱 ⬛⬛ 🟩</div>
+    <div class="note-src" hidden>(스크래치로 전환해서 미리 만들어 둔 미로 게임을 화면 공유하기)
+자, 선생님이 미로 게임을 하나 만들어 왔어요. 고양이를 저 초록색 출구까지 보내야 해요.
+여러분이 채팅으로 "위로!", "오른쪽으로!" 하고 길을 알려주면 선생님이 방향키로 움직여볼게요.
+(한 번은 일부러 벽에 부딪혀서 처음으로 돌아가는 모습 보여주기)
+어? 벽에 닿았더니 처음으로 돌아갔죠? 끝까지 가면 "탈출 성공!"이라고 말해요.</div>
+  </section>
+
+  <!-- 4. 질문 -->
+  <section class="slide">
+    <h2 style="font-size:3.4vw;">고양이는 벽이 어디 있는지<br>어떻게 알았을까요?</h2>
+    <div style="font-size:6vw; margin-top:2vh;">🤔</div>
+    <div class="note-src" hidden>그런데 이상하지 않아요?
+고양이는 눈이 없는데, 벽에 닿았다는 걸 어떻게 알았을까요?
+채팅이나 목소리로 여러분 생각을 말해주세요. (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 5. 정답: 감지 -->
+  <section class="slide">
+    <div class="eyebrow">정답</div>
+    <h1 class="pop-title" style="font-size:6.5vw;">감지 (Sensing)</h1>
+    <p class="lead" style="margin-top:2vh;">감지 블록은 캐릭터가 주변 상황을 알아채는<br><b>눈과 귀</b> 역할을 해요!</p>
+    <div class="block-stack" style="margin-top:2vh;">
+      <div class="block sensing first">🎨 (색)에 닿았는가?</div>
+    </div>
+    <div class="note-src" hidden>정답은 바로 '감지' 블록이에요!
+감지 블록은 캐릭터가 "지금 무엇에 닿았는지", "마우스가 어디 있는지" 같은 주변 상황을 알아채게 해주는 블록이에요.
+쉽게 말하면 캐릭터의 눈과 귀 같은 거예요.
+블록 팔레트에서 하늘색으로 된 '감지' 카테고리를 한번 눌러보세요.</div>
+  </section>
+
+  <!-- 6. 감지 블록 친구들 -->
+  <section class="slide">
+    <h2>감지 블록 친구들</h2>
+    <div class="grid cols-3" style="max-width:1150px;">
+      <div class="card">
+        <span class="emoji">🧱</span>
+        <h4>벽에 닿았는가?</h4>
+        <p>4주차에 벽에서 튕길 때 쓴 블록! 사실 이것도 감지 블록이었어요.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🖱️</span>
+        <h4>마우스 포인터에 닿았는가?</h4>
+        <p>마우스가 캐릭터에 닿았는지 알아채요.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🎨</span>
+        <h4>(색)에 닿았는가?</h4>
+        <p>오늘의 주인공! 특정 색깔에 닿았는지 알아채요.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:3vh; font-size:1.4vw;">모두 <b>참 / 거짓</b>으로 대답하는 육각형 블록이에요.</p>
+    <div class="note-src" hidden>감지 카테고리에는 여러 친구들이 있어요.
+4주차에 벽에 닿으면 튕기게 만들 때 '벽에 닿았는가?' 블록 기억나요? 그것도 사실 감지 블록이었어요!
+'마우스 포인터에 닿았는가?'는 마우스가 캐릭터에 닿았는지 알아채고요.
+오늘의 주인공은 바로 '(색)에 닿았는가?' 블록이에요.
+이 블록들은 모두 '참' 아니면 '거짓'으로 대답하는 육각형 모양이에요.</div>
+  </section>
+
+  <!-- 7. 색깔 감지 -->
+  <section class="slide">
+    <h2>색깔에 닿았는가?</h2>
+    <p class="lead" style="font-size:1.4vw; margin-bottom:2.5vh;">육각형 블록을 <b>만약 ~라면</b>의 빈칸에 쏙 끼워서 써요.</p>
+    <div class="compare">
+      <div class="side">
+        <h4>⬛ 검은색(벽)에 닿으면</h4>
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first">만약 <span class="block sensing first" style="display:inline-block; min-width:0; font-size:1.1vw; padding:.3vh .8vw; margin:0 .3vw;">⬛ 색에 닿았는가?</span> 라면</div>
+          <div class="block motion" style="margin-left:2vw;">x: -200 y: -150 (으)로 이동하기</div>
+        </div>
+        <p>처음 자리로 돌아가요!</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>🟩 초록색(도착점)에 닿으면</h4>
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block control first">만약 <span class="block sensing first" style="display:inline-block; min-width:0; font-size:1.1vw; padding:.3vh .8vw; margin:0 .3vw;">🟩 색에 닿았는가?</span> 라면</div>
+          <div class="block looks" style="margin-left:2vw;">탈출 성공!을(를) 2초 동안 말하기</div>
+        </div>
+        <p>탈출 성공이에요!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>'(색)에 닿았는가?' 블록은 캐릭터가 그 색깔에 닿으면 '참', 아니면 '거짓'이 돼요.
+그래서 4주차에 배운 '만약 ~라면' 블록의 빈칸에 쏙 끼워서 써요.
+미로 게임에서는 두 가지로 쓸 거예요.
+검은색 벽에 닿으면 처음 자리로 돌아가고, 초록색 도착점에 닿으면 "탈출 성공!"이라고 말하게 할 거예요.</div>
+  </section>
+
+  <!-- 8. 스포이드 사용법 (새 UI 도구) -->
+  <section class="slide">
+    <div class="tag">새로운 도구</div>
+    <h2>스포이드로 색 고르기</h2>
+    <div class="grid cols-3" style="max-width:1150px;">
+      <div class="card">
+        <span class="emoji">1️⃣</span>
+        <h4>색깔 칸 클릭</h4>
+        <p>블록 안의 동그란 색깔 칸을 눌러요.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">💧</span>
+        <h4>스포이드 아이콘</h4>
+        <p>나타난 창의 맨 아래 스포이드 아이콘을 눌러요.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🖱️</span>
+        <h4>무대에서 콕!</h4>
+        <p>무대 위의 벽(또는 도착점)을 클릭하면 똑같은 색이 들어가요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>색깔은 어떻게 고를까요? 바로 '스포이드'라는 도구를 쓸 거예요.
+먼저 블록 안의 동그란 색깔 칸을 클릭하세요.
+그러면 창이 하나 뜨는데, 맨 아래에 스포이드 모양 아이콘이 있어요. 그걸 누르세요.
+그 다음 무대 위에서 벽을 콕 클릭하면, 벽이랑 완전히 똑같은 색이 블록에 들어가요.
+(화면 공유로 직접 한 번 시연하기)</div>
+  </section>
+
+  <!-- 9. 눈대중 vs 스포이드 -->
+  <section class="slide">
+    <h2>왜 꼭 스포이드를 써야 할까요?</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>👀 눈으로 비슷하게 고르기</h4>
+        <p>사람 눈엔 똑같아 보여도<br>컴퓨터는 <b>"다른 색이네?"</b> 하고<br>감지하지 못해요. ❌</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>💧 스포이드로 찍기</h4>
+        <p>무대의 색을 그대로 가져와서<br><b>완전히 똑같은 색</b>이 들어가요.<br>정확하게 감지해요! ⭕</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>그냥 색깔표에서 눈으로 비슷한 검은색을 고르면 안 될까요?
+안 돼요! 사람 눈에는 똑같아 보여도, 아주 조금만 달라도 컴퓨터는 "이건 다른 색이네?" 하고 감지하지 못해요.
+그래서 벽에 닿았는데도 아무 일도 안 일어나요.
+그러니까 색깔은 꼭! 스포이드로 무대를 직접 찍어서 고르세요. 약속!</div>
+  </section>
+
+  <!-- 10. 무한 반복으로 계속 확인 -->
+  <section class="slide">
+    <h2>한 번만 볼까, 계속 볼까?</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>😴 한 번만 확인</h4>
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+          <div class="block control">만약 ⬛ 색에 닿았는가? 라면</div>
+        </div>
+        <p>깃발을 누른 <b>그 순간</b>에만 확인하고 끝!<br>그 뒤로는 벽에 닿아도 몰라요.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>👀 계속 확인</h4>
+        <div class="block-stack" style="margin-bottom:1.5vh;">
+          <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+          <div class="block control">무한 반복하기</div>
+          <div class="block control" style="margin-left:2vw;">만약 ⬛ 색에 닿았는가? 라면</div>
+        </div>
+        <p>쉬지 않고 <b>계속</b> 확인해요.<br>언제 닿아도 바로 알아채요!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>감지 블록에는 비밀이 하나 있어요. 감지 블록은 '확인하는 그 순간'에만 검사해요.
+왼쪽처럼 만약 블록만 있으면, 깃발을 누른 순간에 딱 한 번만 확인하고 끝나버려요.
+그래서 오른쪽처럼 '무한 반복하기' 안에 넣어서 계속 확인하게 해야 해요.
+4주차에 벽에 닿으면 튕기기 만들 때도 똑같이 무한 반복 안에 넣었던 거 기억나요?</div>
+  </section>
+
+  <!-- 11. 감지 체험 미니 미로 -->
+  <section class="slide">
+    <div class="tag">다 같이 활동</div>
+    <h2>한 걸음마다 확인해요!</h2>
+    <p class="lead" style="font-size:1.3vw; margin-bottom:1.5vh;">채팅으로 방향을 알려주세요! 고양이는 움직일 때마다 "⬛ 벽에 닿았나? 🟩 출구에 닿았나?"를 확인해요.</p>
+    <div class="grid-stage" id="mazeStage"></div>
+    <div class="stage-controls">
+      <button class="ctrlbtn" id="mazeLeft">⬅️ 왼쪽</button>
+      <button class="ctrlbtn primary" id="mazeUp">⬆️ 위쪽</button>
+      <button class="ctrlbtn primary" id="mazeDown">⬇️ 아래쪽</button>
+      <button class="ctrlbtn" id="mazeRight">➡️ 오른쪽</button>
+      <button class="ctrlbtn reset" id="mazeReset">🔄 처음으로</button>
+    </div>
+    <p class="lead" id="mazeStatus" style="font-size:1.5vw; margin:0; font-family:var(--font-comic); color:var(--ink);">출발! 초록 출구를 찾아보세요.</p>
+    <div class="note-src" hidden>이번엔 여러분이 고양이를 조종해볼 차례예요.
+채팅으로 "위쪽!", "오른쪽!" 하고 방향을 알려주면 선생님이 버튼을 눌러볼게요.
+잘 보세요. 고양이는 한 칸 움직일 때마다 "검은 벽에 닿았나? 초록 출구에 닿았나?"를 계속 확인해요. 이게 바로 무한 반복 안의 감지 블록이 하는 일이에요.
+(한 번은 일부러 벽 쪽으로 가서 처음으로 돌아가는 모습 보여주기)
+벽에 닿았더니 처음으로 돌아갔죠? 이제 출구까지 가볼까요?</div>
+  </section>
+
+  <!-- 12. 함께 실습 1: 미로 그리기 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요 ① 미로 그리기</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>무대 선택 → <b>배경</b> 탭 열기</li>
+      <li><b>사각형</b> 도구로 검은색 벽 여러 개 그리기</li>
+      <li>출발점(왼쪽 아래)은 비워두기</li>
+      <li>도착점(오른쪽 위)에 <b>초록색 사각형</b> 그리기 (테두리 없이!)</li>
+      <li>길은 손가락 두 개 너비로 넉넉하게</li>
+    </ol>
+    <div class="note-src" hidden>먼저 미로부터 그려볼게요. 선생님 화면 보면서 같이 따라 해요.
+오른쪽 아래에 있는 무대를 클릭하고, 위쪽의 '배경' 탭을 누르세요.
+사각형 도구로 검은색 벽을 여러 개 그려서 길을 만들어요. 출발점인 왼쪽 아래는 비워두세요.
+오른쪽 위에는 초록색 사각형으로 도착점을 그려요. 이때 테두리 없이 채우기만 한 사각형으로 그려야 감지가 잘 돼요.
+길은 고양이가 지나갈 수 있게 손가락 두 개 정도 너비로 넉넉하게 만들어주세요.</div>
+  </section>
+
+  <!-- 13. 스크립트 미리보기 ①: 방향키 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트 ① 방향키</h2>
+    <p class="lead" style="font-size:1.4vw; margin-bottom:2.5vh;">1주차에 만든 것과 똑같아요! 미로에서는 천천히 3씩 움직여요.</p>
+    <div class="grid cols-4" style="max-width:1250px;">
+      <div class="block-stack"><div class="block event first">⬆️ 위쪽 화살표 키를 눌렀을 때</div><div class="block motion">y좌표를 3만큼 바꾸기</div></div>
+      <div class="block-stack"><div class="block event first">⬇️ 아래쪽 화살표 키를 눌렀을 때</div><div class="block motion">y좌표를 -3만큼 바꾸기</div></div>
+      <div class="block-stack"><div class="block event first">➡️ 오른쪽 화살표 키를 눌렀을 때</div><div class="block motion">x좌표를 3만큼 바꾸기</div></div>
+      <div class="block-stack"><div class="block event first">⬅️ 왼쪽 화살표 키를 눌렀을 때</div><div class="block motion">x좌표를 -3만큼 바꾸기</div></div>
+    </div>
+    <div class="note-src" hidden>고양이를 움직이는 방향키 스크립트는 1주차에 만든 것과 똑같아요.
+다만 미로에서는 너무 빨리 움직이면 벽을 휙 지나가버릴 수 있으니까, 10 대신 3씩 천천히 움직일 거예요.
+위쪽은 y좌표를 3, 아래쪽은 -3, 오른쪽은 x좌표를 3, 왼쪽은 -3만큼 바꾸면 돼요.</div>
+  </section>
+
+  <!-- 14. 스크립트 미리보기 ②: 감지 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트 ② 감지</h2>
+    <div class="block-stack">
+      <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+      <div class="block looks">크기를 30%로 정하기</div>
+      <div class="block motion">x: -200 y: -150 (으)로 이동하기</div>
+      <div class="block control">무한 반복하기</div>
+      <div class="block control" style="margin-left:2vw;">만약 <span class="block sensing first" style="display:inline-block; min-width:0; font-size:1.1vw; padding:.3vh .8vw; margin:0 .3vw;">⬛ 색에 닿았는가?</span> 라면</div>
+      <div class="block motion" style="margin-left:4vw;">x: -200 y: -150 (으)로 이동하기</div>
+      <div class="block control" style="margin-left:2vw;">만약 <span class="block sensing first" style="display:inline-block; min-width:0; font-size:1.1vw; padding:.3vh .8vw; margin:0 .3vw;">🟩 색에 닿았는가?</span> 라면</div>
+      <div class="block looks" style="margin-left:4vw;">탈출 성공!을(를) 2초 동안 말하기</div>
+      <div class="block control" style="margin-left:4vw;">멈추기 (모두)</div>
+    </div>
+    <div class="note-src" hidden>이게 오늘의 핵심 스크립트예요.
+초록 깃발을 누르면 고양이 크기를 30%로 작게 줄이고, 출발점인 x -200, y -150으로 이동해요.
+그 다음 무한 반복 안에서 두 가지를 계속 확인해요.
+검은색에 닿으면 출발점으로 돌아가고, 초록색에 닿으면 "탈출 성공!"이라고 2초 동안 말한 다음 모두 멈춰요.
+블록 색깔을 잘 보세요. 크기와 말하기는 보라색 형태, 이동은 파란색 동작, 반복과 만약은 주황색 제어, 색에 닿았는가는 하늘색 감지 카테고리에 있어요.</div>
+  </section>
+
+  <!-- 15. 함께 실습 2: 코드 만들기 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요 ② 코드 만들기</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>고양이 선택 → 깃발 → 크기 30% → x:-200 y:-150 이동</li>
+      <li>방향키 4개 스크립트 만들기 (3씩)</li>
+      <li>깃발 스크립트 아래에 무한 반복하기 붙이기</li>
+      <li>만약 ⬛에 닿았는가? → 출발점으로 이동 (💧스포이드!)</li>
+      <li>만약 🟩에 닿았는가? → 탈출 성공! 말하기 → 멈추기(모두)</li>
+      <li>벽에 부딪혀보고, 도착점까지 가서 확인하기</li>
+    </ol>
+    <div class="note-src" hidden>이제 코드를 같이 만들어볼게요.
+고양이를 선택하고, 초록 깃발을 클릭했을 때 아래에 크기를 30%로 정하기, x -200 y -150으로 이동하기를 붙여요.
+그 다음 방향키 4개 스크립트를 만들고, 깃발 스크립트 아래에 무한 반복하기를 붙여요.
+무한 반복 안에 검은색 감지와 초록색 감지를 넣는데, 색깔은 꼭 스포이드로 무대를 찍어서 골라야 해요!
+다 됐으면 일부러 벽에 부딪혀보고, 도착점까지도 가보세요.
+잘 되면 파일 메뉴에서 저장하기 꼭 해주세요!</div>
+  </section>
+
+  <!-- 16. 이럴 땐 이렇게! -->
+  <section class="slide">
+    <h2>이럴 땐 이렇게!</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="emoji">😶</span><h4>벽에 닿아도 아무 일이 없어요</h4><p>색이 미세하게 달라요 → 스포이드로 벽을 직접 찍어서 다시 고르기</p></div>
+      <div class="card"><span class="emoji">🔁</span><h4>시작하자마자 계속 처음으로 가요</h4><p>고양이가 커서 이미 벽에 닿아 있어요 → 크기를 더 줄이거나 출발 위치를 빈 곳으로</p></div>
+      <div class="card"><span class="emoji">1️⃣</span><h4>한 번만 감지되고 끝나요</h4><p>만약 블록이 무한 반복 밖에 있어요 → 무한 반복 안으로 옮기기</p></div>
+      <div class="card"><span class="emoji">🟩</span><h4>도착했는데 반응이 없어요</h4><p>도착점에 다른 색 테두리가 있어요 → 테두리 없이 채운 사각형으로 다시 그리기</p></div>
+    </div>
+    <div class="note-src" hidden>잘 안 되는 친구들, 여기 보세요. 가장 많이 생기는 문제 네 가지예요.
+벽에 닿아도 아무 일이 없다면, 색이 조금 다른 거예요. 스포이드로 벽을 다시 찍어보세요.
+시작하자마자 계속 처음으로 돌아간다면, 고양이가 커서 출발점에서 이미 벽에 닿아 있는 거예요. 크기를 더 줄이거나 출발 위치를 옮겨보세요.
+한 번만 감지되고 끝난다면? 계속 확인하려면 어디에 넣어야 했죠? (학생 대답 기다리기) 맞아요, 무한 반복 안이에요!
+도착했는데 반응이 없다면 도착점에 테두리가 있는지 확인해보세요.</div>
+  </section>
+
+  <!-- 17. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1100px;">
+      <div class="card"><span class="badge must">필수</span><p>미로를 끝까지 탈출할 수 있도록 게임을 완성하고 저장하기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>"시도 횟수" 변수를 만들어, 벽에 닿을 때마다 1씩 늘어나게 하기</p></div>
+      <div class="card"><span class="badge extra">추가</span><p>벽에 닿을 때 "아야!" 소리가 나게 하기, 또는 빨간색 함정을 추가해 닿으면 "함정!"이라고 말하게 하기</p></div>
+      <div class="card"><span class="badge planb">막혔을 때</span><p>벽을 두세 개만 있는 아주 간단한 미로로 다시 그려서 감지가 되는지부터 확인하기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요.
+필수는 미로를 끝까지 탈출할 수 있게 게임을 완성하고 저장하는 거예요.
+
+[도전 과제 하는 법 — 5주차 변수 복습]
+- 변수 카테고리에서 '변수 만들기'를 눌러 "시도 횟수" 변수를 만들어요.
+- 초록 깃발 스크립트 맨 위쪽(무한 반복 전)에 "시도 횟수을(를) 0으로 정하기"를 넣어요.
+- 검은색에 닿았을 때의 만약 블록 안에 "시도 횟수을(를) 1만큼 바꾸기"를 넣으면 완성!
+
+[추가 과제 하는 법]
+- 소리: 소리 탭에서 마음에 드는 소리를 고르거나 녹음해서 추가하고, 검은색 만약 블록 안에 "(소리) 재생하기"를 넣어요.
+- 빨간 함정: 배경에 빨간색 사각형을 그리고, 무한 반복 안에 "만약 (빨간색)에 닿았는가? 라면 → 함정!을(를) 2초 동안 말하기"를 하나 더 넣어요. 색은 역시 스포이드로!
+
+혹시 잘 안 되는 친구는 벽을 두세 개만 있는 아주 간단한 미로로 다시 그려서, 감지가 되는지부터 확인해봐요.</div>
+  </section>
+
+  <!-- 18. 확인 퀴즈 -->
+  <section class="slide">
+    <div class="tag">확인 퀴즈</div>
+    <h2>채팅으로 답해보세요!</h2>
+    <div class="grid cols-3" style="max-width:1150px;">
+      <div class="card"><span class="emoji">❓</span><h4>Q1</h4><p>(색)에 닿았는가? 블록은 어떤 카테고리에 있나요?</p></div>
+      <div class="card"><span class="emoji">❓</span><h4>Q2</h4><p>감지 블록을 무한 반복하기 안에 넣어야 하는 이유는 무엇인가요?</p></div>
+      <div class="card"><span class="emoji">❓</span><h4>Q3</h4><p>색깔을 스포이드로 골라야 하는 이유는 무엇인가요?</p></div>
+    </div>
+    <div class="note-src" hidden>실습지에 있는 확인 퀴즈를 같이 풀어볼게요. 채팅으로 답해주세요.
+첫 번째, '(색)에 닿았는가?' 블록은 어떤 카테고리에 있을까요? (학생 대답 기다리기) 정답은 하늘색 '감지'예요.
+두 번째, 감지 블록을 왜 무한 반복 안에 넣어야 할까요? (학생 대답 기다리기) 감지 블록은 확인하는 그 순간에만 검사하니까, 계속 확인하려면 무한 반복 안에 넣어야 해요.
+세 번째, 색깔은 왜 스포이드로 골라야 할까요? (학생 대답 기다리기) 눈으로 고르면 조금 다른 색이 돼서 컴퓨터가 감지하지 못하기 때문이에요.</div>
+  </section>
+
+  <!-- 19. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 감지 블록 = 캐릭터가 주변을 알아채는 눈과 귀</div>
+      <div class="recap-check"><span class="check">✓</span> (색)에 닿았는가?를 만약 ~라면에 넣어 쓰기</div>
+      <div class="recap-check"><span class="check">✓</span> 스포이드로 무대의 색을 정확히 고르기</div>
+      <div class="recap-check"><span class="check">✓</span> 감지 블록은 무한 반복 안에서 계속 확인</div>
+      <div class="recap-check"><span class="check">✓</span> 배경 그리기 도구로 미로 만들기</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼까요?
+감지 블록은 캐릭터가 주변 상황을 알아채는 눈과 귀였어요.
+'(색)에 닿았는가?' 블록을 만약 ~라면 블록에 넣어서 썼고, 색은 꼭 스포이드로 골랐죠.
+감지 블록은 무한 반복 안에 넣어야 계속 확인할 수 있었고,
+배경 그리기 도구로 나만의 미로도 만들었어요. 저장 안 한 친구는 지금 꼭 저장하세요!</div>
+  </section>
+
+  <!-- 20. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">하늘에서 사과가<br>우수수 떨어져요!</h1>
+    <p class="lead">캐릭터를 여러 개로 늘리는 마법, '복제'로 사과 받기 게임 만들기</p>
+    <div style="font-size:4vw; margin-top:2vh;">🍎</div>
+    <div class="note-src" hidden>오늘은 캐릭터가 색깔을 알아채게 만들었어요.
+다음 시간에는 캐릭터를 '복사'해서 수십 개로 늘리는 마법 같은 블록, '복제'를 배울 거예요.
+그걸로 하늘에서 사과가 떨어지는 게임을 만들 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 11번 슬라이드: 한 걸음마다 감지하는 미니 미로 (createGridStage + 벽 칸은 .stage-flag 재사용)
+  (function(){
+    const START = { gx: 0, gy: 3, dir: 0 };
+    const GOAL = { x: 6, y: 0 };
+    const COLS = 7, ROWS = 4;
+    const WALLS = [[3,0],[1,1],[3,1],[5,1],[1,2],[5,2],[1,3],[2,3],[3,3]];
+    const container = document.getElementById('mazeStage');
+    const statusEl = document.getElementById('mazeStatus');
+
+    const stage = SlideDeck.createGridStage(container, {
+      cols: COLS, rows: ROWS, startX: START.gx, startY: START.gy, startDir: START.dir,
+      tokenEmoji: '🐱', flag: { x: GOAL.x, y: GOAL.y, emoji: '🟩' }
+    });
+
+    // 벽 칸 그리기 (토큰보다 아래 층에 오도록 토큰 앞에 삽입)
+    const tokenEl = container.querySelector('.stage-token');
+    WALLS.forEach(([x, y]) => {
+      const w = document.createElement('div');
+      w.className = 'stage-flag';
+      w.style.setProperty('--gx', x);
+      w.style.setProperty('--gy', y);
+      w.textContent = '⬛';
+      container.insertBefore(w, tokenEl);
+    });
+
+    let me = Object.assign({}, START);
+    let busy = false;
+    const isWall = (x, y) => WALLS.some(([wx, wy]) => wx === x && wy === y);
+
+    function restart(msg){
+      stage.reset();
+      me = Object.assign({}, START);
+      statusEl.textContent = msg;
+    }
+
+    function move(targetDir){
+      if(busy) return;
+      const delta = (targetDir - me.dir + 4) % 4;
+      if(delta) stage.turn(delta === 3 ? -1 : delta);
+      me.dir = targetDir;
+      stage.forward();
+      if(targetDir === 0) me.gy--; else if(targetDir === 1) me.gx++;
+      else if(targetDir === 2) me.gy++; else me.gx--;
+      me.gx = Math.max(0, Math.min(COLS - 1, me.gx));
+      me.gy = Math.max(0, Math.min(ROWS - 1, me.gy));
+
+      if(isWall(me.gx, me.gy)){
+        statusEl.textContent = '⬛ 검은 벽에 닿았는가? → 참! 처음으로 돌아가요.';
+        busy = true;
+        setTimeout(() => { restart('다시 출발! 이번엔 벽을 피해보세요.'); busy = false; }, 700);
+      } else if(me.gx === GOAL.x && me.gy === GOAL.y){
+        statusEl.textContent = '🟩 초록색에 닿았는가? → 참! 탈출 성공! 🎉';
+      } else {
+        statusEl.textContent = '⬛ 벽? 거짓 · 🟩 출구? 거짓 → 계속 이동 가능!';
+      }
+    }
+
+    document.getElementById('mazeUp').addEventListener('click', () => move(0));
+    document.getElementById('mazeRight').addEventListener('click', () => move(1));
+    document.getElementById('mazeDown').addEventListener('click', () => move(2));
+    document.getElementById('mazeLeft').addEventListener('click', () => move(3));
+    document.getElementById('mazeReset').addEventListener('click', () => { busy = false; restart('출발! 초록 출구를 찾아보세요.'); });
+  })();
+</script>
+
+</body>
+</html>

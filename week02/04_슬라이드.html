@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2주차 — 순차 실행, 모양/소리 바꾸기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">2주차</div>
+    <h1>오늘의 도전:<br>고양이를 진짜로 걷게 만들기!</h1>
+    <p class="lead">모양을 순서대로 바꾸면서 움직이면, 진짜 걷는 것처럼 보여요!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 지난주에는 고양이를 방향키로 움직여봤죠?
+그런데 자세히 보면 고양이가 걷는 게 아니라 미끄러지듯 움직였어요.
+오늘은 고양이가 진짜로 걷는 것처럼 보이게 만들어볼 거예요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🔁 1주차 복습: 방향키로 움직이기</li>
+      <li>🧠 순차 실행이 뭔지 알아보기</li>
+      <li>👗 모양(Costume) 탭 구경하기</li>
+      <li>🔊 소리(Sound) 탭 구경하기</li>
+      <li>🚶 걷는 애니메이션 만들기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 간단히 알려줄게요.
+먼저 지난 시간에 배운 방향키 움직이기를 잠깐 복습하고, '순차 실행'이라는 개념을 알아볼 거예요.
+그다음 모양 탭이랑 소리 탭을 구경하고, 마지막엔 진짜 걷는 애니메이션을 직접 만들어볼 거예요.</div>
+  </section>
+
+  <!-- 3. 복습 + 목표 미리보기 (Zoom 데모) -->
+  <section class="slide">
+    <div class="tag">화면 공유 데모</div>
+    <h2>지난 주 복습: 고양이를 움직여보자!</h2>
+    <p class="lead" style="font-size:1.3vw; margin-bottom:2vh;">학생들이 채팅이나 목소리로 명령을 외치면, 선생님이 아래 버튼을 눌러 고양이를 조종해보세요!</p>
+    <div class="grid-stage" id="catStage"></div>
+    <div class="stage-controls">
+      <button class="ctrlbtn" id="catTurnLeft">↩️ 왼쪽으로 돌기</button>
+      <button class="ctrlbtn primary" id="catForward">⬆️ 앞으로 한 칸</button>
+      <button class="ctrlbtn" id="catTurnRight">↪️ 오른쪽으로 돌기</button>
+      <button class="ctrlbtn reset" id="catReset">🔄 처음으로</button>
+    </div>
+    <div class="note-src" hidden>지난 시간에 배운 걸 잠깐 복습해볼까요?
+여러분이 채팅이나 목소리로 "앞으로!", "오른쪽으로 돌아!" 이렇게 외쳐주면 선생님이 버튼을 눌러서 고양이를 움직여볼게요.
+자, 이번엔 순서를 바꿔서 눌러볼게요 — 먼저 돌고 나서 앞으로 갈 때랑, 먼저 앞으로 가고 나서 돌 때, 결과가 같을까요 다를까요?
+(학생 대답 기다리기) 한번 두 가지 순서로 다 해볼게요!</div>
+  </section>
+
+  <!-- 4. 순차 실행 -->
+  <section class="slide">
+    <h2>순서를 바꾸면 결과가 달라져요!</h2>
+    <p class="lead" style="margin-bottom:2vh;">방금 봤죠? 순서를 바꾸니까 고양이가 도착하는 자리가 달라졌어요.<br>블록도 항상 <b>위에서 아래로, 순서대로</b> 실행돼요 — 이걸 <b>순차 실행</b>이라고 해요.</p>
+    <div class="compare">
+      <div class="side">
+        <h4>🧦➡️👟 순서대로</h4>
+        <p>양말을 신고 신발을 신어요.<br>당연하고 편하게 잘 걸어요!</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <h4>👟➡️🧦 순서가 바뀌면</h4>
+        <p>신발을 신고 양말을 신어요.<br>이상하죠? 순서가 바뀌면 결과도 달라져요!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>블록은 항상 위에서 아래로, 하나씩 순서대로 실행돼요. 이걸 '순차 실행'이라고 불러요.
+비유를 하나 들어볼게요. 양말을 신고 신발을 신어야지, 신발을 신고 양말을 신으면 이상하겠죠?
+이렇게 순서를 바꾸면 결과가 완전히 달라질 수 있어요. 아까 고양이도 순서를 바꾸니까 다른 자리에 도착했잖아요, 똑같은 원리예요.</div>
+  </section>
+
+  <!-- 5. 새로운 탭 두 가지 -->
+  <section class="slide">
+    <h2>새로운 탭 두 가지: 모양 &amp; 소리</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card">
+        <span class="emoji">👗</span>
+        <h4>모양(Costume) 탭</h4>
+        <p>스프라이트 영역 위쪽 "모양" 탭을 누르면 캐릭터가 가진 여러 모습(모양1, 모양2…)을 볼 수 있어요. `형태` 카테고리의 `다음 모양으로 바꾸기` 블록으로 순서대로 전환해요.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🔊</span>
+        <h4>소리(Sound) 탭</h4>
+        <p>"소리" 탭에서 사용할 수 있는 효과음을 확인해요. `소리` 카테고리의 `재생하기` 블록으로 소리를 낼 수 있어요.</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>이제 새로운 탭 두 개를 구경해볼게요.
+스프라이트 영역 위쪽 "모양" 탭을 누르면 우리 고양이가 가진 여러 모습을 볼 수 있어요. 모양1, 모양2 이렇게요.
+`형태` 카테고리에 있는 `다음 모양으로 바꾸기` 블록을 쓰면 이 모양들이 순서대로 바뀌어요.
+그리고 "소리" 탭에서는 사용할 수 있는 효과음을 확인할 수 있고, `소리` 카테고리의 `재생하기` 블록으로 소리를 낼 수 있어요.</div>
+  </section>
+
+  <!-- 6. 오늘 만들 스크립트 미리보기 -->
+  <section class="slide">
+    <h2>오늘 만들 스크립트 미리보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div>
+        <div class="block-stack">
+          <div class="block event first">➡️ 오른쪽 화살표 키를 눌렀을 때</div>
+          <div class="block looks">다음 모양으로 바꾸기</div>
+          <div class="block motion">x좌표를 10만큼 바꾸기</div>
+        </div>
+        <p style="text-align:center; margin-top:1.2vh; font-size:1.15vw; color:var(--sub);">모양을 바꾸고 나서 움직이면 걷는 것처럼 보여요!</p>
+      </div>
+      <div>
+        <div class="block-stack">
+          <div class="block event first">⌨️ 스페이스 키를 눌렀을 때</div>
+          <div class="block sound">야옹 재생하기</div>
+        </div>
+        <p style="text-align:center; margin-top:1.2vh; font-size:1.15vw; color:var(--sub);">스페이스 키를 누르면 소리가 나요!</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘 우리가 만들 스크립트는 이렇게 두 가지예요.
+왼쪽은 오른쪽 화살표 키를 눌렀을 때 모양을 바꾸고 나서 움직이는 걷기 애니메이션이고,
+오른쪽은 스페이스 키를 눌렀을 때 야옹 소리를 내는 스크립트예요.
+지금부터 하나씩 같이 만들어볼게요.</div>
+  </section>
+
+  <!-- 7. 함께 만들기 단계 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">함께 만들어요!</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>1주차 프로젝트 열기 (없으면 새로 시작하기)</li>
+      <li>"모양" 탭을 눌러서 고양이 모양 확인하기</li>
+      <li>오른쪽 화살표 스크립트에 '다음 모양으로 바꾸기' + 'x좌표를 10만큼 바꾸기' 연결하기</li>
+      <li>실행해서 걷는 것처럼 보이는지 확인하기</li>
+      <li>왼쪽/위/아래 화살표에도 '다음 모양으로 바꾸기' 추가하기</li>
+      <li>스페이스 키를 누르면 야옹 소리가 나도록 만들기</li>
+    </ol>
+    <div class="note-src" hidden>자, 이제 진짜 만들어봐요!
+먼저 1주차 프로젝트를 열고, 모양 탭을 눌러서 고양이가 모양을 몇 개 가지고 있는지 확인해요.
+그다음 오른쪽 화살표 스크립트에 '다음 모양으로 바꾸기'랑 'x좌표를 10만큼 바꾸기'를 순서대로 연결하고 실행해서 걷는 것처럼 보이는지 확인해요.
+같은 방법으로 왼쪽, 위, 아래 화살표에도 모양 바꾸기를 추가하고, 마지막으로 스페이스 키를 누르면 야옹 소리가 나도록 만들어볼게요.
+다 만들었으면 저장하는 것도 잊지 마세요! 파일 이름은 지난주랑 똑같은 규칙으로 '6-2_이름_2주차'라고 저장해주세요.</div>
+  </section>
+
+  <!-- 8. 스스로 해보기 -->
+  <section class="slide">
+    <h2>스스로 해보기</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="card"><span class="badge must">필수</span><p>왼쪽, 위쪽, 아래쪽 화살표에도 같은 걷기 애니메이션 적용하기</p></div>
+      <div class="card"><span class="badge challenge">도전</span><p>`0.1초 기다리기` 블록을 넣어보고, 애니메이션 속도가 어떻게 달라지는지 확인하기</p></div>
+    </div>
+    <div class="note-src" hidden>이제 스스로 해볼 시간이에요.
+필수는 왼쪽, 위쪽, 아래쪽 화살표에도 아까 만든 것처럼 모양 바꾸기 + 움직이기를 똑같이 적용하는 거예요.
+시간이 남으면 도전 과제도 해보세요. '제어' 카테고리에서 `기다리기` 블록을 찾아서 0.1초로 바꾸고, 모양 바꾸기랑 움직이기 사이에 끼워 넣어보세요. 애니메이션 속도가 어떻게 달라지는지 관찰해보면 재밌어요.
+혹시 시간이 부족하면 필수 과제만 완성해도 충분해요. 저장하는 것도 잊지 마세요!</div>
+  </section>
+
+  <!-- 9. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 블록이 순서대로(위→아래) 실행된다는 것을 설명할 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> 모양 탭에서 캐릭터의 모양들을 확인할 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> `다음 모양으로 바꾸기` 블록을 사용할 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> 모양 바꾸기 + 이동을 조합해 걷는 애니메이션을 만들 수 있어요</div>
+      <div class="recap-check"><span class="check">✓</span> 소리 블록을 사용해 효과음을 재생할 수 있어요</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼까요?
+블록이 위에서 아래로 순서대로 실행된다는 것, 모양 탭에서 캐릭터의 여러 모습을 확인하는 것,
+`다음 모양으로 바꾸기` 블록을 쓰는 것, 그리고 모양 바꾸기와 이동을 조합해서 걷는 애니메이션을 만드는 것,
+마지막으로 소리 블록으로 효과음을 재생하는 것까지 배웠어요.</div>
+  </section>
+
+  <!-- 10. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">블록 여러 개,<br>한 번에 반복하기!</h1>
+    <p class="lead">오늘은 화살표를 누를 때마다 매번 블록을 이어 붙였죠?<br>다음 시간엔 '반복문'으로 훨씬 간단하게 만들어봐요.</p>
+    <div style="font-size:4vw; margin-top:2vh;">🔁</div>
+    <div class="note-src" hidden>오늘은 화살표를 누를 때마다 걷는 모습을 만들었어요.
+그런데 매번 블록을 여러 개 이어 붙이는 게 힘들죠?
+다음 시간에는 '반복문'을 배워서 훨씬 간단하게 만드는 법을 배울 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+
+  // 3번 슬라이드: 복습 + 순서 비교 데모
+  const catStage = SlideDeck.createGridStage(document.getElementById('catStage'), {
+    cols: 5, rows: 3, startX: 0, startY: 2, startDir: 1,
+    tokenEmoji: '🐱', flag: { x: 4, y: 0, emoji: '🏁' }
+  });
+  document.getElementById('catForward').addEventListener('click', () => catStage.forward());
+  document.getElementById('catTurnLeft').addEventListener('click', () => catStage.turn(-1));
+  document.getElementById('catTurnRight').addEventListener('click', () => catStage.turn(1));
+  document.getElementById('catReset').addEventListener('click', () => catStage.reset());
+</script>
+
+</body>
+</html>

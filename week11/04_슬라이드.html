@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11주차 — 복습 + 디버깅 연습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/slides/style.css">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- 1. 표지 -->
+  <section class="slide active">
+    <div class="eyebrow">11주차</div>
+    <h1>오늘의 도전:<br>버그 5마리를 잡아라!</h1>
+    <p class="lead">코드 속에 숨은 벌레를 찾아 고치면 미션 성공!</p>
+    <div class="footer-note">초등 6학년 스크래치 코딩 클래스 · 20주 과정</div>
+    <div class="note-src" hidden>안녕하세요 여러분! 오늘은 11주차예요.
+오늘은 새로운 블록을 배우는 게 아니라, 코드 속에 숨어 있는 벌레 5마리를 잡는 날이에요.
+지금까지 배운 것들을 총복습하면서 탐정처럼 오류를 찾아볼 거예요!</div>
+  </section>
+
+  <!-- 2. 오늘 배울 내용 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배울 내용</h2>
+    <ul class="big-list" style="align-self:center;">
+      <li>🐛 디버깅이 뭔지 알아보기</li>
+      <li>🔍 오류 찾는 방법 3가지</li>
+      <li>🛠️ 버그 5개 찾아서 고치기</li>
+      <li>✅ 다 같이 답 맞춰보기</li>
+      <li>🎮 다음 주 미리 보기</li>
+    </ul>
+    <div class="note-src" hidden>오늘 순서를 알려줄게요.
+먼저 디버깅이 뭔지 알아보고, 오류를 찾는 방법 3가지를 배울 거예요.
+그다음 버그가 있는 코드 5개를 직접 만들어서 찾아 고치고, 마지막에 다 같이 답을 맞춰볼 거예요.</div>
+  </section>
+
+  <!-- 3. 디버깅이란? -->
+  <section class="slide">
+    <div class="eyebrow">오늘의 핵심 단어</div>
+    <h1 class="pop-title" style="font-size:6vw;">디버깅 (Debugging)</h1>
+    <div class="compare" style="margin-top:3vh;">
+      <div class="side">
+        <h4>🐛 버그 (Bug)</h4>
+        <p>프로그램 속에 숨어 있는<br>오류, 실수</p>
+      </div>
+      <div class="vs">→</div>
+      <div class="side">
+        <h4>🔧 디버깅</h4>
+        <p>버그를 찾아서<br>고치는 과정</p>
+      </div>
+    </div>
+    <div class="note-src" hidden>오늘의 핵심 단어는 '디버깅'이에요.
+버그는 원래 벌레라는 뜻인데, 프로그램 속에 숨어 있는 오류를 벌레라고 불러요.
+그리고 그 벌레를 잡듯이 오류를 찾아서 고치는 걸 디버깅이라고 해요.
+디버깅은 코딩을 잘하는 사람도 매일 하는 일이에요. 실수는 부끄러운 게 아니랍니다!</div>
+  </section>
+
+  <!-- 4. 디버깅 방법 3가지 -->
+  <section class="slide">
+    <h2>디버깅 방법 3가지</h2>
+    <div class="grid cols-3" style="max-width:1200px;">
+      <div class="card"><span class="emoji">👆</span><h4>1. 블록 하나씩 클릭</h4><p>블록을 클릭하면 그 블록과 아래 연결된 블록만 실행돼요.</p></div>
+      <div class="card"><span class="emoji">👀</span><h4>2. 변수 값 확인</h4><p>변수 옆 체크박스를 켜서 무대에서 값을 실시간으로 봐요.</p></div>
+      <div class="card"><span class="emoji">🤔</span><h4>3. 예상 vs 실제</h4><p>"이렇게 될 거야" 먼저 예상하고, 실제 결과와 다른 점을 찾아요.</p></div>
+    </div>
+    <div class="note-src" hidden>버그를 찾는 방법은 세 가지예요.
+첫째, 블록을 하나씩 클릭해보는 거예요. 스크래치는 블록을 클릭하면 그 블록이랑 아래 연결된 블록만 바로 실행되거든요. 그래서 어디까지는 되고 어디부터 안 되는지 알 수 있어요.
+둘째, 변수 옆 체크박스를 켜서 지금 값이 얼마인지 무대에서 보는 거예요.
+셋째, 먼저 결과를 예상하고 실제와 비교하는 거예요.</div>
+  </section>
+
+  <!-- 5. 범위 좁히기 -->
+  <section class="slide">
+    <div class="tag">탐정 비법</div>
+    <h2>범위를 좁혀라!</h2>
+    <div class="block-stack">
+      <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+      <div class="block motion">10걸음 움직이기</div>
+      <div class="block looks">안녕! 을(를) 2초 동안 말하기</div>
+      <div class="block sound">야옹 재생하기</div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">전체를 한 번에 보지 말고, 위에서부터 절반씩 실행해보며<br>"어디까지 잘 되지?" 찾아봐요.</p>
+    <div class="note-src" hidden>버그가 어디 있는지 모르겠을 땐 전체를 한 번에 보려고 하지 마세요.
+"일단 절반만 실행해볼까?" 하고 범위를 좁혀가는 거예요.
+위에서부터 블록을 하나씩 클릭해보면 어디서부터 이상해지는지 딱 보여요.
+또 하나, 고칠 때는 한 번에 하나씩만 고치고 바로 실행해서 확인하세요. 여러 개를 한꺼번에 건드리면 더 헷갈려요.</div>
+  </section>
+
+  <!-- 6. 진행 방법 (Zoom) -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 이렇게 진행해요</h2>
+    <ol class="step-list" style="align-self:center;">
+      <li>버그 상황을 스크래치에서 직접 만들기 (일부러 틀리게!)</li>
+      <li>실행해서 어떻게 되는지 관찰하기</li>
+      <li>무엇이 문제인지 찾아서 고치기</li>
+      <li>실습지에 원인과 해결 방법 적기</li>
+    </ol>
+    <div class="note-src" hidden>실습지에 버그 상황 5개가 있어요.
+각 상황을 스크래치에서 일부러 그대로, 그러니까 틀린 채로 먼저 만들어보세요.
+실행해서 뭐가 이상한지 관찰하고, 원인을 찾아서 고친 다음, 실습지에 적으면 돼요.
+막히면 채팅으로 물어봐도 되고, 선생님이 정답 말고 힌트만 줄 거예요.
+(원래 짝 활동이지만 줌이라서 서로 화면 공유는 어려워요. 막히면 채팅에 "n번 힌트"라고 남기게 안내)</div>
+  </section>
+
+  <!-- 7. 버그 1 -->
+  <section class="slide">
+    <div class="tag">버그 1 · 변수</div>
+    <h2>점수가 이상해요</h2>
+    <div class="grid cols-2" style="max-width:1000px;">
+      <div class="block-stack"><div class="block event first">스페이스 키를 눌렀을 때</div><div class="block variables">점수를 1만큼 바꾸기</div></div>
+      <div class="card"><h4>❌ 초록 깃발 블록이 없어요</h4><p>초록 깃발을 여러 번 누르며 스페이스를 눌러보고, 점수가 어떻게 되는지 관찰해요.</p></div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">무엇이 문제일까요? 어떻게 고칠까요?</p>
+    <div class="note-src" hidden>첫 번째 버그예요. 스페이스를 누르면 점수가 1씩 올라가는 코드인데, 초록 깃발 블록이 없어요.
+초록 깃발을 여러 번 누르면서 스페이스도 눌러보고, 점수가 어떻게 되는지 관찰해보세요.
+(힌트: 게임을 다시 시작했을 때 점수가 몇이어야 할까요? 변수 체크박스를 켜서 값을 확인해보세요.)
+(학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 8. 버그 2 -->
+  <section class="slide">
+    <div class="tag">버그 2 · 조건문</div>
+    <h2>정답을 맞혀도 틀렸대요</h2>
+    <div class="block-stack">
+      <div class="block variables first">정답을 (1부터 10 사이의 난수)로 정하기</div>
+      <div class="block sensing">숫자를 맞춰보세요 라고 묻고 기다리기</div>
+      <div class="block control">만약 &lt;(대답) = (대답)&gt; 이라면</div>
+      <div class="block looks">정답이에요! 말하기</div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">실행해서 숫자를 입력해보고, 조건 블록을 자세히 봐요.</p>
+    <div class="note-src" hidden>두 번째 버그예요. 1부터 10 사이 숫자를 정하고 맞히는 게임인데, 정답을 맞혀도 틀렸다고 나와요.
+실행해서 숫자를 입력해보고, '만약' 블록의 조건을 잘 들여다보세요.
+(힌트: 대답이랑 뭐를 비교해야 할까요? 변수 이름을 하나씩 읽어보세요.)
+(학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 9. 버그 3 -->
+  <section class="slide">
+    <div class="tag">버그 3 · 반복문</div>
+    <h2>사각형이 안 그려져요</h2>
+    <div class="block-stack">
+      <div class="block first">펜 내리기</div>
+      <div class="block control">3번 반복하기</div>
+      <div class="block motion">&nbsp;&nbsp;↳ 100걸음 움직이기</div>
+      <div class="block motion">&nbsp;&nbsp;↳ 90도 돌기</div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">사각형은 변이 몇 개일까요? 무엇이 이상한지 찾아봐요.</p>
+    <div class="note-src" hidden>세 번째 버그예요. 펜으로 사각형을 그리려고 했는데 이상한 모양이 나와요.
+실행해서 무슨 모양이 나오는지 보고, 원인을 찾아보세요.
+(힌트: 사각형은 변이 몇 개일까요? 그리고 몇 번 반복했나요?)
+펜 블록은 왼쪽 아래 확장 기능 버튼에서 추가하는 거 기억하죠? (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 10. 버그 4 -->
+  <section class="slide">
+    <div class="tag">버그 4 · 신호</div>
+    <h2>강아지가 인사를 안 해요</h2>
+    <div class="compare">
+      <div class="side">
+        <h4>🐱 고양이</h4>
+        <div class="block-stack"><div class="block event first">🏁 초록 깃발을 클릭했을 때</div><div class="block event">(시작해) 신호 보내기</div></div>
+      </div>
+      <div class="vs">→</div>
+      <div class="side">
+        <h4>🐶 강아지</h4>
+        <div class="block-stack"><div class="block event first">(시작함) 신호를 받았을 때</div><div class="block looks">안녕! 말하기</div></div>
+      </div>
+    </div>
+    <div class="note-src" hidden>네 번째 버그예요. 고양이가 신호를 보내면 강아지가 인사해야 하는데, 강아지가 가만히 있어요.
+두 스프라이트의 신호 이름을 자세히 비교해보세요.
+(힌트: 보내는 신호와 받는 신호의 글자가 정확히 같을까요?)
+(학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 11. 버그 5 -->
+  <section class="slide">
+    <div class="tag">버그 5 · 리스트</div>
+    <h2>출석부에 이름이 계속 쌓여요</h2>
+    <div class="block-stack">
+      <div class="block event first">🏁 초록 깃발을 클릭했을 때</div>
+      <div class="block sensing">이름이 뭐예요? 라고 묻고 기다리기</div>
+      <div class="block variables">대답을 (출석부)에 추가하기</div>
+    </div>
+    <p class="lead" style="margin-top:2vh; font-size:1.3vw;">깃발을 여러 번 눌러보면 출석부가 어떻게 되나요?</p>
+    <div class="note-src" hidden>마지막 다섯 번째 버그예요. 이름을 묻고 출석부 리스트에 추가하는 코드예요.
+초록 깃발을 여러 번 눌러보면 출석부가 어떻게 되는지 관찰해보세요.
+(힌트: 새로 시작할 때 리스트는 비어 있어야 하지 않을까요? 1번 버그랑 비슷해요!)
+(학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 12. 정답 확인 -->
+  <section class="slide">
+    <div class="tag">다 같이 답 맞춰보기</div>
+    <h2>버그 5개 정답</h2>
+    <div class="grid cols-3" style="max-width:1200px;">
+      <div class="card"><h4>1. 점수</h4><p>깃발 클릭 시 <b>점수를 0으로 정하기</b>가 없음 → 추가</p></div>
+      <div class="card"><h4>2. 조건문</h4><p><b>대답 = 대답</b> → <b>대답 = 정답</b>으로 수정</p></div>
+      <div class="card"><h4>3. 반복문</h4><p><b>3번</b> 반복 → <b>4번</b> 반복으로 수정</p></div>
+      <div class="card"><h4>4. 신호</h4><p>신호 이름 <b>시작해 / 시작함</b>을 똑같이 맞추기</p></div>
+      <div class="card"><h4>5. 리스트</h4><p>추가하기 전에 <b>출석부의 모든 항목을 삭제하기</b> 넣기</p></div>
+    </div>
+    <div class="note-src" hidden>자, 다 같이 답을 맞춰볼까요? 한 번호씩 먼저 학생에게 물어보고 확인하세요.
+1번은 초록 깃발을 눌렀을 때 점수를 0으로 정하는 블록이 없었죠. 변수 초기화를 잊은 거예요.
+2번은 대답이랑 대답을 비교하고 있었어요. 대답이랑 정답을 비교해야 해요.
+3번은 사각형은 변이 4개니까 3번이 아니라 4번 반복해야 해요.
+4번은 신호 이름이 시작해, 시작함으로 달랐어요. 글자 하나만 달라도 다른 신호예요.
+5번은 리스트를 시작할 때 비워주는 삭제 블록이 없었어요. 1번이랑 같은 종류의 실수예요.
+(번호별로 "몇 번 버그 고친 사람?" 하고 채팅으로 확인)</div>
+  </section>
+
+  <!-- 13. 정리 -->
+  <section class="slide left-align">
+    <h2 style="align-self:center;">오늘 배운 것 정리</h2>
+    <div style="align-self:center; width:100%;">
+      <div class="recap-check"><span class="check">✓</span> 디버깅 = 버그를 찾아서 고치는 것</div>
+      <div class="recap-check"><span class="check">✓</span> 블록을 하나씩 클릭하며 원인 좁히기</div>
+      <div class="recap-check"><span class="check">✓</span> 흔한 실수: 변수 초기화 누락, 조건 오류</div>
+      <div class="recap-check"><span class="check">✓</span> 버그 5개를 스스로 찾아 고치기</div>
+      <div class="recap-check"><span class="check">✓</span> 변수·반복·조건·리스트·신호 총복습</div>
+    </div>
+    <div class="note-src" hidden>오늘 배운 걸 정리해볼게요.
+디버깅은 버그를 찾아서 고치는 거였고, 블록을 하나씩 클릭하면서 원인을 좁혀갔어요.
+변수 초기화를 깜빡하거나 조건을 잘못 쓰는 게 흔한 실수라는 것도 알았죠.
+그리고 지금까지 배운 변수, 반복, 조건, 리스트, 신호를 모두 복습했어요.
+실습지 맨 아래에 "가장 기억에 남는 버그는 몇 번인지" 적어보세요. 그리고 아직 헷갈리는 부분이 있으면 채팅으로 알려주세요! (학생 대답 기다리기)</div>
+  </section>
+
+  <!-- 14. 다음 주 예고 -->
+  <section class="slide">
+    <div class="eyebrow">다음 시간에는</div>
+    <h1 style="font-size:4.4vw;">벽에 닿으면 처음으로!<br>미로를 탈출해요</h1>
+    <p class="lead">감지 블록 · 색깔을 알아채는 캐릭터</p>
+    <div style="font-size:4vw; margin-top:2vh;">🧩</div>
+    <div class="note-src" hidden>오늘은 오류를 스스로 찾아 고치는 연습을 했어요.
+다음 시간부터는 새로운 블록을 배워서 더 재미있는 게임을 만들어볼 거예요.
+첫 번째는 캐릭터가 벽 색깔을 알아채는 감지 블록이에요. 이걸로 미로 탈출 게임을 만들 거예요. 기대해주세요!</div>
+  </section>
+
+</div>
+
+<script src="../assets/slides/deck.js"></script>
+<script>
+  SlideDeck.init();
+</script>
+
+</body>
+</html>
